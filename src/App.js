@@ -1,4 +1,4 @@
-import React from "react";
+import React, { Suspense } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./layout/MainLayout";
 import SeoManager from "./components/SeoManager/SeoManager";
@@ -47,7 +47,7 @@ import BasketLanding from "./basket/pages/BasketLanding";
 import BasketDetail from "./basket/pages/BasketDetail";
 import RiskProfilePage from "./basket/pages/RiskProfilePage";
 import GoalGPSPage from "./basket/pages/GoalGPSPage";
-import BasketAdminPage from "./basket/pages/BasketAdminPage";
+const BasketAdminPage = React.lazy(() => import("./basket/pages/BasketAdminPage"));
 import ScreenersHub from "./screeners/pages/ScreenersHub";
 import SectorRotationDashboard from "./screeners/pages/SectorRotationDashboard";
 
@@ -149,7 +149,14 @@ function App() {
             <Route path="goals" element={<GoalGPSPage />} />
             <Route path="dashboard" element={<Navigate to="/invest/baskets" replace />} />
             <Route path="payment-success" element={<Navigate to="/invest/baskets" replace />} />
-            <Route path="admin" element={<BasketAdminPage />} />
+            <Route
+              path="admin"
+              element={
+                <Suspense fallback={<div className="section__padding">Loading…</div>}>
+                  <BasketAdminPage />
+                </Suspense>
+              }
+            />
           </Route>
         </Route>
         {/* Standalone Chatbot Page - ArthAI */}

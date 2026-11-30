@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useBasketUser } from '../context/BasketUserContext';
 import { defaultBaskets } from '../data/baskets';
+import { BASKET_SCHEMES_INTERNAL } from '../data/config/schemes.internal';
 
 const ADMIN_KEY = process.env.REACT_APP_BASKET_ADMIN_SECRET || 'elemental-admin';
 const SESS = 'an_basket_admin_sess';
@@ -109,7 +110,7 @@ export default function BasketAdminPage() {
               </tr>
             </thead>
             <tbody>
-              {(b.funds || []).map((f) => (
+              {(BASKET_SCHEMES_INTERNAL[b.id] || b.funds || []).map((f) => (
                 <tr key={f.schemeCode} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                   <td style={{ padding: 12 }}>{f.scheme}</td>
                   <td style={{ padding: 12 }}>{f.schemeCode}</td>

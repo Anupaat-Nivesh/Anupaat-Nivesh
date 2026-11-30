@@ -88,15 +88,6 @@ const water = {
     riskControl: 9,
     overall: 8.6,
   },
-  /** INTERNAL / admin only — never render scheme names, AMCs or scheme codes on public pages. */
-  funds: [
-    { scheme: 'Parag Parikh Flexi Cap Fund', pct: 20, overlap: 'Core', schemeCode: 122639 },
-    { scheme: 'Kotak Nifty 50 Index Fund', pct: 20, overlap: 'Core', schemeCode: 148978 },
-    { scheme: 'ICICI Prudential Multi-Asset Fund', pct: 20, overlap: 'Allocator', schemeCode: 120334 },
-    { scheme: 'ICICI Prudential Gold ETF FOF', pct: 10, overlap: 'Hedge', schemeCode: 120685 },
-    { scheme: 'ICICI Prudential Ultra Short Term Fund', pct: 20, overlap: 'Stabilizer', schemeCode: 120676 },
-    { scheme: 'SBI Corporate Bond Fund', pct: 10, overlap: 'Debt', schemeCode: 146215 },
-  ],
   metrics: { cagr3y: null, cagr5y: null, sharpe: null, maxDrawdown: null, beta: 0.88 },
   historicalPerformanceMvp: null,
   rollingReturns: [

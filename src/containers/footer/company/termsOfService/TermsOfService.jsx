@@ -66,20 +66,20 @@ const TermsOfService = () => {
         <div className="privacy-section5 privacy-section">
           <h2>Accounts, leads, and bookings</h2>
           <p className="privacy-section-text">
-            When you submit forms, book a consulting session, create an account, or
-            otherwise share contact details, you agree to provide accurate information
-            and to keep it updated. You are responsible for safeguarding any login
-            credentials associated with your use of our services.
+            When you submit forms, book a free call, create an account, or otherwise
+            share contact details, you agree to provide accurate information and to
+            keep it updated. You are responsible for safeguarding any login credentials
+            associated with your use of our services.
           </p>
         </div>
 
         <div className="privacy-section6 privacy-section">
           <h2>Payments</h2>
           <p className="privacy-section-text">
-            Fees for paid services (such as consulting sessions) are shown before you
-            pay. Payments may be processed by third-party payment providers (for
-            example Razorpay). Their terms and privacy practices also apply. Except
-            where required by law or stated otherwise at checkout, fees once paid are
+            Optional paid products on this website (if any) show fees before you pay.
+            Payments may be processed by third-party payment providers (for example
+            Razorpay). Their terms and privacy practices also apply. Except where
+            required by law or stated otherwise at checkout, fees once paid are
             non-refundable.
           </p>
         </div>

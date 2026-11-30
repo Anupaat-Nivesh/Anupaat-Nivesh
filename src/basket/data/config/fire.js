@@ -90,15 +90,6 @@ const fire = {
     riskControl: 7,
     overall: 8.5,
   },
-  /** INTERNAL / admin only — never render scheme names, AMCs or scheme codes on public pages. */
-  funds: [
-    { scheme: 'Kotak Large & Midcap Fund', pct: 25, overlap: 'Core', schemeCode: 120158 },
-    { scheme: 'Parag Parikh Flexi Cap Fund', pct: 25, overlap: 'Core', schemeCode: 122639 },
-    { scheme: 'ICICI Prudential Multi-Asset Fund', pct: 20, overlap: 'Allocator', schemeCode: 120334 },
-    { scheme: 'WhiteOak Capital Mid Cap Fund', pct: 15, overlap: 'Satellite', schemeCode: 150584 },
-    { scheme: 'ICICI Prudential Gold ETF FOF', pct: 10, overlap: 'Hedge', schemeCode: 120685 },
-    { scheme: 'Kotak Liquid Fund', pct: 5, overlap: 'Liquidity', schemeCode: 119766 },
-  ],
   metrics: { cagr3y: null, cagr5y: null, sharpe: null, maxDrawdown: null, beta: 1.18 },
   historicalPerformanceMvp: null,
   rollingReturns: [
