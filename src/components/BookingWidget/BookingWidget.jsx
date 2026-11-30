@@ -204,7 +204,7 @@ const BookingWidget = ({
         <iframe
           src={googleBookingUrl}
           className="google-booking-iframe"
-          title="Book a consultation"
+          title="Talk to Anupaat Nivesh"
           frameBorder="0"
         />
       </div>
