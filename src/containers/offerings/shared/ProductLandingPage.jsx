@@ -38,7 +38,7 @@ export default function ProductLandingPage({ product }) {
               to={product.ctaPath || '/talk-to-us'}
               className="offerings-btn offerings-btn--primary"
             >
-              {product.ctaLabel || 'Book consultation'}
+              {product.ctaLabel || 'Talk to Anupaat Nivesh'}
             </Link>
             <Link to="/contact" className="offerings-btn offerings-btn--secondary">
               Contact us
@@ -94,7 +94,7 @@ export default function ProductLandingPage({ product }) {
         <div className="product-landing__consult-copy">
           <h2>Not sure if this fits?</h2>
           <p>
-            Book a consultation — we walk through liquidity, tax, and partner terms before you
+            Talk to Anupaat Nivesh — we walk through liquidity, tax, and partner terms before you
             commit.
           </p>
         </div>
@@ -103,7 +103,7 @@ export default function ProductLandingPage({ product }) {
             to={product.ctaPath || '/talk-to-us'}
             className="offerings-btn offerings-btn--primary"
           >
-            {product.ctaLabel || 'Book consultation'}
+            {product.ctaLabel || 'Talk to Anupaat Nivesh'}
           </Link>
           <Link to="/contact" className="offerings-btn offerings-btn--secondary">
             Contact us

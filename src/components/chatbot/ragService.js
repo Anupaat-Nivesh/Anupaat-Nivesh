@@ -62,14 +62,14 @@ const WEBSITE_KNOWLEDGE_BASE = {
             },
             {
                 id: 'service_fia_hub',
-                content: 'Fixed Income & Alternatives: Explore fixed deposits (FD), bonds, unlisted stocks, and P2P lending with a consultation-first approach. Hub page: /fixed-income-alternatives. Not investment advice; partner terms apply.',
+                content: 'Fixed Income & Alternatives: Explore fixed deposits (FD), bonds, unlisted stocks, and P2P lending — talk to us first. Hub page: /fixed-income-alternatives. Not investment advice; partner terms apply.',
                 section: 'Fixed Income & Alternatives',
                 page_url: '/fixed-income-alternatives',
                 language: 'en'
             },
             {
                 id: 'service_fd',
-                content: 'Fixed Deposits (FD): Bank or NBFC deposits with fixed tenure and predetermined interest. Suited for capital preservation and predictable income. Learn more at /fixed-deposits. Book consultation for guidance.',
+                content: 'Fixed Deposits (FD): Bank or NBFC deposits with fixed tenure and predetermined interest. Suited for capital preservation and predictable income. Learn more at /fixed-deposits. Talk to Anupaat Nivesh for guidance.',
                 section: 'Fixed Deposits',
                 page_url: '/fixed-deposits',
                 language: 'en'

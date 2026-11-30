@@ -81,7 +81,7 @@ const MutualFund = () => {
                 </article>
                 <article className="invest-flow-card">
                     <h3>Fixed Income &amp; Alternatives</h3>
-                    <p>FD, bonds, unlisted stocks, and P2P lending — consultation-first discovery.</p>
+                    <p>FD, bonds, unlisted stocks, and P2P lending — talk to us first.</p>
                     <Link to="/fixed-income-alternatives" className="invest-flow-link">Explore products →</Link>
                 </article>
             </section>

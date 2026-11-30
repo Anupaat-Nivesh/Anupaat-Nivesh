@@ -113,7 +113,7 @@ export const investProducts = [
       },
       {
         heading: 'Guided onboarding',
-        description: 'Consultation-first process to match risk appetite and ticket size.',
+        description: 'Talk-to-us-first process to match risk appetite and ticket size.',
       },
     ],
     idealFor: [

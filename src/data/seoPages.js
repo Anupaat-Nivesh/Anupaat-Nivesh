@@ -137,7 +137,7 @@ export const SEO_BY_PATH = {
   '/fixed-income-alternatives': {
     title: 'Fixed Income & Alternatives',
     description:
-      'Discover fixed deposits, bonds, unlisted stocks, and P2P lending — consultation-first products from Anupaat Nivesh.',
+      'Discover fixed deposits, bonds, unlisted stocks, and P2P lending — talk to us first at Anupaat Nivesh.',
   },
   '/fixed-deposits': {
     title: 'Fixed Deposits',

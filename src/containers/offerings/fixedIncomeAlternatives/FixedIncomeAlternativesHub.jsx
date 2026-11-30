@@ -34,8 +34,8 @@ export default function FixedIncomeAlternativesHub() {
             Fixed Income & <span className="section-heading-focus">Alternatives</span>
           </h1>
           <p className="fia-hub__lead">
-            Beyond mutual funds — explore fixed deposits, bonds, unlisted equity, and P2P lending
-            with a consultation-first approach.
+            Beyond mutual funds — explore fixed deposits, bonds, unlisted equity, and P2P lending —
+            talk to us first.
           </p>
           <p className="fia-hub__description">
             Each product has different risk, liquidity, and regulatory considerations. We help you
@@ -43,7 +43,7 @@ export default function FixedIncomeAlternativesHub() {
           </p>
           <div className="offerings-cta fia-hub__cta">
             <Link to="/talk-to-us" className="offerings-btn offerings-btn--primary">
-              Book consultation
+              Talk to Anupaat Nivesh
             </Link>
             <Link to="/contact" className="offerings-btn offerings-btn--secondary">
               Contact us
