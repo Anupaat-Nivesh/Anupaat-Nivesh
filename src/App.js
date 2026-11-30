@@ -1,4 +1,4 @@
-import React, { Suspense } from "react";
+import React, { Suspense, useEffect } from "react";
 import { BrowserRouter, Routes, Route, Navigate } from "react-router-dom";
 import MainLayout from "./layout/MainLayout";
 import SeoManager from "./components/SeoManager/SeoManager";
@@ -47,12 +47,10 @@ import BasketLanding from "./basket/pages/BasketLanding";
 import BasketDetail from "./basket/pages/BasketDetail";
 import RiskProfilePage from "./basket/pages/RiskProfilePage";
 import GoalGPSPage from "./basket/pages/GoalGPSPage";
-const BasketAdminPage = React.lazy(() => import("./basket/pages/BasketAdminPage"));
 import ScreenersHub from "./screeners/pages/ScreenersHub";
 import SectorRotationDashboard from "./screeners/pages/SectorRotationDashboard";
 
-import { useEffect } from "react";
-
+const BasketAdminPage = React.lazy(() => import("./basket/pages/BasketAdminPage"));
 
 function App() {
   useEffect(() => {
