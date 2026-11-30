@@ -29,8 +29,6 @@ router.get('/master', (_req, res) => {
     riskLevel: b.riskLevel,
     horizonYears: b.horizonYears,
     expectedReturn: b.expectedReturn,
-    price: b.price,
-    fundCount: b.fundCount,
     assetAllocation: b.assetAllocation,
     portfolioConstruction: b.portfolioConstruction,
     sectors: b.sectors,
@@ -90,7 +88,7 @@ router.get('/:id/analytics', async (req, res) => {
 router.get('/:id/holdings', (req, res) => {
   const key = req.headers['x-basket-admin-key'] || req.query.key;
   if (key !== ADMIN_KEY) {
-    return res.status(403).json({ error: 'Unlock required' });
+    return res.status(403).json({ error: 'Admin key required' });
   }
   const holdings = getPrivateHoldings(req.params.id);
   if (!holdings) return res.status(404).json({ error: 'Basket not found' });

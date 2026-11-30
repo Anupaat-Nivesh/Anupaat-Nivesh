@@ -1,11 +1,12 @@
 import React from 'react';
 import { Link } from 'react-router-dom';
-import { BASKET_PRODUCT_NAME, BASKET_UNLOCK_PRICE } from '../../data/baskets';
+import { BASKET_CTA_LABEL, BASKET_CTA_PATH } from '../../data/baskets';
 
 /**
- * Regular vs Direct — shown on basket pages only.
+ * Regular-plan distribution note — shown on basket pages only.
+ * No unlock / per-basket pricing: baskets are illustrations.
  */
-export default function PlanPricingBanner({ basketsHref = '#baskets' }) {
+export default function PlanPricingBanner() {
   return (
     <div className="an-plan-pricing an-plan-pricing--baskets">
       <article className="an-plan-card an-plan-card--regular">
@@ -14,46 +15,19 @@ export default function PlanPricingBanner({ basketsHref = '#baskets' }) {
           <p className="an-plan-card__price">₹0 platform fee</p>
         </div>
         <p className="an-plan-card__note">
-          Invest in regular mutual funds through your distributor relationship. We earn commission from AMCs —{' '}
-          <strong>no separate charge</strong> from you for research on this site.
+          Invest in regular mutual fund plans through Anupaat Nivesh as your Mutual Fund Distributor. We earn commission
+          from AMCs on regular-plan investments — <strong>no separate charge</strong> from you for research on this
+          site.
         </p>
         <ul className="an-plan-card__features">
           <li>Free fund discovery &amp; comparison</li>
           <li>Execution via ARN / existing RM process</li>
         </ul>
         <div className="an-plan-card__footer">
-          <Link to="/talk-to-us" className="btn an-plan-card__btn">
-            Talk to Anupaat Nivesh
+          <Link to={BASKET_CTA_PATH} className="btn an-plan-card__btn">
+            {BASKET_CTA_LABEL}
           </Link>
           <p className="an-plan-card__cta-hint">Free call, no charges</p>
-        </div>
-      </article>
-
-      <article className="an-plan-card an-plan-card--direct">
-        <div className="an-plan-card__head">
-          <h3>
-            Direct plan
-            <span className="an-plan-badge">{BASKET_PRODUCT_NAME}</span>
-          </h3>
-          <p className="an-plan-card__price">₹{BASKET_UNLOCK_PRICE.toLocaleString('en-IN')} per basket</p>
-        </div>
-        <p className="an-plan-card__note">
-          Direct plans have lower expense ratios. <strong>{BASKET_PRODUCT_NAME}</strong> (FIRE · WATER · EARTH) are curated
-          direct portfolios — unlock once via Razorpay to see full holdings, receive fund details by email, and get
-          onboarding support from our team.
-        </p>
-        <ul className="an-plan-card__features">
-          <li>One-time basket fee per portfolio</li>
-          <li>Holdings + research unlocked after payment</li>
-          <li>Team call for KYC &amp; platform linking</li>
-        </ul>
-        <div className="an-plan-card__footer">
-          <Link to={basketsHref} className="btn an-plan-card__btn">
-            Choose our baskets
-          </Link>
-          <p className="an-plan-card__cta-hint">
-            FIRE · WATER · EARTH — ₹{BASKET_UNLOCK_PRICE.toLocaleString('en-IN')} one-time unlock
-          </p>
         </div>
       </article>
     </div>

@@ -1,5 +1,3 @@
-export const BASKET_UNLOCK_PRICE = 4999;
-
 export const performanceSeries = (base, volatility) => {
   const months = [];
   let v = base;

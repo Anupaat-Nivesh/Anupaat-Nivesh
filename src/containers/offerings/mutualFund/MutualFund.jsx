@@ -51,7 +51,7 @@ const MutualFund = () => {
             <section className="invest-flow-grid">
                 <article className="invest-flow-card invest-flow-card--featured">
                     <h3>Elemental Baskets</h3>
-                    <p>Goal-based curated portfolios with guided onboarding and one-time unlock.</p>
+                    <p>Goal-based model portfolios shown as illustrations at fund-category level.</p>
                     <Link to="/invest/baskets" className="invest-flow-link">Go to Elemental Baskets →</Link>
                 </article>
                 <article className="invest-flow-card">

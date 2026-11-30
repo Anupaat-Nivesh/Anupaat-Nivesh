@@ -2,6 +2,8 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { BASKET_RECOMMENDATIONS, basketById } from '../../data/config/index.js';
 import ElementalIcon from '../ElementalIcon';
+import BasketIllustrationTag from '../basket/BasketIllustrationTag';
+import BasketChartNote from '../basket/BasketChartNote';
 
 export default function BasketRecommendationWidget({ className = '' }) {
   const [selected, setSelected] = useState(BASKET_RECOMMENDATIONS[0]?.riskProfile || 'Aggressive');
@@ -10,8 +12,8 @@ export default function BasketRecommendationWidget({ className = '' }) {
 
   return (
     <section className={`an-basket-rec-widget ${className}`.trim()}>
-      <h2 className="an-card-heading">Find your basket</h2>
-      <p className="an-sb-muted">Match your risk comfort to a curated mutual fund basket.</p>
+      <h2 className="an-card-heading">Explore an illustration</h2>
+      <p className="an-sb-muted">See an illustrative mutual fund basket for a given risk comfort level.</p>
 
       <div className="an-basket-rec-widget__pills" role="tablist" aria-label="Risk profile">
         {BASKET_RECOMMENDATIONS.map((r) => (
@@ -32,6 +34,7 @@ export default function BasketRecommendationWidget({ className = '' }) {
         <div className={`an-basket-rec-widget__result an-basket-rec-widget__result--${basket.element}`}>
           <div className="an-basket-rec-widget__result-head">
             <ElementalIcon element={basket.element} size={32} />
+            <BasketIllustrationTag />
             <div>
               <strong>{basket.name}</strong>
               <span>{basket.comparison?.target}</span>
@@ -39,7 +42,7 @@ export default function BasketRecommendationWidget({ className = '' }) {
           </div>
           <dl className="an-basket-rec-widget__stats">
             <div>
-              <dt>Expected return*</dt>
+              <dt>Assumed return*</dt>
               <dd>{basket.expectedReturn}%</dd>
             </div>
             <div>
@@ -52,7 +55,7 @@ export default function BasketRecommendationWidget({ className = '' }) {
             </div>
           </dl>
           <Link to={`/invest/basket/${basket.id}`} className="an-basket-rec-widget__cta">
-            View {basket.name} analytics →
+            View {basket.name} illustration →
           </Link>
         </div>
       )}
@@ -60,7 +63,8 @@ export default function BasketRecommendationWidget({ className = '' }) {
       <p className="an-basket-rec-widget__quiz">
         <Link to="/invest/risk-profile">Take the full risk quiz →</Link>
       </p>
-      <p className="an-basket-rec-widget__note">*Illustrative target — not guaranteed. Past performance ≠ future returns.</p>
+      <p className="an-basket-rec-widget__note">*Illustrative assumption — not guaranteed.</p>
+      <BasketChartNote />
     </section>
   );
 }

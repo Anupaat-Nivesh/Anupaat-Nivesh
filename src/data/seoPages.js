@@ -187,7 +187,7 @@ export const SEO_BY_PATH = {
   '/invest/baskets': {
     title: 'Mutual Fund Baskets — FIRE, WATER, EARTH',
     description:
-      'Curated elemental mutual fund baskets for growth, balance, and capital preservation. Unlock details with Anupaat Nivesh.',
+      'Illustrative mutual fund baskets showing category-level portfolio spread for growth, balance, and capital preservation. Illustration only — not a recommendation.',
   },
   '/invest/funds': {
     title: 'Mutual Fund Explorer',

@@ -34,21 +34,21 @@ const WEBSITE_KNOWLEDGE_BASE = {
         chunks: [
             {
                 id: 'service_1',
-                content: 'Mutual Fund Baskets: Curated direct-plan portfolios — FIRE (aggressive growth), WATER (balanced), and EARTH (conservative). Pay a one-time unlock fee to see full fund holdings; our team supports onboarding. Analytics and allocation are free before purchase.',
+                content: 'Mutual Fund Baskets: Illustrations of how a portfolio can be spread across fund categories — FIRE (aggressive growth), WATER (balanced), and EARTH (conservative). Shown at category level only; illustration only, not a recommendation. Talk to Anupaat Nivesh to discuss further.',
                 section: 'Mutual Fund Baskets',
                 page_url: '/invest/baskets',
                 language: 'en'
             },
             {
                 id: 'service_2',
-                content: 'Mutual Fund Baskets combine multiple mutual funds into risk-calibrated portfolios (FIRE, WATER, EARTH) for long-term goals. Unlock once via Razorpay to receive fund details and advisory onboarding.',
+                content: 'The Mutual Fund Baskets (FIRE, WATER, EARTH) are illustrations of how a portfolio can be spread across fund categories for long-term goals. They are not recommendations. Talk to Anupaat Nivesh for a free call.',
                 section: 'Mutual Fund Baskets',
                 page_url: '/invest/baskets',
                 language: 'en'
             },
             {
                 id: 'service_2_hinglish',
-                content: 'Mutual Fund Baskets: FIRE, WATER, aur EARTH — teen curated mutual fund portfolios. Ek baar unlock fee se fund list milti hai; team onboarding mein help karti hai.',
+                content: 'Mutual Fund Baskets: FIRE, WATER, aur EARTH — teen illustrations jo dikhate hain ki portfolio fund categories mein kaise spread ho sakta hai. Yeh recommendation nahi hain; baat karne ke liye Anupaat Nivesh se Talk to Us par jayein.',
                 section: 'Mutual Fund Baskets',
                 page_url: '/invest/baskets',
                 language: 'hinglish'

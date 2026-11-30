@@ -25,7 +25,7 @@ export const Offerings = () => {
                 <div className='offerings__content' data-aos="fade-left">
                     <h2 className='offering_article-title'>Mutual Fund Baskets</h2>
                     <p>
-                        Invest in expertly curated mutual fund baskets — FIRE, WATER, and EARTH — designed for growth, balance, and capital preservation. Pay once to unlock fund details; our team supports direct-plan onboarding.
+                        Explore illustrations of mutual fund baskets — FIRE, WATER, and EARTH — showing how a portfolio can be spread across fund categories for growth, balance, and capital preservation. Illustration only — not a recommendation.
                     </p>
                     <div className='offering-btn'>
                         <Link to="/invest/baskets" className='btn '>
@@ -86,4 +86,4 @@ export const Offerings = () => {
     )
 }
 
-export default Offerings
+export default Offerings

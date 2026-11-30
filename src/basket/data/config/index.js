@@ -46,7 +46,7 @@ export function getAssetAllocationCompareLabels() {
 /** Non-allocation comparison rows */
 export const COMPARISON_META_ROWS = [
   { key: 'riskLevel', label: 'Risk Level' },
-  { key: 'expectedReturn', label: 'Expected Return', format: 'pct' },
+  { key: 'expectedReturn', label: 'Assumed Return (illustrative)', format: 'pct' },
   { key: 'horizonYears', label: 'Investment Horizon' },
   { key: 'comparison.suitability', label: 'Suitable For' },
   { key: 'comparison.riskScoreDisplay', label: 'Risk Score', format: 'score10' },

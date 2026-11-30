@@ -1,13 +1,10 @@
-import React, { useMemo, useState } from 'react';
-import { Link, useNavigate, useParams } from 'react-router-dom';
+import React, { useMemo } from 'react';
+import { Link, useParams } from 'react-router-dom';
 import { useBasketUser } from '../context/BasketUserContext';
-import { BASKET_PRODUCT_NAME, getBasketById } from '../data/baskets';
+import { BASKET_CTA_LABEL, BASKET_CTA_PATH, BASKET_PRODUCT_NAME, getBasketById } from '../data/baskets';
 import { enrichBasketFunds } from '../utils/enrichBasket';
 import { mergeBasketAnalytics } from '../utils/mergeBasketAnalytics';
 import useBasketAnalytics from '../hooks/useBasketAnalytics';
-import { openBasketCheckout } from '../services/basketPayment';
-import { validatePaymentConfig } from '../../utils/paymentConfig';
-import { isBackendAvailable } from '../../api/config';
 import InvestSubNav from '../components/InvestSubNav';
 import BasketInvestSidebar from '../components/basket-detail/BasketInvestSidebar';
 import DistributionCard from '../components/basket-detail/DistributionCard';
@@ -17,7 +14,10 @@ import ElementalIcon, { elementFromBasketId } from '../components/ElementalIcon'
 import BasketKpiStrip from '../components/basket-analytics/BasketKpiStrip';
 import BasketGrowthChart from '../components/basket-analytics/BasketGrowthChart';
 import BasketAnScore from '../components/basket-analytics/BasketAnScore';
-import BasketLockedHoldings from '../components/basket-analytics/BasketLockedHoldings';
+import BasketCategoryMix from '../components/basket-analytics/BasketCategoryMix';
+import BasketIllustrationTag from '../components/basket/BasketIllustrationTag';
+import BasketChartNote from '../components/basket/BasketChartNote';
+import InvestComplianceNote from '../components/basket/InvestComplianceNote';
 import BasketAllocationDonut from '../components/basket-analytics/BasketAllocationDonut';
 import BasketGrowthCalculator from '../components/basket-analytics/BasketGrowthCalculator';
 import '../styles/basket-screener.css';
@@ -25,14 +25,9 @@ import '../styles/basket-cards.css';
 import '../styles/basket-detail.css';
 import '../styles/basket-analytics.css';
 
-function scrollToUnlockForm() {
-  document.getElementById('basket-unlock')?.scrollIntoView({ behavior: 'smooth', block: 'start' });
-}
-
 export default function BasketDetail() {
   const { id } = useParams();
-  const navigate = useNavigate();
-  const { catalog, hasAccess, unlockBasket, user, setUser } = useBasketUser();
+  const { catalog } = useBasketUser();
   const raw = useMemo(() => getBasketById(catalog, id), [catalog, id]);
   const { analytics, loading: analyticsLoading, error: analyticsError } = useBasketAnalytics(id);
   const basket = useMemo(() => {
@@ -40,64 +35,6 @@ export default function BasketDetail() {
     const enriched = enrichBasketFunds(raw);
     return mergeBasketAnalytics(enriched, analytics);
   }, [raw, analytics]);
-
-  const [paying, setPaying] = useState(false);
-  const [err, setErr] = useState(null);
-  const [form, setForm] = useState({
-    firstName: user?.firstName || '',
-    lastName: user?.lastName || '',
-    email: user?.email || '',
-    phone: user?.phone || '',
-  });
-
-  const paid = basket && hasAccess(basket.id);
-
-  const onFormChange = (field, value) => setForm((f) => ({ ...f, [field]: value }));
-
-  const startPay = async () => {
-    setErr(null);
-    if (!form.email || !form.phone) {
-      setErr('Email and mobile are required for payment receipt and fund details.');
-      return;
-    }
-    if (!validatePaymentConfig()) {
-      setErr('Payment keys not configured. Set REACT_APP_RAZORPAY_KEY_ID.');
-      return;
-    }
-    if (!isBackendAvailable() && process.env.NODE_ENV === 'production') {
-      setErr('API not configured. Set REACT_APP_API_BASE_URL or use same-origin Vercel deploy.');
-      return;
-    }
-    const userData = {
-      firstName: form.firstName,
-      lastName: form.lastName,
-      email: form.email,
-      phone: form.phone,
-      source: 'elemental_basket',
-    };
-    setUser(userData);
-    setPaying(true);
-    try {
-      await openBasketCheckout({
-        basket,
-        userData,
-        onSuccess: (res) => {
-          unlockBasket(basket.id);
-          setPaying(false);
-          navigate('/invest/payment-success', {
-            state: { basketId: basket.id, paymentId: res.razorpay_payment_id },
-          });
-        },
-        onFailure: (e) => {
-          setPaying(false);
-          if (e?.message !== 'Payment cancelled') setErr(e?.message || 'Payment failed');
-        },
-      });
-    } catch (e) {
-      setPaying(false);
-      setErr(e?.message || 'Could not start checkout');
-    }
-  };
 
   if (!basket) {
     return (
@@ -131,18 +68,12 @@ export default function BasketDetail() {
             <p className="an-basket-page-header__summary">{basket.summary}</p>
           </div>
         </div>
-        {!paid && (
-          <button
-            type="button"
-            className="an-basket-page-header__price an-basket-page-header__price--cta"
-            onClick={scrollToUnlockForm}
-            aria-label={`Unlock basket from ₹${basket.price.toLocaleString('en-IN')}`}
-          >
-            <span>Unlock from</span>
-            <strong>₹{basket.price.toLocaleString('en-IN')}</strong>
-            <span className="an-basket-page-header__price-hint">Go to checkout ↓</span>
-          </button>
-        )}
+        <div className="an-basket-page-header__price">
+          <BasketIllustrationTag />
+          <Link to={BASKET_CTA_PATH} className="an-btn-primary" style={{ marginTop: '0.5rem' }}>
+            {BASKET_CTA_LABEL}
+          </Link>
+        </div>
       </header>
 
       <div className="an-basket-detail-profile-strip" role="list" aria-label="Basket profile">
@@ -155,7 +86,7 @@ export default function BasketDetail() {
           <strong>{basket.horizonYears}</strong>
         </div>
         <div className="an-basket-detail-profile-stat" role="listitem">
-          <span>Expected return*</span>
+          <span>Assumed return (illustrative)</span>
           <strong>{basket.expectedReturn ?? '—'}%</strong>
         </div>
         <div className="an-basket-detail-profile-stat" role="listitem">
@@ -168,6 +99,8 @@ export default function BasketDetail() {
         </div>
       </div>
 
+      <BasketChartNote className="an-basket-chart-note--strip" />
+
       {analyticsError && (
         <p className="an-basket-analytics-error" role="alert">
           Live analytics unavailable ({analyticsError}). Showing configured targets and cached data where available.
@@ -177,12 +110,14 @@ export default function BasketDetail() {
       <div className="an-basket-detail-grid">
         <div className="an-basket-detail-main">
           <BasketKpiStrip returns={analytics?.returns} loading={analyticsLoading} />
+          <BasketChartNote />
           <BasketGrowthChart analytics={analytics} loading={analyticsLoading} />
+          <BasketChartNote />
 
           <div className="an-basket-allocation-row">
             <BasketAllocationDonut
               slices={basket.portfolioConstruction || basket.distributionSlices}
-              title="Portfolio construction"
+              title="Illustrative fund-category mix"
             />
             <DistributionCard assetSlices={basket.assetSlices} />
           </div>
@@ -201,9 +136,10 @@ export default function BasketDetail() {
             />
           </div>
 
-          <BasketLockedHoldings basket={basket} paid={paid} onUnlock={scrollToUnlockForm} />
+          <BasketCategoryMix slices={basket.portfolioConstruction || basket.distributionSlices} />
 
           <BasketGrowthCalculator expectedReturn={basket.expectedReturn} basketName={basket.name} />
+          <BasketChartNote />
 
           {basket.idealForLabels?.length > 0 && (
             <div className="an-sb-card an-basket-ideal-card">
@@ -232,37 +168,12 @@ export default function BasketDetail() {
               </p>
             </div>
           </div>
-
-          {paid && basket.research?.length > 0 && (
-            <div className="an-sb-card an-basket-research-card">
-              <h3 className="an-card-heading">Research notes</h3>
-              {basket.research.map((r) => (
-                <div key={r.title} className="an-research-note">
-                  <div className="an-research-note__date">{r.date}</div>
-                  <strong>{r.title}</strong>
-                  <p>{r.excerpt}</p>
-                </div>
-              ))}
-            </div>
-          )}
         </div>
 
-        <BasketInvestSidebar
-          basket={basket}
-          paid={paid}
-          form={form}
-          onFormChange={onFormChange}
-          onPay={startPay}
-          paying={paying}
-          error={err}
-        />
+        <BasketInvestSidebar basket={basket} />
       </div>
 
-      <p className="an-compliance an-basket-detail-footnote">
-        *Expected return is illustrative target, not guaranteed. Mutual fund investments are subject to market risks.
-        Past performance does not guarantee future returns. Basket NAV is a synthetic model portfolio computed from
-        underlying scheme NAV history; actual investor returns may differ.
-      </p>
+      <InvestComplianceNote />
     </div>
   );
 }

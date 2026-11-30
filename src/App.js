@@ -47,7 +47,6 @@ import BasketLanding from "./basket/pages/BasketLanding";
 import BasketDetail from "./basket/pages/BasketDetail";
 import RiskProfilePage from "./basket/pages/RiskProfilePage";
 import GoalGPSPage from "./basket/pages/GoalGPSPage";
-import BasketPaymentSuccessPage from "./basket/pages/BasketPaymentSuccessPage";
 import BasketAdminPage from "./basket/pages/BasketAdminPage";
 import ScreenersHub from "./screeners/pages/ScreenersHub";
 import SectorRotationDashboard from "./screeners/pages/SectorRotationDashboard";
@@ -149,7 +148,7 @@ function App() {
             <Route path="risk-profile" element={<RiskProfilePage />} />
             <Route path="goals" element={<GoalGPSPage />} />
             <Route path="dashboard" element={<Navigate to="/invest/baskets" replace />} />
-            <Route path="payment-success" element={<BasketPaymentSuccessPage />} />
+            <Route path="payment-success" element={<Navigate to="/invest/baskets" replace />} />
             <Route path="admin" element={<BasketAdminPage />} />
           </Route>
         </Route>

@@ -8,9 +8,9 @@ export default function BasketPersonalitySection({ ctaHref = '/invest/baskets' }
     <section className="an-basket-personality">
       <div className="an-basket-personality__head">
         <p className="an-basket-landing-eyebrow">Mutual fund baskets</p>
-        <h2 className="an-section-title">Choose Your Investment Personality</h2>
+        <h2 className="an-section-title">Explore by Investment Personality</h2>
         <p className="an-sb-muted">
-          Risk-first portfolio design — pick the basket that matches how you think about money, not just returns.
+          Risk-first illustrations — see how a portfolio can be spread across fund categories. Not recommendations.
         </p>
       </div>
       <div className="an-basket-personality__grid">
@@ -35,7 +35,7 @@ export default function BasketPersonalitySection({ ctaHref = '/invest/baskets' }
       </div>
       <div className="an-basket-personality__foot">
         <Link to={ctaHref} className="an-btn-primary">
-          Explore all baskets
+          Explore all illustrations
         </Link>
       </div>
     </section>

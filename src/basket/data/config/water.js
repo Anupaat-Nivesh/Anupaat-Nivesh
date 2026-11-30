@@ -1,7 +1,5 @@
 import { performanceSeries } from './shared.js';
 
-const BASKET_UNLOCK_PRICE = 4999;
-
 const water = {
   id: 'water',
   element: 'water',
@@ -16,8 +14,6 @@ const water = {
   horizonYears: '5+ Years',
   expectedReturn: 11.15,
   minInvestment: 15000,
-  price: BASKET_UNLOCK_PRICE,
-  priceLabel: 'One-Time Access',
   fundCount: 6,
   tags: ['Balanced', 'Moderate', 'Multi-Asset'],
   volatilityPct: 52,
@@ -92,6 +88,7 @@ const water = {
     riskControl: 9,
     overall: 8.6,
   },
+  /** INTERNAL / admin only — never render scheme names, AMCs or scheme codes on public pages. */
   funds: [
     { scheme: 'Parag Parikh Flexi Cap Fund', pct: 20, overlap: 'Core', schemeCode: 122639 },
     { scheme: 'Kotak Nifty 50 Index Fund', pct: 20, overlap: 'Core', schemeCode: 148978 },

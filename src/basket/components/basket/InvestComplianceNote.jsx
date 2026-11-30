@@ -1,5 +1,5 @@
 import React from 'react';
-import { BASKET_UNLOCK_PRICE } from '../../data/baskets';
+import { BASKET_DISCLAIMER } from '../../data/baskets';
 
 export default function InvestComplianceNote() {
   return (
@@ -16,16 +16,7 @@ export default function InvestComplianceNote() {
       </div>
       <div className="an-invest-disclaimer__body">
         <p className="an-invest-disclaimer__title">Important information</p>
-        <p>
-          Mutual fund investments are subject to market risks. Read all scheme-related documents carefully before
-          investing.
-        </p>
-        <p>
-          <strong>Mutual fund baskets</strong> are offered on a direct-plan unlock model (₹
-          {BASKET_UNLOCK_PRICE.toLocaleString('en-IN')} one-time fee per basket via Razorpay).
-          <strong> Regular funds</strong> may be invested through your distributor relationship — we earn AMC
-          commission; no separate platform fee for research on this site.
-        </p>
+        <p>{BASKET_DISCLAIMER}</p>
       </div>
     </aside>
   );

@@ -9,7 +9,6 @@ import React, {
 import { defaultBaskets, mergeBasketCatalog } from '../data/baskets';
 
 const STORAGE_USER = 'an_basket_user';
-const STORAGE_UNLOCKED = 'an_basket_unlocked';
 const STORAGE_PREMIUM = 'an_basket_premium';
 const STORAGE_GOALS = 'an_basket_goals';
 const STORAGE_RISK = 'an_basket_risk_profile';
@@ -29,7 +28,6 @@ const BasketUserContext = createContext(null);
 
 export function BasketUserProvider({ children }) {
   const [user, setUser] = useState(() => readJson(STORAGE_USER, null));
-  const [unlockedIds, setUnlockedIds] = useState(() => readJson(STORAGE_UNLOCKED, []));
   const [premium, setPremium] = useState(() => localStorage.getItem(STORAGE_PREMIUM) === '1');
   const [goals, setGoals] = useState(() => readJson(STORAGE_GOALS, []));
   const [riskProfile, setRiskProfile] = useState(() => readJson(STORAGE_RISK, null));
@@ -40,10 +38,6 @@ export function BasketUserProvider({ children }) {
     if (user) localStorage.setItem(STORAGE_USER, JSON.stringify(user));
     else localStorage.removeItem(STORAGE_USER);
   }, [user]);
-
-  useEffect(() => {
-    localStorage.setItem(STORAGE_UNLOCKED, JSON.stringify(unlockedIds));
-  }, [unlockedIds]);
 
   useEffect(() => {
     localStorage.setItem(STORAGE_PREMIUM, premium ? '1' : '0');
@@ -71,15 +65,6 @@ export function BasketUserProvider({ children }) {
     [adminOverrides]
   );
 
-  const hasAccess = useCallback(
-    (basketId) => premium || unlockedIds.includes(basketId),
-    [premium, unlockedIds]
-  );
-
-  const unlockBasket = useCallback((basketId) => {
-    setUnlockedIds((prev) => (prev.includes(basketId) ? prev : [...prev, basketId]));
-  }, []);
-
   const setAdminCatalogPatch = useCallback((patches) => {
     setAdminOverrides(Array.isArray(patches) ? patches : []);
   }, []);
@@ -88,11 +73,8 @@ export function BasketUserProvider({ children }) {
     () => ({
       user,
       setUser,
-      unlockedIds,
       premium,
       setPremium,
-      unlockBasket,
-      hasAccess,
       goals,
       setGoals,
       riskProfile,
@@ -105,10 +87,7 @@ export function BasketUserProvider({ children }) {
     }),
     [
       user,
-      unlockedIds,
       premium,
-      unlockBasket,
-      hasAccess,
       goals,
       riskProfile,
       darkMode,

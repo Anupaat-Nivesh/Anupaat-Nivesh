@@ -27,7 +27,6 @@ export default function BasketAdminPage() {
   const save = () => {
     const patches = rows.map((r) => ({
       id: r.id,
-      price: Number(r.price),
       minInvestment: Number(r.minInvestment),
     }));
     setAdminCatalogPatch(patches);
@@ -45,7 +44,7 @@ export default function BasketAdminPage() {
             <input id="ap" type="password" value={pwd} onChange={(e) => setPwd(e.target.value)} autoComplete="off" />
           </div>
           <button type="submit" className="an-btn-primary">
-            Unlock admin
+            Sign in
           </button>
         </form>
         <Link to="/invest/baskets" style={{ display: 'block', marginTop: 16, fontSize: '0.85rem' }}>
@@ -58,14 +57,13 @@ export default function BasketAdminPage() {
   return (
     <section style={{ paddingTop: '1rem' }}>
       <h1 style={{ fontSize: '1.5rem', fontWeight: 800 }}>Basket administration</h1>
-      <p className="an-muted">No-code-style panel: pricing & floors persisted client-side for this build.</p>
+      <p className="an-muted">No-code-style panel: minimum-investment floors persisted client-side for this build. Underlying schemes below are internal and are never shown on public pages.</p>
 
       <div style={{ overflowX: 'auto', marginTop: '1.25rem' }} className="an-glass-card">
         <table style={{ width: '100%', fontSize: '0.85rem', borderCollapse: 'collapse' }}>
           <thead>
             <tr style={{ textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
               <th style={{ padding: 12 }}>Basket</th>
-              <th style={{ padding: 12 }}>Price (₹)</th>
               <th style={{ padding: 12 }}>Min inv (₹)</th>
             </tr>
           </thead>
@@ -74,17 +72,6 @@ export default function BasketAdminPage() {
               <tr key={r.id} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
                 <td style={{ padding: 12 }}>
                   {r.symbol} {r.name}
-                </td>
-                <td style={{ padding: 12 }}>
-                  <input
-                    type="number"
-                    value={r.price}
-                    onChange={(e) => {
-                      const v = e.target.value;
-                      setRows((prev) => prev.map((x, i) => (i === idx ? { ...x, price: v } : x)));
-                    }}
-                    style={{ width: 100 }}
-                  />
                 </td>
                 <td style={{ padding: 12 }}>
                   <input
@@ -102,6 +89,38 @@ export default function BasketAdminPage() {
           </tbody>
         </table>
       </div>
+
+      <h2 style={{ fontSize: '1.1rem', fontWeight: 700, marginTop: '1.75rem' }}>Underlying schemes (internal)</h2>
+      <p className="an-muted" style={{ fontSize: '0.8rem' }}>
+        Admin view only. Public pages show fund-category level allocation.
+      </p>
+      {catalog.map((b) => (
+        <div key={b.id} style={{ overflowX: 'auto', marginTop: '0.75rem' }} className="an-glass-card">
+          <table style={{ width: '100%', fontSize: '0.85rem', borderCollapse: 'collapse' }}>
+            <caption style={{ textAlign: 'left', padding: 12, fontWeight: 700 }}>
+              {b.symbol} {b.name}
+            </caption>
+            <thead>
+              <tr style={{ textAlign: 'left', borderBottom: '1px solid rgba(255,255,255,0.1)' }}>
+                <th style={{ padding: 12 }}>Scheme</th>
+                <th style={{ padding: 12 }}>Scheme code</th>
+                <th style={{ padding: 12 }}>Role</th>
+                <th style={{ padding: 12 }}>Weight</th>
+              </tr>
+            </thead>
+            <tbody>
+              {(b.funds || []).map((f) => (
+                <tr key={f.schemeCode} style={{ borderBottom: '1px solid rgba(255,255,255,0.06)' }}>
+                  <td style={{ padding: 12 }}>{f.scheme}</td>
+                  <td style={{ padding: 12 }}>{f.schemeCode}</td>
+                  <td style={{ padding: 12 }}>{f.overlap}</td>
+                  <td style={{ padding: 12 }}>{f.pct}%</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+      ))}
 
       <div style={{ marginTop: 16, display: 'flex', gap: 10, flexWrap: 'wrap' }}>
         <button type="button" className="an-btn-primary" onClick={save}>

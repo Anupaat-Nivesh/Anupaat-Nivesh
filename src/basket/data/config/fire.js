@@ -1,7 +1,5 @@
 import { performanceSeries } from './shared.js';
 
-const BASKET_UNLOCK_PRICE = 4999;
-
 const fire = {
   id: 'fire',
   element: 'fire',
@@ -16,8 +14,6 @@ const fire = {
   horizonYears: '7+ Years',
   expectedReturn: 13.35,
   minInvestment: 25000,
-  price: BASKET_UNLOCK_PRICE,
-  priceLabel: 'One-Time Access',
   fundCount: 6,
   tags: ['Aggressive', 'Growth', 'Long-Term', 'Multi-cap'],
   volatilityPct: 82,
@@ -94,6 +90,7 @@ const fire = {
     riskControl: 7,
     overall: 8.5,
   },
+  /** INTERNAL / admin only — never render scheme names, AMCs or scheme codes on public pages. */
   funds: [
     { scheme: 'Kotak Large & Midcap Fund', pct: 25, overlap: 'Core', schemeCode: 120158 },
     { scheme: 'Parag Parikh Flexi Cap Fund', pct: 25, overlap: 'Core', schemeCode: 122639 },

@@ -615,3 +615,39 @@
     flex-direction: column;
   }
 }
+
+/* Compliance: illustration tag, chart note, card CTA */
+.an-basket-grid__cell {
+  flex-direction: column;
+  gap: 0.6rem;
+}
+
+.an-basket-grid__cell > .an-basket-card {
+  flex: 1 1 auto;
+}
+
+.an-basket-card__talk-btn {
+  display: inline-flex;
+  justify-content: center;
+  text-align: center;
+  text-decoration: none;
+}
+
+.an-basket-illustration-tag {
+  display: inline-block;
+  margin: 0 0 0.6rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid currentColor;
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  opacity: 0.9;
+}
+
+.an-basket-chart-note {
+  margin: 0.5rem 0 1rem;
+  font-size: 0.8rem;
+  line-height: 1.4;
+  opacity: 0.75;
+}

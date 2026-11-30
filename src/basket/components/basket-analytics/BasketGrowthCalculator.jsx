@@ -23,7 +23,7 @@ export default function BasketGrowthCalculator({ expectedReturn, basketName }) {
     <section className="an-basket-calc">
       <h2 className="an-card-heading">Growth calculator</h2>
       <p className="an-sb-muted">
-        Illustrative lumpsum projection for {basketName} at {cagr}% assumed CAGR — not a guarantee.
+        Illustrative lumpsum projection for {basketName} at an assumed {cagr}% CAGR — not a forecast or guarantee.
       </p>
       <div className="an-basket-calc__slider">
         <label htmlFor="calc-amt">

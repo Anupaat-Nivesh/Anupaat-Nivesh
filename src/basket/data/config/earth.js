@@ -1,7 +1,5 @@
 import { performanceSeries } from './shared.js';
 
-const BASKET_UNLOCK_PRICE = 4999;
-
 const earth = {
   id: 'earth',
   element: 'earth',
@@ -16,8 +14,6 @@ const earth = {
   horizonYears: '3+ Years',
   expectedReturn: 9.7,
   minInvestment: 10000,
-  price: BASKET_UNLOCK_PRICE,
-  priceLabel: 'One-Time Access',
   fundCount: 6,
   tags: ['Conservative', 'Capital preservation', 'Income'],
   volatilityPct: 28,
@@ -94,6 +90,7 @@ const earth = {
     riskControl: 9.5,
     overall: 8.2,
   },
+  /** INTERNAL / admin only — never render scheme names, AMCs or scheme codes on public pages. */
   funds: [
     { scheme: 'Parag Parikh Flexi Cap Fund', pct: 10, overlap: 'Core', schemeCode: 122639 },
     { scheme: 'Axis Nifty 100 Index Fund', pct: 15, overlap: 'Core', schemeCode: 147666 },

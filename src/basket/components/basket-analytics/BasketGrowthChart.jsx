@@ -62,7 +62,7 @@ export default function BasketGrowthChart({ analytics, loading }) {
       <div className="an-basket-growth__head">
         <div>
           <h2 className="an-card-heading">Growth of ₹1,00,000</h2>
-          <p className="an-sb-muted">Synthetic basket NAV vs benchmarks (normalized to 100 at inception)</p>
+          <p className="an-sb-muted">Illustrative model NAV vs benchmarks (normalized to 100 at inception)</p>
         </div>
         <div className="an-basket-growth__summary">
           <div>
@@ -70,7 +70,7 @@ export default function BasketGrowthChart({ analytics, loading }) {
             <strong>{loading ? '…' : formatLakh(growth?.basket)}</strong>
           </div>
           <div>
-            <span>Absolute return</span>
+            <span>Absolute change</span>
             <strong className="an-return-pos">
               {loading ? '…' : basketRet != null ? `+${basketRet}%` : '—'}
             </strong>

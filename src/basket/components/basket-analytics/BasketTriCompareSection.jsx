@@ -1,5 +1,7 @@
 import React, { useMemo } from 'react';
 import { Link } from 'react-router-dom';
+import BasketChartNote from '../basket/BasketChartNote';
+import BasketIllustrationTag from '../basket/BasketIllustrationTag';
 import useBasketAnalytics from '../../hooks/useBasketAnalytics';
 import {
   elementalBaskets,
@@ -12,8 +14,8 @@ import {
 } from '../../data/config/index.js';
 
 const LIVE_PERF_ROWS = [
-  { key: 'return1y', label: '1Y return (live NAV)' },
-  { key: 'cagr3y', label: '3Y CAGR (live NAV)' },
+  { key: 'return1y', label: '1Y return (model NAV)' },
+  { key: 'cagr3y', label: '3Y CAGR (model NAV)' },
   { key: 'currentNav', label: 'Basket NAV' },
   { key: 'growth1Lakh', label: 'Growth of ₹1L', format: 'lakh' },
 ];
@@ -69,8 +71,9 @@ export default function BasketTriCompareSection() {
     <section className="an-tri-compare">
       <h2 className="an-section-title">FIRE · WATER · EARTH</h2>
       <p className="an-sb-muted an-tri-compare__lead">
-        Compare risk profile, allocation, live NAV performance, and illustrative growth projections.
+        Compare risk profile, allocation, model NAV performance, and illustrative growth projections.
       </p>
+      <BasketIllustrationTag />
 
       <div className="an-tri-compare__table-wrap">
         <table className="an-tri-compare__table">
@@ -98,7 +101,7 @@ export default function BasketTriCompareSection() {
 
             <tr className="an-tri-compare__section-row">
               <td colSpan={elementalBaskets.length + 1}>
-                <strong>Live performance</strong> (synthetic basket NAV)
+                <strong>Model performance</strong> (illustrative basket NAV)
               </td>
             </tr>
             {LIVE_PERF_ROWS.map((row) => (
@@ -123,7 +126,7 @@ export default function BasketTriCompareSection() {
             ))}
             {anyLoading && (
               <tr className="an-tri-compare__loading-hint">
-                <td colSpan={elementalBaskets.length + 1}>Loading live metrics…</td>
+                <td colSpan={elementalBaskets.length + 1}>Loading model metrics…</td>
               </tr>
             )}
 
@@ -174,9 +177,9 @@ export default function BasketTriCompareSection() {
         ))}
       </div>
 
+      <BasketChartNote />
       <p className="an-compliance an-tri-compare__disclaimer">
-        *Growth projections use expected return assumptions from basket configuration — illustrative only.
-        Live performance metrics are computed from underlying scheme NAV history where available.
+        *Growth projections use assumed return figures — illustrative only, not a forecast or guarantee.
       </p>
     </section>
   );
