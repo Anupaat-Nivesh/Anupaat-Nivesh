@@ -124,7 +124,7 @@ export default function FundDetailSidebar({
 
       <div className="an-fund-sidebar-cta">
         <Link to="/talk-to-us" className="an-fund-cta-btn an-fund-cta-btn--primary">
-          Book consultation
+          Talk to Anupaat Nivesh
         </Link>
         <Link to="/invest/baskets" className="an-fund-cta-btn an-fund-cta-btn--secondary">
           Explore baskets
