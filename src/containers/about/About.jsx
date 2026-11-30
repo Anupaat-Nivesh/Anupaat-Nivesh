@@ -56,7 +56,7 @@ const About = () => {
                             </div>
                             <div className='aboutus-wrapper'>
                                 <div className="check-pointer"><BsFillCheckCircleFill className='check-icon' /></div>
-                                <div className="points-text">Access to curated mutual funds and equity baskets</div>
+                                <div className="points-text">Access to curated mutual funds and illustrative mutual fund baskets</div>
                             </div>
                             <div className='aboutus-wrapper'>
                                 <div className="check-pointer"><BsFillCheckCircleFill className='check-icon' /></div>
@@ -116,4 +116,4 @@ const About = () => {
     )
 }
 
-export default About
+export default About

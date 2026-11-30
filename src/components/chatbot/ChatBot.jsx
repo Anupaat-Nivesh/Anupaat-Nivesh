@@ -1264,7 +1264,7 @@ const ChatBot = ({ standalone = false }) => {
       setIsTyping(false);
       return response; // Return immediately to prevent LLM Agent from overriding
     }
-    // Equity Investment / Equity Basket
+    // Equity Investment
     // NOTE: We do not auto-open calculators for education queries. Let the LLM Agent educate first.
     else if (message.toLowerCase().includes('equity investment') ||
       (message.toLowerCase().includes('equity') && message.toLowerCase().includes('investment'))) {
@@ -1294,13 +1294,6 @@ const ChatBot = ({ standalone = false }) => {
         quickReplies: ['Calculate SIP', 'Calculate Lumpsum', 'Contact'],
         showCTAs: false
       };
-    }
-    // Equity Basket / Product Exploration
-    else if (message.toLowerCase().includes('equity basket') ||
-      (message.toLowerCase().includes('equity') && message.toLowerCase().includes('basket'))) {
-      // Route to LLM Agent with PRODUCT_EXPLORATION intent
-      effectiveIntent = INTENTS.PRODUCT_EXPLORATION;
-      // Continue to LLM Agent flow below
     }
     // SIP Planning
     else if (message.toLowerCase().includes('sip planning') ||
@@ -1364,7 +1357,7 @@ const ChatBot = ({ standalone = false }) => {
           text: advisorResponse.text,
           sender: 'bot',
           timestamp: new Date(),
-          quickReplies: advisorResponse.quickReplies || ['Mutual Funds', 'Equity Basket', 'SIP Planning', 'Calculators']
+          quickReplies: advisorResponse.quickReplies || ['Mutual Funds', 'SIP Planning', 'Calculators']
         };
       }
     }
@@ -1700,7 +1693,7 @@ const ChatBot = ({ standalone = false }) => {
           responseKeys: response ? Object.keys(response) : []
         });
 
-        // Check for PRODUCT_EXPLORATION first (Equity Basket/Investment) before calling conversationFlow
+        // Check for PRODUCT_EXPLORATION first (product exploration) before calling conversationFlow
         const finalIntent = effectiveIntent || intent;
         const langResponses = responses[currentLang] || responses[LANGUAGES.HINGLISH];
         let intentResponse = null;
@@ -1709,27 +1702,27 @@ const ChatBot = ({ standalone = false }) => {
         console.log('🔍 Fallback: Checking intent', { finalIntent, isProductExploration: finalIntent === INTENTS.PRODUCT_EXPLORATION });
 
         if (finalIntent === INTENTS.PRODUCT_EXPLORATION) {
-          // For product exploration (like Equity Basket), provide informative response using website content
-          let equityBasketText;
-          let equityBasketReplies;
+          // For product exploration provide informative response using website content
+          let productText;
+          let productReplies;
 
           if (currentLang === LANGUAGES.HINGLISH) {
-            equityBasketText = "**Equity Basket** 📊\n\nEquity basket ek diversified portfolio hai jo different equity mutual funds ko combine karta hai. Long-term wealth creation ke liye designed, experienced advisors ke saath managed.\n\n**Benefits:**\n• Diversification across multiple funds\n• Risk management through allocation\n• Quality stocks aur disciplined allocation par focus\n• Long-term wealth creation potential\n\n**Anupaat Nivesh mein hum aapko right equity basket design karne mein help karte hain — balanced, risk-managed portfolio jo aapke financial goals ke saath align hota hai.**\n\nAap kis goal ke liye equity basket consider kar rahe hain?";
-            equityBasketReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+            productText = "**Mutual Fund Baskets** 📊\n\nMutual fund baskets illustrations hain jo dikhate hain ki portfolio alag-alag fund categories mein kaise spread ho sakta hai (FIRE, WATER, EARTH). Yeh sirf illustration hain — recommendation nahi.\n\nMutual fund investments market risk ke adheen hain, aur returns guaranteed nahi hote.\n\nAap kis goal ke liye explore kar rahe hain?";
+            productReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
           } else if (currentLang === LANGUAGES.HINDI) {
-            equityBasketText = "**इक्विटी बास्केट** 📊\n\nइक्विटी बास्केट एक विविध पोर्टफोलियो है जो विभिन्न इक्विटी म्यूचुअल फंड को जोड़ता है। दीर्घकालिक धन सृजन के लिए डिज़ाइन किया गया, अनुभवी सलाहकारों के साथ प्रबंधित।\n\n**लाभ:**\n• कई फंडों में विविधीकरण\n• आवंटन के माध्यम से जोखिम प्रबंधन\n• गुणवत्तापूर्ण स्टॉक और अनुशासित आवंटन पर फोकस\n• दीर्घकालिक धन सृजन की क्षमता\n\n**Anupaat Nivesh में हम आपको सही इक्विटी बास्केट डिजाइन करने में मदद करते हैं — संतुलित, जोखिम-प्रबंधित पोर्टफोलियो जो आपके वित्तीय लक्ष्यों के साथ संरेखित होता है।**\n\nआप किस लक्ष्य के लिए इक्विटी बास्केट पर विचार कर रहे हैं?";
-            equityBasketReplies = ['लक्ष्य योजना', 'SIP गणना', 'सलाहकार से बात करें'];
+            productText = "**म्यूचुअल फंड बास्केट** 📊\n\nम्यूचुअल फंड बास्केट केवल उदाहरण हैं जो दिखाते हैं कि पोर्टफोलियो अलग-अलग फंड श्रेणियों में कैसे बंट सकता है (FIRE, WATER, EARTH)। ये सिफारिश नहीं हैं।\n\nम्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं और रिटर्न की गारंटी नहीं है।\n\nआप किस लक्ष्य के लिए जानकारी चाहते हैं?";
+            productReplies = ['लक्ष्य योजना', 'SIP गणना', 'सलाहकार से बात करें'];
           } else if (currentLang === LANGUAGES.PUNJABI) {
-            equityBasketText = "**ਇਕੁਇਟੀ ਬਾਸਕਟ** 📊\n\nਇਕੁਇਟੀ ਬਾਸਕਟ ਇੱਕ ਵਿਭਿੰਨ ਪੋਰਟਫੋਲੀਓ ਹੈ ਜੋ ਵੱਖ-ਵੱਖ ਇਕੁਇਟੀ ਮਿਊਚੁਅਲ ਫੰਡਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ। ਲੰਬੇ ਸਮੇਂ ਦੀ ਦੌਲਤ ਸਿਰਜਣ ਲਈ ਡਿਜ਼ਾਈਨ ਕੀਤਾ, ਅਨੁਭਵੀ ਸਲਾਹਕਾਰਾਂ ਦੇ ਨਾਲ ਪ੍ਰਬੰਧਿਤ।\n\n**ਫਾਇਦੇ:**\n• ਕਈ ਫੰਡਾਂ ਵਿੱਚ ਵਿਭਿੰਨਤਾ\n• ਆਵੰਟਨ ਦੁਆਰਾ ਜੋਖਮ ਪ੍ਰਬੰਧਨ\n• ਗੁਣਵੱਤਾਪੂਰਨ ਸਟਾਕ ਅਤੇ ਅਨੁਸ਼ਾਸਿਤ ਆਵੰਟਨ 'ਤੇ ਫੋਕਸ\n• ਲੰਬੇ ਸਮੇਂ ਦੀ ਦੌਲਤ ਸਿਰਜਣ ਦੀ ਸੰਭਾਵਨਾ\n\n**Anupaat Nivesh ਵਿੱਚ ਅਸੀਂ ਤੁਹਾਨੂੰ ਸਹੀ ਇਕੁਇਟੀ ਬਾਸਕਟ ਡਿਜ਼ਾਈਨ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਾਂ — ਸੰਤੁਲਿਤ, ਜੋਖਮ-ਪ੍ਰਬੰਧਿਤ ਪੋਰਟਫੋਲੀਓ ਜੋ ਤੁਹਾਡੇ ਵਿੱਤੀ ਟੀਚਿਆਂ ਨਾਲ ਸੰਬੰਧਿਤ ਹੁੰਦਾ ਹੈ।**\n\nਤੁਸੀਂ ਕਿਸ ਟੀਚੇ ਲਈ ਇਕੁਇਟੀ ਬਾਸਕਟ 'ਤੇ ਵਿਚਾਰ ਕਰ ਰਹੇ ਹੋ?";
-            equityBasketReplies = ['ਟੀਚਾ ਯੋਜਨਾ', 'SIP ਗਣਨਾ', 'ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ'];
+            productText = "**ਮਿਊਚੁਅਲ ਫੰਡ ਬਾਸਕਟ** 📊\n\nਮਿਊਚੁਅਲ ਫੰਡ ਬਾਸਕਟ ਸਿਰਫ਼ ਉਦਾਹਰਣ ਹਨ ਜੋ ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ ਪੋਰਟਫੋਲੀਓ ਵੱਖ-ਵੱਖ ਫੰਡ ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚ ਕਿਵੇਂ ਵੰਡਿਆ ਜਾ ਸਕਦਾ ਹੈ (FIRE, WATER, EARTH)। ਇਹ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਹਨ।\n\nਮਿਊਚੁਅਲ ਫੰਡ ਨਿਵੇਸ਼ ਮਾਰਕੀਟ ਜੋਖਮਾਂ ਦੇ ਅਧੀਨ ਹਨ ਅਤੇ ਰਿਟਰਨ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।\n\nਤੁਸੀਂ ਕਿਸ ਟੀਚੇ ਲਈ ਜਾਣਕਾਰੀ ਚਾਹੁੰਦੇ ਹੋ?";
+            productReplies = ['ਟੀਚਾ ਯੋਜਨਾ', 'SIP ਗਣਨਾ', 'ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ'];
           } else {
-            equityBasketText = "**Equity Basket** 📊\n\nAn equity basket is a diversified portfolio that combines different equity mutual funds. Designed for long-term wealth creation, managed by experienced advisors with focus on quality stocks and disciplined allocation.\n\n**Benefits:**\n• Diversification across multiple funds\n• Risk management through allocation\n• Focus on quality stocks and disciplined allocation\n• Long-term wealth creation potential\n\n**At Anupaat Nivesh, we help you design the right equity basket — a balanced, risk-managed portfolio that aligns with your financial goals.**\n\nWhat goal are you considering an equity basket for?";
-            equityBasketReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+            productText = "**Mutual Fund Baskets** 📊\n\nMutual fund baskets are illustrations of how a portfolio can be spread across fund categories (FIRE, WATER, EARTH). They are for illustration only — not a recommendation.\n\nMutual fund investments are subject to market risks, and returns are not guaranteed.\n\nWhat goal are you exploring this for?";
+            productReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
           }
 
           intentResponse = {
-            text: equityBasketText,
-            quickReplies: equityBasketReplies
+            text: productText,
+            quickReplies: productReplies
           };
         } else if (finalIntent === INTENTS.HOW_TO_START_INVESTING) {
           // FUNCTIONAL FIX: For SIP-related queries, provide SIP-specific response
@@ -1807,27 +1800,27 @@ const ChatBot = ({ standalone = false }) => {
             } else if (finalIntent === INTENTS.FEAR_OR_RISK_CONCERN) {
               intentResponse2 = langResponses.fearRisk;
             } else if (finalIntent === INTENTS.PRODUCT_EXPLORATION) {
-              // For product exploration (like Equity Basket), provide informative response
-              let equityBasketText;
-              let equityBasketReplies;
+              // For product exploration provide informative response
+              let productText;
+              let productReplies;
 
               if (currentLang === LANGUAGES.HINGLISH) {
-                equityBasketText = "**Equity Basket** 📊\n\nEquity basket ek diversified portfolio hai jo different equity mutual funds ko combine karta hai.\n\n**Benefits:**\n• Diversification across multiple funds\n• Risk management through allocation\n• Long-term wealth creation potential\n\n**Anupaat Nivesh mein hum aapko right equity basket design karne mein help karte hain.**\n\nAap kis goal ke liye equity basket consider kar rahe hain?";
-                equityBasketReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+                productText = "**Mutual Fund Baskets** 📊\n\nMutual fund baskets illustrations hain jo dikhate hain ki portfolio alag-alag fund categories mein kaise spread ho sakta hai (FIRE, WATER, EARTH). Yeh sirf illustration hain — recommendation nahi.\n\nMutual fund investments market risk ke adheen hain, aur returns guaranteed nahi hote.\n\nAap kis goal ke liye explore kar rahe hain?";
+                productReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
               } else if (currentLang === LANGUAGES.HINDI) {
-                equityBasketText = "**इक्विटी बास्केट** 📊\n\nइक्विटी बास्केट एक विविध पोर्टफोलियो है जो विभिन्न इक्विटी म्यूचुअल फंड को जोड़ता है।\n\n**लाभ:**\n• कई फंडों में विविधीकरण\n• आवंटन के माध्यम से जोखिम प्रबंधन\n• दीर्घकालिक धन सृजन की क्षमता\n\n**Anupaat Nivesh में हम आपको सही इक्विटी बास्केट डिजाइन करने में मदद करते हैं।**\n\nआप किस लक्ष्य के लिए इक्विटी बास्केट पर विचार कर रहे हैं?";
-                equityBasketReplies = ['लक्ष्य योजना', 'SIP गणना', 'सलाहकार से बात करें'];
+                productText = "**म्यूचुअल फंड बास्केट** 📊\n\nम्यूचुअल फंड बास्केट केवल उदाहरण हैं जो दिखाते हैं कि पोर्टफोलियो अलग-अलग फंड श्रेणियों में कैसे बंट सकता है (FIRE, WATER, EARTH)। ये सिफारिश नहीं हैं।\n\nम्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं और रिटर्न की गारंटी नहीं है।\n\nआप किस लक्ष्य के लिए जानकारी चाहते हैं?";
+                productReplies = ['लक्ष्य योजना', 'SIP गणना', 'सलाहकार से बात करें'];
               } else if (currentLang === LANGUAGES.PUNJABI) {
-                equityBasketText = "**ਇਕੁਇਟੀ ਬਾਸਕਟ** 📊\n\nਇਕੁਇਟੀ ਬਾਸਕਟ ਇੱਕ ਵਿਭਿੰਨ ਪੋਰਟਫੋਲੀਓ ਹੈ ਜੋ ਵੱਖ-ਵੱਖ ਇਕੁਇਟੀ ਮਿਊਚੁਅਲ ਫੰਡਾਂ ਨੂੰ ਜੋੜਦਾ ਹੈ।\n\n**ਫਾਇਦੇ:**\n• ਕਈ ਫੰਡਾਂ ਵਿੱਚ ਵਿਭਿੰਨਤਾ\n• ਆਵੰਟਨ ਦੁਆਰਾ ਜੋਖਮ ਪ੍ਰਬੰਧਨ\n• ਲੰਬੇ ਸਮੇਂ ਦੀ ਦੌਲਤ ਸਿਰਜਣ ਦੀ ਸੰਭਾਵਨਾ\n\n**Anupaat Nivesh ਵਿੱਚ ਅਸੀਂ ਤੁਹਾਨੂੰ ਸਹੀ ਇਕੁਇਟੀ ਬਾਸਕਟ ਡਿਜ਼ਾਈਨ ਕਰਨ ਵਿੱਚ ਮਦਦ ਕਰਦੇ ਹਾਂ।**\n\nਤੁਸੀਂ ਕਿਸ ਟੀਚੇ ਲਈ ਇਕੁਇਟੀ ਬਾਸਕਟ 'ਤੇ ਵਿਚਾਰ ਕਰ ਰਹੇ ਹੋ?";
-                equityBasketReplies = ['ਟੀਚਾ ਯੋਜਨਾ', 'SIP ਗਣਨਾ', 'ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ'];
+                productText = "**ਮਿਊਚੁਅਲ ਫੰਡ ਬਾਸਕਟ** 📊\n\nਮਿਊਚੁਅਲ ਫੰਡ ਬਾਸਕਟ ਸਿਰਫ਼ ਉਦਾਹਰਣ ਹਨ ਜੋ ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ ਪੋਰਟਫੋਲੀਓ ਵੱਖ-ਵੱਖ ਫੰਡ ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚ ਕਿਵੇਂ ਵੰਡਿਆ ਜਾ ਸਕਦਾ ਹੈ (FIRE, WATER, EARTH)। ਇਹ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਹਨ।\n\nਮਿਊਚੁਅਲ ਫੰਡ ਨਿਵੇਸ਼ ਮਾਰਕੀਟ ਜੋਖਮਾਂ ਦੇ ਅਧੀਨ ਹਨ ਅਤੇ ਰਿਟਰਨ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।\n\nਤੁਸੀਂ ਕਿਸ ਟੀਚੇ ਲਈ ਜਾਣਕਾਰੀ ਚਾਹੁੰਦੇ ਹੋ?";
+                productReplies = ['ਟੀਚਾ ਯੋਜਨਾ', 'SIP ਗਣਨਾ', 'ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ'];
               } else {
-                equityBasketText = "**Equity Basket** 📊\n\nAn equity basket is a diversified portfolio that combines different equity mutual funds.\n\n**Benefits:**\n• Diversification across multiple funds\n• Risk management through allocation\n• Long-term wealth creation potential\n\n**At Anupaat Nivesh, we help you design the right equity basket.**\n\nWhat goal are you considering an equity basket for?";
-                equityBasketReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+                productText = "**Mutual Fund Baskets** 📊\n\nMutual fund baskets are illustrations of how a portfolio can be spread across fund categories (FIRE, WATER, EARTH). They are for illustration only — not a recommendation.\n\nMutual fund investments are subject to market risks, and returns are not guaranteed.\n\nWhat goal are you exploring this for?";
+                productReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
               }
 
               intentResponse2 = {
-                text: equityBasketText,
-                quickReplies: equityBasketReplies
+                text: productText,
+                quickReplies: productReplies
               };
             }
 

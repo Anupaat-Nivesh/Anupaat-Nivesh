@@ -14,9 +14,6 @@ import retirement from "../src/assets/Icons/retirement.png";
 import {IoBulbSharp} from "react-icons/io5";
 import {GiHealthNormal,GiOpenBook, GiWallet, GiCharacter} from "react-icons/gi";
 
-import equityImg1 from "../src/assets/illustrations/equityImg1.svg";
-import equityImg2 from "../src/assets/illustrations/equityImg2.svg";
-import equityImg3 from "../src/assets/illustrations/equityImg3.svg";
 
 import partnerDataImg1 from '../src/assets/illustrations/partnerTrust.svg';
 import partnerDataImg2 from '../src/assets/illustrations/partnerTechnology.svg';
@@ -377,35 +374,6 @@ export const mutualFundData = [
   
 ];
 
-/*=====================EQUITY BASKET PAGE DATA============================*/
-
-export const equityBasketData = [
-  {
-    id: 1,
-    icon: equityImg1,
-    title: "Simple to Understand",
-    description: "iBaskets are modern investing products based on simple ideas you can understand",
-    color: "#EEF8F9",
-  },
-  {
-    id: 2,
-    icon:equityImg2,
-    title: "Scientific Investment Models",
-  
-    description: "Models are rule based and systematic investing techniques. They are built and proved with Science and Math",
-    color:"#fcf2f2",
-  },
-  {
-    id: 3,
-    icon:equityImg3,
-    title: "Make Productive Portfolio",
-   
-    description: "Right proportional investment can generate alpha returns for your portfolio",
-    color:"#f2f2ff",
-  }
-  ];
-
-
   /*=====================PARTNER WITH US  PAGE DATA============================*/
 
 export const partnerData = [
@@ -427,7 +395,7 @@ export const partnerData = [
     id: 3,
     icon:partnerDataImg3,
     title: "BE A PART OF CHANGE IN THE INVESTMENT INDUSTRY",
-   description: "Get Access to our curated Mutual Fund Basket & iBaskets for your customers",
+   description: "Get Access to our curated Mutual Fund Baskets for your customers",
    color:"#f2f2ff",
   }
   ];

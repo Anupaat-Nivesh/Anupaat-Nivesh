@@ -46,17 +46,6 @@ export const Carousel = () => {
             img1120w: require("../../assets/illustrations/carousel1-illustration-1120w.webp"),
             img: require("../../assets/illustrations/carousel1-illustration.webp"),
         },
-        {
-            id: 4,
-            title: "Stocks",
-            description: "Be a part of the next ",
-            bold: 'Investment Wave',
-            subDescription: "You will make big money if you don't go behind quick money.",
-            subText: "Subscribe to our curated Equity Baskets & be ahead in your investment journey",
-            img560w: require("../../assets/illustrations/carousel3-illustration-560w.webp"),
-            img1120w: require("../../assets/illustrations/carousel3-illustration-1120w.webp"),
-            img: require("../../assets/illustrations/carousel3-illustration.webp"),
-        },
     ];
 
     return (

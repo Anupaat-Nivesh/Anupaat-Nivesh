@@ -120,7 +120,7 @@ export const investProducts = [
       'Experienced investors with surplus capital and long horizons',
       'Those who understand illiquidity and private-market risks',
       'Investors seeking pre-IPO exposure with proper due diligence',
-      'HNIs diversifying beyond traditional equity baskets',
+      'HNIs diversifying beyond traditional listed-market holdings',
     ],
     status: 'coming_soon',
     ctaLabel: 'Talk to Anupaat Nivesh',
