@@ -24,8 +24,8 @@ const WhatsAppCTA = () => {
   // Get WhatsApp number from environment variable
   // Clean the number: remove spaces, +, -, and other non-digit characters
   // Fallback to default number if env var not loaded (for development/testing)
-  const rawNumber = process.env.REACT_APP_WHATSAPP_NUMBER || '919501185200';
-  const whatsappNumber = rawNumber ? rawNumber.replace(/[\s\+\-\(\)]/g, '') : '919501185200';
+  const rawNumber = process.env.REACT_APP_WHATSAPP_NUMBER || '919501195200';
+  const whatsappNumber = rawNumber ? rawNumber.replace(/[\s\+\-\(\)]/g, '') : '919501195200';
   
   // Default pre-filled message
   const defaultMessage = 'Hi Anupaat Nivesh, I have a question about mutual funds / SIP.';
