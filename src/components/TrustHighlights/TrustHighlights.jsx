@@ -24,12 +24,12 @@ const HIGHLIGHTS = [
     {
         icon: <HiOutlineUserGroup size={26} aria-hidden="true" />,
         title: 'Investor-First Philosophy',
-        text: 'Unbiased advice. Skin in the game. Always your goals first.',
+        text: 'Transparent information. Skin in the game. Always your goals first.',
     },
     {
         icon: <HiOutlineSparkles size={26} aria-hidden="true" />,
-        title: 'Personalized Guidance',
-        text: 'A dedicated advisor for your goals, risk profile and timeline.',
+        title: 'Goal-based SIP support',
+        text: 'A dedicated relationship manager for your goals, risk profile and timeline.',
     },
     {
         icon: <HiOutlineDeviceMobile size={26} aria-hidden="true" />,
@@ -56,7 +56,7 @@ const TrustHighlights = () => {
                     Built Around <span className="section-heading-focus">Trust</span> &amp; Long-Term Wealth Creation
                 </h2>
                 <p className="trust-highlights__lede">
-                    AMFI-registered. BSE Star MF. Advisor-led, technology-enabled.
+                    AMFI-registered Mutual Fund Distributor (ARN-347085). BSE StAR MF. Relationship-led, technology-enabled.
                 </p>
             </div>
 

@@ -103,7 +103,7 @@ export default function FooterCTA() {
         <p className="mx-auto mt-12 max-w-3xl text-center text-[0.9375rem] leading-relaxed text-mdif-textSoft sm:text-base">
           Disclaimer: MarketCompass materials are for education and framework illustration only. They
           are not investment advice or a recommendation to buy or sell any security. Past or sample
-          readings are not indicative of future results. Consult a qualified advisor before investing.
+          readings are not indicative of future results. Read all scheme-related documents carefully before investing.
         </p>
         <p className="mt-6 text-center text-sm text-mdif-textSoft sm:text-[0.9375rem]">
           © {new Date().getFullYear()} Anupaat Nivesh · MarketCompass

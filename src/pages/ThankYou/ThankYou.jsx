@@ -28,18 +28,18 @@ const ThankYou = () => {
     if (formType === 'portfolio_review') {
       return {
         title: 'Thank You for Your Interest!',
-        message: 'We\'ve received your portfolio review request. Our team will analyze your current investments and get back to you within 24 hours with personalized recommendations.',
+        message: 'We\'ve received your portfolio review request. Our team will analyze your current investments and get back to you within 24 hours with next steps.',
         nextSteps: [
           'Check your email for confirmation',
-          'Our advisor will review your portfolio',
-          'You\'ll receive personalized recommendations',
+          'Our team will review your portfolio',
+          'You\'ll hear back from our team with next steps',
           'Schedule a call to discuss your plan'
         ]
       };
     }
     return {
       title: 'Thank You for Contacting Us!',
-      message: 'We\'ve received your consultation request. Our team will get back to you within 24 hours to schedule a convenient time for your free consultation.',
+      message: 'We\'ve received your consultation request. Our team will get back to you within 24 hours to schedule a convenient time for your free call.',
       nextSteps: [
         'Check your email for confirmation',
         'Our team will contact you within 24 hours',

@@ -77,7 +77,7 @@ const Tools = () => {
           Tools built for <span className="section-heading-focus">clarity</span>
         </h1>
         <p className="tools-lede">
-          Calculators, organisers, and guided journeys — the same disciplined lens we use in advisory,
+          Calculators, organisers, and guided journeys — the same disciplined lens we use with our clients,
           packaged so you can explore at your own pace.
         </p>
         <div className="tools-hero-actions">

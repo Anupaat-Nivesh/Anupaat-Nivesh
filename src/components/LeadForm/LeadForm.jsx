@@ -138,7 +138,7 @@ const LeadForm = ({
         const sourceDescription = formData.source === 'hero_section' ? 'the hero section' : 
                                   formData.source === 'homepage' ? 'the homepage section' : 
                                   formData.source;
-        messageTextarea.value = `${formData.subject}\n\nFinancial Goal: ${formData.goal}\nSource: ${formData.source}\n\nThis is a ${formType === 'portfolio_review' ? 'Portfolio Review' : 'Free Consultation'} request from ${sourceDescription}.`;
+        messageTextarea.value = `${formData.subject}\n\nFinancial Goal: ${formData.goal}\nSource: ${formData.source}\n\nThis is a ${formType === 'portfolio_review' ? 'Portfolio Review' : 'Free Call'} request from ${sourceDescription}.`;
       }
 
       // Send via EmailJS - reusing existing contact form template
@@ -219,7 +219,7 @@ const LeadForm = ({
           name="message" 
           style={{ display: 'none' }}
           readOnly
-          value={`${formData.subject}\n\nFinancial Goal: ${formData.goal || 'Not specified'}\nSource: ${formData.source}\n\nThis is a ${formType === 'portfolio_review' ? 'Portfolio Review' : 'Free Consultation'} request from ${formData.source === 'hero_section' ? 'the hero section' : formData.source === 'homepage' ? 'the homepage section' : formData.source}.`}
+          value={`${formData.subject}\n\nFinancial Goal: ${formData.goal || 'Not specified'}\nSource: ${formData.source}\n\nThis is a ${formType === 'portfolio_review' ? 'Portfolio Review' : 'Free Call'} request from ${formData.source === 'hero_section' ? 'the hero section' : formData.source === 'homepage' ? 'the homepage section' : formData.source}.`}
         />
         
         <div className="form-group">
@@ -324,7 +324,7 @@ const LeadForm = ({
           className="btn btn-primary lead-form-submit"
           disabled={isSubmitting}
         >
-          {isSubmitting ? 'Submitting...' : (formType === 'portfolio_review' ? 'Get Free Portfolio Review' : 'Get Free Consultation')}
+          {isSubmitting ? 'Submitting...' : (formType === 'portfolio_review' ? 'Get Free Portfolio Review' : 'Get Free Call')}
         </button>
 
         <p className="form-disclaimer">

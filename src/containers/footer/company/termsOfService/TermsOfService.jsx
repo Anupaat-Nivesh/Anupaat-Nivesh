@@ -25,7 +25,7 @@ const TermsOfService = () => {
           <p className="privacy-section-text">
             Anupaat Nivesh Pvt. Ltd. is an AMFI-registered mutual fund distributor
             (ARN-347085) and provides financial education, portfolio-related tools,
-            and distribution / advisory-related services as described on this website.
+            and mutual fund distribution services as described on this website.
             Registered Office: #162/2, Dadu Majra, Chandigarh 160014.
           </p>
         </div>

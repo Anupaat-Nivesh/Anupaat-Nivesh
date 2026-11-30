@@ -129,7 +129,7 @@ export default function ProductLandingPage({ product }) {
         <p>
           This page is for education and discovery only. It is not investment advice. Product
           availability, rates, and terms depend on partner institutions and applicable regulations.
-          Consult your financial advisor before investing.
+          Read all scheme-related documents carefully before investing.
         </p>
       </aside>
     </div>

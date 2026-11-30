@@ -61,7 +61,7 @@ export const whyanupaatData = [
   {
     id: 3,
     icon: consultation,
-    title: "Personalized Advisory",
+    title: "Goal-based SIP support",
     text: "We provide you the service of Dedicated relationship manager to handle your investment related queries.",
   },
   {
@@ -177,7 +177,7 @@ export const faqsData = [
     id: 1,
     question: "What is Anupaat Nivesh, and how do you help investors?",
     answer:
-      "Anupaat Nivesh is an independent mutual fund distribution and investment advisory firm. We focus on goal-based planning, disciplined SIPs, portfolio reviews, and clear asset allocation — so you invest with a process, not on tips or noise.",
+      "Anupaat Nivesh is an AMFI-registered Mutual Fund Distributor (ARN-347085). We help families invest in mutual funds through goal-based SIPs, regular reviews, and simple tools — so you invest with a process, not on tips or noise.",
   },
   {
     id: 2,
@@ -195,13 +195,13 @@ export const faqsData = [
     id: 4,
     question: "What is MarketCompass? Is it stock tips or guaranteed returns?",
     answer:
-      "MarketCompass (coming soon) is a deployment-intelligence layer: a simple read of market conditions to help with timing (e.g. lump sum vs STP) and broad equity posture. It is not stock tips, not a trading signal, and not a guarantee of returns. Final decisions stay with you and your advisor.",
+      "MarketCompass (coming soon) is a deployment-intelligence layer: a simple read of market conditions to help with timing (e.g. lump sum vs STP) and broad equity posture. It is not stock tips, not a trading signal, and not a guarantee of returns. Final decisions stay with you.",
   },
   {
     id: 5,
-    question: "How do I talk to an advisor or book a paid consultation?",
+    question: "How do I talk to Anupaat Nivesh or book a free call?",
     answer:
-      "Use Contact on the website for a free conversation, or book a structured session from our consulting / booking flows. We will understand your goals, risk capacity, and timeline before suggesting any fund or allocation.",
+      "Use Contact or the Talk to Us page on the website for a free call. We will understand your goals, risk capacity, and timeline to explain mutual fund and SIP options. Investment decisions remain yours.",
   },
   {
     id: 6,

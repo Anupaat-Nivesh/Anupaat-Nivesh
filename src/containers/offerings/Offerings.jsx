@@ -42,7 +42,7 @@ export const Offerings = () => {
                     <p>
                         Explore fixed deposits and bonds for stable income, plus unlisted stocks and P2P lending for
                         experienced investors seeking diversification. Each product is introduced with clear risk
-                        disclosure and a talk-to-us-first path.
+                        disclosure, so you can talk to us before you decide.
                     </p>
                     <div className='offering-btn'>
                         <Link to="/fixed-income-alternatives" className='btn'>View all products</Link>
@@ -86,4 +86,4 @@ export const Offerings = () => {
     )
 }
 
-export default Offerings
+export default Offerings

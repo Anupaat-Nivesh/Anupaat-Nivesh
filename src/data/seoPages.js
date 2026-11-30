@@ -21,21 +21,21 @@ export const NOINDEX_PATH_PREFIXES = [
 
 export const SEO_BY_PATH = {
   '/': {
-    title: 'Financial Planning & Mutual Fund Advisory',
+    title: 'Anupaat Nivesh — Mutual Fund Distributor (ARN-347085) · SIP & Mutual Funds',
     description:
-      'AMFI-registered mutual fund distributor helping Indian families build wealth with goal-based SIPs, elemental portfolios, and disciplined advisory.',
+      'AMFI-registered Mutual Fund Distributor (ARN-347085) helping Indian families invest in mutual funds through goal-based SIPs, with regular reviews and simple tools.',
     keywords:
-      'mutual funds, financial planning, SIP, AMFI registered, investment advisor, Anupaat Nivesh, goal-based investing',
+      'mutual funds, SIP, SWP, mutual fund distributor, AMFI registered, ARN-347085, goal-based investing',
   },
   '/home': {
-    title: 'Financial Planning & Mutual Fund Advisory',
+    title: 'Anupaat Nivesh — Mutual Fund Distributor (ARN-347085) · SIP & Mutual Funds',
     description:
-      'AMFI-registered mutual fund distributor helping Indian families build wealth with goal-based SIPs, elemental portfolios, and disciplined advisory.',
+      'AMFI-registered Mutual Fund Distributor (ARN-347085) helping Indian families invest in mutual funds through goal-based SIPs, with regular reviews and simple tools.',
   },
   '/about': {
     title: 'About Us',
     description:
-      'Meet Anupaat Nivesh — an independent, AMFI-registered advisory firm focused on transparent, goal-based investing for Indian families.',
+      'Meet Anupaat Nivesh — an AMFI-registered Mutual Fund Distributor (ARN-347085) focused on transparent, goal-based SIP investing for Indian families.',
   },
   '/offerings': {
     title: 'Investment Offerings',
@@ -45,7 +45,7 @@ export const SEO_BY_PATH = {
   '/contact': {
     title: 'Contact Us',
     description:
-      'Talk to Anupaat Nivesh for financial planning, mutual fund SIPs, and portfolio reviews. Reach us by form, phone, or WhatsApp.',
+      'Talk to Anupaat Nivesh about mutual fund SIPs, SWPs, and portfolio reviews. Reach us by form, phone, or WhatsApp.',
   },
   '/ourApp': {
     title: 'Our Investment App',
@@ -58,25 +58,25 @@ export const SEO_BY_PATH = {
       'Download the Anupaat Nivesh app to start SIPs, complete KYC, and manage your mutual fund portfolio.',
   },
   '/calculators': {
-    title: 'Investment Planner',
+    title: 'Investment Calculator',
     description:
-      'Free investment planners from Anupaat Nivesh — SIPs, goals, education, and more. Mobile-friendly educational calculators.',
+      'Free investment calculators from Anupaat Nivesh — SIPs, goals, education, and more. Mobile-friendly educational calculators.',
     ogImage: '/og/calculators/investment-planner.png',
   },
   '/calculators/child-education': {
-    title: 'Investment Planner',
+    title: 'Investment Calculator',
     description:
-      'Free investment planners from Anupaat Nivesh — SIPs, goals, education, and more. Mobile-friendly educational calculators.',
+      'Free investment calculators from Anupaat Nivesh — SIPs, goals, education, and more. Mobile-friendly educational calculators.',
     keywords:
-      'investment planner, child education calculator, education SIP, Anupaat Nivesh',
+      'investment calculator, child education calculator, education SIP, Anupaat Nivesh',
     ogImage: '/og/calculators/investment-planner.png',
   },
   '/calculators/child-education-v2': {
-    title: 'Investment Planner',
+    title: 'Investment Calculator',
     description:
-      'Free investment planners from Anupaat Nivesh — SIPs, goals, education, and more. Mobile-friendly educational calculators.',
+      'Free investment calculators from Anupaat Nivesh — SIPs, goals, education, and more. Mobile-friendly educational calculators.',
     keywords:
-      'investment planner, child education calculator, education SIP, Anupaat Nivesh',
+      'investment calculator, child education calculator, education SIP, Anupaat Nivesh',
     ogImage: '/og/calculators/investment-planner.png',
   },
   '/talk-to-us': {
@@ -122,7 +122,7 @@ export const SEO_BY_PATH = {
   '/privacy-policy': {
     title: 'Privacy Policy',
     description:
-      'How Anupaat Nivesh collects, uses, and protects personal information for advisory and mutual fund distribution services.',
+      'How Anupaat Nivesh collects, uses, and protects personal information for mutual fund distribution and investor education services.',
   },
   '/terms-of-service': {
     title: 'Terms of Service',
@@ -137,12 +137,12 @@ export const SEO_BY_PATH = {
   '/fixed-income-alternatives': {
     title: 'Fixed Income & Alternatives',
     description:
-      'Discover fixed deposits, bonds, unlisted stocks, and P2P lending — talk to us first at Anupaat Nivesh.',
+      'Discover fixed deposits, bonds, unlisted stocks, and P2P lending — talk to Anupaat Nivesh to understand the risks first.',
   },
   '/fixed-deposits': {
     title: 'Fixed Deposits',
     description:
-      'Compare and explore fixed deposit options with clear risk disclosure and advisory support from Anupaat Nivesh.',
+      'Compare and explore fixed deposit options with clear risk disclosure from Anupaat Nivesh.',
   },
   '/bonds': {
     title: 'Bonds',
@@ -157,7 +157,7 @@ export const SEO_BY_PATH = {
   '/p2p-lending': {
     title: 'P2P Lending',
     description:
-      'Explore peer-to-peer lending as an alternative income sleeve — risks, process, and advisory context from Anupaat Nivesh.',
+      'Explore peer-to-peer lending as an alternative income sleeve — risks, process, and context from Anupaat Nivesh.',
   },
   '/tools': {
     title: 'Investment Tools',
@@ -234,8 +234,8 @@ export const SEO_BY_PATH = {
 export const DEFAULT_SEO = {
   title: SITE_NAME,
   description:
-    'Personalized financial advisory and AMFI-registered mutual fund distribution from Anupaat Nivesh.',
-  keywords: 'Anupaat Nivesh, mutual funds, SIP, financial planning, AMFI',
+    'AMFI-registered Mutual Fund Distributor (ARN-347085) helping Indian families invest in mutual funds through goal-based SIPs, with regular reviews and simple tools.',
+  keywords: 'mutual funds, SIP, SWP, mutual fund distributor, AMFI registered, ARN-347085, goal-based investing',
 };
 
 export function resolveSeoForPath(pathname) {

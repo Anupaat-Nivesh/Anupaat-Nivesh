@@ -96,10 +96,10 @@ const Blog = () => {
 
       <section className="blog-cta section__padding">
         <div className="container">
-          <h2>Need Personalized Guidance?</h2>
-          <p>Our financial advisors can help you create a customized investment plan</p>
+          <h2>Have Questions About Mutual Funds?</h2>
+          <p>Our team can help you understand mutual funds and set up goal-based SIPs</p>
           <div className="blog-cta-buttons">
-            <Link to="/contact" className="btn btn-primary">Talk to an Advisor</Link>
+            <Link to="/contact" className="btn btn-primary">Talk to Anupaat Nivesh</Link>
             <Link to="#portfolio-review" className="btn btn-secondary">Get Free Portfolio Review</Link>
           </div>
         </div>

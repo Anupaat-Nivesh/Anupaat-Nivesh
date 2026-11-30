@@ -17,7 +17,7 @@ function organizationSchema(baseUrl) {
     logo: `${baseUrl}/logo192.png`,
     image: `${baseUrl}${DEFAULT_OG_IMAGE}`,
     description:
-      'AMFI-registered mutual fund distributor and financial advisory firm helping Indian families invest with discipline.',
+      'AMFI-registered Mutual Fund Distributor (ARN-347085) helping Indian families invest in mutual funds through goal-based SIPs, with regular reviews and simple tools.',
     telephone: '+91-95011-95200',
     email: 'contact@anupaatnivesh.com',
     address: [

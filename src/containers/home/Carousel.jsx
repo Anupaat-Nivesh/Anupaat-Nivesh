@@ -16,7 +16,7 @@ export const Carousel = () => {
             description: "Let's get you started with",
             bold: " INVESTING!",
             subDescription: "High income does not lead to wealth. It is high savings with right Investment.",
-            subText: "Stack up with your financial foundation and get personalized advisory",
+            subText: "Stack up with your financial foundation and start goal-based SIPs",
             img560w: require("../../assets/illustrations/carousel1-illustration-560w.webp"),
             img1120w: require("../../assets/illustrations/carousel1-illustration-1120w.webp"),
             img: require("../../assets/illustrations/carousel1-illustration.webp"),

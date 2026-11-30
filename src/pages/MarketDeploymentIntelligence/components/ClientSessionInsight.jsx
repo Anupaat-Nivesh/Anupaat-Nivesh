@@ -7,7 +7,7 @@ const zones = [
     label: "Supportive zone",
     short: "More margin of safety for equities",
     read: "The model sees a wider comfort band for broad equities versus recent history.",
-    nudge: "Lump sum or higher equity weight may fit your plan — confirm with your advisor.",
+    nudge: "Lump sum or higher equity weight may fit your plan — check it against your own goals.",
     bar: "bg-emerald-600",
     chip: "bg-emerald-100 text-emerald-900 ring-emerald-200",
     panel: "border-emerald-200 bg-emerald-50/80",
@@ -115,7 +115,7 @@ export default function ClientSessionInsight() {
 
             <p className="rounded-xl border border-mdif-line bg-mdif-canvas px-5 py-4 text-center text-[0.9375rem] leading-relaxed text-mdif-textMuted sm:text-base">
               Example only — <strong className="font-semibold text-mdif-text">not</strong> live data
-              or personal advice. Your advisor still applies goals, taxes, and liquidity.
+              or personal advice. Your goals, taxes, and liquidity still matter.
             </p>
           </motion.div>
         </div>

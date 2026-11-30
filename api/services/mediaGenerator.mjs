@@ -144,7 +144,7 @@ export function generateEditorialCopy({
       : normalizedType === 'youtubeShort'
         ? 'This short clip distills one practical investment takeaway for busy professionals.'
         : normalizedType === 'youtube'
-          ? 'This long-form media appearance explains the discipline behind our advisory process.'
+          ? 'This long-form media appearance explains the discipline behind our goal-based SIP process.'
           : normalizedType === 'videoFile'
             ? 'This recorded moment captures a real client-facing conversation from the field.'
             : 'This visual captures a meaningful investor education or community touchpoint.';

@@ -25,7 +25,7 @@ const Whyanupaat = () => {
 
                         <div><p className='why-description'>Comprehensive investment solutions for every investor</p></div>
 
-                        <div className='why-description2'><p>From mutual funds to fixed income and other investment options, we offer a range of products designed to match your financial goals and risk tolerance. Our expert advisors help you navigate the investment landscape with confidence.
+                        <div className='why-description2'><p>From mutual funds to fixed income and other investment options, we offer a range of products designed to match your financial goals and risk tolerance. Our team helps you navigate mutual fund options with confidence.
                         </p></div>
                     </div>
                 </div>
@@ -57,4 +57,4 @@ const Whyanupaat = () => {
     )
 }
 
-export default Whyanupaat
+export default Whyanupaat

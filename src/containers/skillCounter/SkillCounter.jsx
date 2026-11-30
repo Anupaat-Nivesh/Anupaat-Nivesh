@@ -17,7 +17,7 @@ const STATS = [
     count: <CountUp start={0} end={10} duration={1} delay={0} suffix=" Years+" />,
     title: 'Track Record',
     subtitle: null,
-    label: 'Years of advisory experience',
+    label: 'Years of mutual fund experience',
   },
   {
     icon: <HiOutlineUserGroup size={28} aria-hidden="true" />,

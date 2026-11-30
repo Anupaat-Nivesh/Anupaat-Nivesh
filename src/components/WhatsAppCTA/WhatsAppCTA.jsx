@@ -5,8 +5,8 @@ import './WhatsAppCTA.css';
 /**
  * WhatsAppCTA Component
  * 
- * Sticky floating WhatsApp button for financial advisory inquiries.
- * Opens WhatsApp with a pre-filled message for financial planning guidance.
+ * Sticky floating WhatsApp button for mutual fund / SIP inquiries.
+ * Opens WhatsApp with a pre-filled message about mutual funds / SIP.
  * 
  * Configuration:
  * - REACT_APP_WHATSAPP_NUMBER: WhatsApp number in international format (e.g., 919876543210)
@@ -27,8 +27,8 @@ const WhatsAppCTA = () => {
   const rawNumber = process.env.REACT_APP_WHATSAPP_NUMBER || '919501185200';
   const whatsappNumber = rawNumber ? rawNumber.replace(/[\s\+\-\(\)]/g, '') : '919501185200';
   
-  // Default message for financial planning guidance
-  const defaultMessage = 'Hi, I want guidance for my financial planning.';
+  // Default pre-filled message
+  const defaultMessage = 'Hi Anupaat Nivesh, I have a question about mutual funds / SIP.';
   
   // Encode message for URL
   const encodedMessage = encodeURIComponent(defaultMessage);
@@ -41,7 +41,7 @@ const WhatsAppCTA = () => {
     <a
       href={whatsappUrl}
       className="whatsapp-cta"
-      aria-label="Chat with us on WhatsApp for financial planning guidance"
+      aria-label="Chat with Anupaat Nivesh on WhatsApp about mutual funds and SIP"
       target="_blank"
       rel="noopener noreferrer"
     >

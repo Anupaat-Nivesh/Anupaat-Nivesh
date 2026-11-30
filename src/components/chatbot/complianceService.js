@@ -149,6 +149,11 @@ export function checkCompliance(responseText, language = 'en') {
     };
 }
 
+// Negated guarantee wording that is allowed as-is (e.g. "not guaranteed",
+// "does not guarantee", "no guarantee", "never guaranteed", "guaranteed nahi").
+const NEGATED_GUARANTEE_PATTERN =
+    /\b(?:not|no|never|cannot|can't|cant|without|nor|don't|doesn't|do not|does not)\s+(?:a\s+|any\s+|be\s+|been\s+|fully\s+)?(?:guarantee[ds]?|guaranteeing)\b|\bguarantee[ds]?\s+(?:nahi|nahin|nhi)\b/gi;
+
 /**
  * Sanitize response to remove compliance violations
  */
@@ -156,14 +161,24 @@ export function sanitizeResponse(responseText, language = 'en') {
     let sanitized = responseText;
     const responseLower = sanitized.toLowerCase();
 
+    // Preserve negated guarantee phrases ("not guaranteed", "no guarantee",
+    // "market-linked, not guaranteed", "guaranteed nahi") - negation is compliant
+    // and must not be rewritten (previously produced "not expectationd").
+    const protectedPhrases = [];
+    sanitized = sanitized.replace(NEGATED_GUARANTEE_PATTERN, (match) => {
+        protectedPhrases.push(match);
+        return `\uE000${protectedPhrases.length - 1}\uE001`;
+    });
+
     // Replace prohibited phrases
     COMPLIANCE_RULES.prohibitedPhrases.forEach(phrase => {
-        const regex = new RegExp(phrase, 'gi');
+        // 'guarantee' also matches guaranteed / guarantees so inflections are not mangled
+        const regex = new RegExp(phrase === 'guarantee' ? 'guarantee[ds]?' : phrase, 'gi');
         if (regex.test(sanitized)) {
             // Replace with compliant alternative
             const replacements = {
                 'guaranteed': 'expected',
-                'guarantee': 'expectation',
+                'guarantee': 'expected',
                 'sure': 'likely',
                 'zaroor': 'expected',
                 'pakka': 'likely',
@@ -187,10 +202,14 @@ export function sanitizeResponse(responseText, language = 'en') {
         pattern.lastIndex = 0;
     });
 
+    // Restore protected negated phrases
+    sanitized = sanitized.replace(/\uE000(\d+)\uE001/g, (_, i) => protectedPhrases[Number(i)]);
+
     // Add market-linked disclaimer if return-related
     if (responseLower.match(/(return|profit|growth|maturity|corpus|amount)/i) &&
         !responseLower.includes('market-linked') &&
-        !responseLower.includes('not guaranteed')) {
+        !responseLower.includes('not guaranteed') &&
+        protectedPhrases.length === 0) {
 
         const disclaimers = {
             'en': ' (market-linked, not guaranteed)',

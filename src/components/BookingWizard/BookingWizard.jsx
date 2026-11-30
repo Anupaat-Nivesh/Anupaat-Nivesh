@@ -741,7 +741,7 @@ Please follow up with this user for their booking.`,
             <div className="sidebar-section">
               <h4>Why Choose Us</h4>
               <ul className="sidebar-list">
-                <li>✓ AMFI Registered Advisor</li>
+                <li>✓ AMFI Registered Mutual Fund Distributor</li>
                 <li>✓ 10+ Years Experience</li>
                 <li>✓ ₹30 Cr+ AUM Managed</li>
                 <li>✓ 500+ Happy Clients</li>

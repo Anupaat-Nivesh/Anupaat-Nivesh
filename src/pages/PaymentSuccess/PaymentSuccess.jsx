@@ -159,7 +159,7 @@ const PaymentSuccess = () => {
             <li>Schedule your session using the Calendly link above</li>
             <li>Check your email for confirmation and session details</li>
             <li>You'll receive a calendar invite once scheduled</li>
-            <li>Our advisor will contact you 24 hours before the session</li>
+            <li>Our team will contact you 24 hours before the session</li>
             <li>Prepare your financial documents and questions</li>
           </ul>
         </div>

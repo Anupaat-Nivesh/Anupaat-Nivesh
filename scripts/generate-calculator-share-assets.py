@@ -4,7 +4,7 @@ Generate WhatsApp/social OG PNGs + short static share HTML for every calculator.
 
 All calculator share links use the SAME preview:
   - Anupaat Nivesh website logo (src/assets/logo.webp)
-  - Title text: Investment Planner
+  - Title text: Investment Calculator
 
 Public share URL shape: https://www.anupaatnivesh.com/s/{shortId}
 (file on disk: public/s/{shortId}/index.html)
@@ -27,9 +27,9 @@ LEGACY_DIR = ROOT / "public" / "share" / "calculators"
 SITE = "https://www.anupaatnivesh.com"
 VENV = Path(__file__).resolve().parent / ".venv-share"
 
-SHARED_OG_TITLE = "Investment Planner"
+SHARED_OG_TITLE = "Investment Calculator"
 SHARED_OG_DESCRIPTION = (
-    "Free investment planners from Anupaat Nivesh — SIPs, goals, education, and more. "
+    "Free investment calculators from Anupaat Nivesh — SIPs, goals, education, and more. "
     "Mobile-friendly educational calculators."
 )
 SHARED_ACCENT = "#E11D48"
@@ -109,7 +109,7 @@ def load_site_logo():
 def make_shared_investment_planner_png(out_path: Path):
     """
     Unified WhatsApp preview card:
-    dark navy + left accent + website logo + “Investment Planner”.
+    dark navy + left accent + website logo + “Investment Calculator”.
     """
     from PIL import Image, ImageDraw
 
@@ -200,7 +200,7 @@ def make_html(item: dict, out_path: Path, share_url: str):
     <meta property="og:image" content="{image}" />
     <meta property="og:image:width" content="1200" />
     <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Anupaat Nivesh — Investment Planner" />
+    <meta property="og:image:alt" content="Anupaat Nivesh — Investment Calculator" />
 
     <meta name="twitter:card" content="summary_large_image" />
     <meta name="twitter:title" content="{title}" />
@@ -232,7 +232,7 @@ def make_html(item: dict, out_path: Path, share_url: str):
   </head>
   <body>
     <div class="wrap">
-      <p>Opening Investment Planner… <a id="continue" href="{redirect}">Continue</a></p>
+      <p>Opening Investment Calculator… <a id="continue" href="{redirect}">Continue</a></p>
     </div>
     <script>
       (function () {{
@@ -277,7 +277,7 @@ def main():
         legacy_url = f"{SITE}/share/calculators/{item['id']}.html"
         make_html(item, SHORT_DIR / short / "index.html", short_url)
         make_html(item, LEGACY_DIR / f"{item['id']}.html", legacy_url)
-        print(f"wrote /s/{short}/ + legacy share (shared Investment Planner preview)")
+        print(f"wrote /s/{short}/ + legacy share (shared Investment Calculator preview)")
 
     edu2 = next(i for i in items if i["id"] == "education-v2")
     make_html(

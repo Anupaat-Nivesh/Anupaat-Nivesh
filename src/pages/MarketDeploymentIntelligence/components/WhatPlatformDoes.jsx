@@ -38,7 +38,7 @@ const ITEMS = [
   },
   {
     title: "Where to put money in equities",
-    body: "Broad equity versus safer sleeves, and how much to lean into large caps versus mid and small caps — before you pick schemes or fund names with your advisor.",
+    body: "Broad equity versus safer sleeves, and how much to lean into large caps versus mid and small caps — before you pick schemes or fund names.",
     tag: "Where to invest",
     icon: "where",
   },

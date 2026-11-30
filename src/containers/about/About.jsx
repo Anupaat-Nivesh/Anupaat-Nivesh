@@ -20,13 +20,13 @@ const About = () => {
 
             <div className='aboutus-description-section'>
                 <div className='aboutus-decription-content1'>
-                    <p className='aboutus-description1'> Founded in 2018, Anupaat Nivesh is a trusted financial advisory firm dedicated to helping individuals build wealth through strategic investments. We believe that everyone deserves access to quality financial advice, regardless of their background. While equity investing may seem complex, we make it accessible by providing personalized guidance tailored to your unique financial situation.
+                    <p className='aboutus-description1'> Founded in 2018, Anupaat Nivesh is an AMFI-registered Mutual Fund Distributor (ARN-347085) dedicated to helping individuals invest in mutual funds through goal-based SIPs. We believe that everyone deserves access to clear information about investing, regardless of their background. While equity investing may seem complex, we make it accessible with simple explanations and regular reviews.
                     </p><br></br>
-                    <p>At Anupaat Nivesh, we empower our clients with transparent, ethical, and data-driven investment recommendations that have the potential to create significant wealth over time.</p>
+                    <p>At Anupaat Nivesh, we empower our clients with transparent, ethical, and data-driven mutual fund information to support long-term, goal-based investing. Mutual fund investments are subject to market risks.</p>
                 </div>
 
                 <div className='aboutus-decription-content2'>
-                    <div className='aboutus-description2'>Smart investing requires expertise. With proper guidance and strategic management, equity markets offer unparalleled growth potential.</div>
+                    <div className='aboutus-description2'>Smart investing requires patience and discipline. Goal-based SIPs help you stay invested through market cycles. Returns are market-linked and not guaranteed.</div>
 
                 </div>
 
@@ -93,7 +93,7 @@ const About = () => {
                     <img src={transparency} alt="transparency-icon" className='description-block-img' />
                     <h3 className='block-heading'>Real Transparency</h3>
                     <p className='block-description'>
-                        We are independent advisory company and provide unbiased, transparent and best customized recommendation
+                        We are an AMFI-registered Mutual Fund Distributor and provide transparent information about mutual fund schemes
                         to our customers. Customer's interest is all that matters to us.
                     </p>
                 </div>
@@ -116,4 +116,4 @@ const About = () => {
     )
 }
 
-export default About
+export default About

@@ -4,7 +4,7 @@
  * `build/<route>/index.html` exists.
  *
  * This script copies build/index.html into every public SPA route folder.
- * Calculator routes also get Investment Planner Open Graph tags.
+ * Calculator routes also get Investment Calculator Open Graph tags.
  *
  * Preferred short calculator share URLs remain /s/{shortId}.
  *
@@ -26,9 +26,9 @@ if (!fs.existsSync(indexPath)) {
 
 const indexHtml = fs.readFileSync(indexPath, 'utf8');
 
-const OG_TITLE = 'Investment Planner';
+const OG_TITLE = 'Investment Calculator';
 const OG_DESCRIPTION =
-  'Free investment planners from Anupaat Nivesh — SIPs, goals, education, and more. Mobile-friendly educational calculators.';
+  'Free investment calculators from Anupaat Nivesh — SIPs, goals, education, and more. Mobile-friendly educational calculators.';
 const OG_IMAGE = 'https://www.anupaatnivesh.com/og/calculators/investment-planner.png';
 const SITE = 'https://www.anupaatnivesh.com';
 
@@ -149,7 +149,7 @@ function injectInvestmentPlannerOg(html, canonicalPath) {
   if (!/property=["']og:image:width["']/i.test(out)) {
     out = out.replace(
       /<\/head>/i,
-      `  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />\n  <meta property="og:image:alt" content="Anupaat Nivesh — Investment Planner" />\n</head>`
+      `  <meta property="og:image:width" content="1200" />\n  <meta property="og:image:height" content="630" />\n  <meta property="og:image:alt" content="Anupaat Nivesh — Investment Calculator" />\n</head>`
     );
   }
   return out;
@@ -166,7 +166,7 @@ for (const route of SPA_MIRROR_ROUTES) {
     : indexHtml;
   fs.writeFileSync(path.join(dir, 'index.html'), html);
   parents.add(route.split('/')[0]);
-  const note = CALCULATOR_OG_ROUTES.has(route) ? ' (Investment Planner OG)' : '';
+  const note = CALCULATOR_OG_ROUTES.has(route) ? ' (Investment Calculator OG)' : '';
   console.log(`spa-hostinger-fallback: ${route}/index.html${note}`);
 }
 

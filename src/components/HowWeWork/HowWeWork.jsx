@@ -8,7 +8,7 @@ import {
 import './HowWeWork.css';
 
 /**
- * HowWeWork — four-step advisory flow.
+ * HowWeWork — four-step mutual fund journey.
  * Icons match TrustHighlights ("About Anupaat Nivesh"): Hi outline + red chip container.
  */
 const HowWeWork = () => {

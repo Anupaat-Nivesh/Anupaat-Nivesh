@@ -457,7 +457,7 @@ const BookConsultationMobile = () => {
           <section className="hero-section">
             <h1>1-on-1 Financial Consulting Session</h1>
             <p className="hero-subtext">
-              Personalized guidance for your money, goals & investments
+              Mutual fund and SIP support for your goals
             </p>
 
             <div className="price-display">

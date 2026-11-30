@@ -146,7 +146,7 @@ const MutualFund = () => {
                         setFundType(e.target.dataset.fundType);
                     }}
                 >
-                    Talk to advisor
+                    Talk to Anupaat Nivesh
                 </button>
             </div>
         </div >

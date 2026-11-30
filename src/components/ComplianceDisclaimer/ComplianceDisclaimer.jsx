@@ -32,15 +32,15 @@ const ComplianceDisclaimer = () => {
             </p>
 
             <p className="compliance-disclaimer__statement">
-              We are an <strong>AMFI Registered Mutual Fund Distributor</strong> and provide advisory services in compliance with SEBI regulations.
+              Anupaat Nivesh is an <strong>AMFI-registered Mutual Fund Distributor (ARN-347085)</strong>. We receive commission from Asset Management Companies on the schemes we distribute.
             </p>
 
             <p className="compliance-disclaimer__statement">
-              All investments are executed through <strong>BSE STAR MF</strong> platform, ensuring transparency and security.
+              Transactions are executed through the <strong>BSE StAR MF</strong> platform.
             </p>
 
             <p className="compliance-disclaimer__statement">
-              We do not provide stock tips, trading recommendations, or guaranteed returns. Our services focus on goal-based financial planning and mutual fund investments.
+              We offer mutual fund distribution and investor education. We do not provide stock tips, trading calls, investment advice or guaranteed returns.
             </p>
           </div>
 

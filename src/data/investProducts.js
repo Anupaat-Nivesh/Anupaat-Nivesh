@@ -113,7 +113,7 @@ export const investProducts = [
       },
       {
         heading: 'Guided onboarding',
-        description: 'Talk-to-us-first process to match risk appetite and ticket size.',
+        description: 'Talk to us first so risk appetite and ticket size are clear before you decide.',
       },
     ],
     idealFor: [
@@ -154,7 +154,7 @@ export const investProducts = [
         description: 'RBI-regulated NBFC-P2P norms govern eligible platforms in India.',
       },
       {
-        heading: 'Advisory-led entry',
+        heading: 'Talk-first entry',
         description: 'We explain risks and suitability before you commit capital.',
       },
     ],

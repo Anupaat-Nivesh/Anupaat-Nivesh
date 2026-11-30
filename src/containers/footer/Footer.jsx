@@ -86,7 +86,7 @@ const Footer = () => (
             <div className="footer-disclaimer__brand">
                 <img src={logo} alt="anupaat_logo" />
                 <p>
-                    Anupaat Nivesh is an independent financial advisory firm helping investors build disciplined equity and mutual fund portfolios, and is a BSE-certified mutual fund distributor.
+                    Anupaat Nivesh is an AMFI-registered Mutual Fund Distributor (ARN-347085) helping Indian families invest in mutual funds through goal-based SIPs.
                 </p>
             </div>
             <p><strong>Anupaat Nivesh Pvt. Ltd.</strong> | CIN: U66190CH2025PTC046615</p>
@@ -102,10 +102,10 @@ const Footer = () => (
                 <strong>Disclaimers:</strong> Investments in mutual funds and securities are subject to market risks;
                 please read all scheme and offer-related documents carefully before investing. Past performance does not
                 guarantee future results; no return, profit, or objective achievement is assured. Anupaat Nivesh is an
-                AMFI-registered mutual fund distributor; transactions are executed through <strong>BSE STAR MF</strong> in
-                line with applicable regulatory requirements. We do not provide stock tips, trading calls, or
-                guaranteed-return products; our services focus on goal-based financial planning and mutual fund
-                distribution/advisory support. As per SEBI circular dated 26 Nov 2010, for purchases of Rs. 1 crore or
+                AMFI-registered Mutual Fund Distributor (ARN-347085). We receive commission from Asset Management
+                Companies on the schemes we distribute. Transactions are executed through the <strong>BSE StAR MF</strong>{' '}
+                platform. We offer mutual fund distribution and investor education. We do not provide stock tips,
+                trading calls, investment advice or guaranteed returns. As per SEBI circular dated 26 Nov 2010, for purchases of Rs. 1 crore or
                 above in income/debt-oriented schemes (other than liquid schemes), applicable NAV is based on fund
                 realization date. Insurance and NPS are not exchange-traded products; Anupaat Nivesh Pvt. Ltd. acts only
                 as distributor; disputes related to distribution activity are not covered under Exchange Investor Redressal
