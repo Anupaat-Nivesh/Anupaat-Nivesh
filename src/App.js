@@ -32,13 +32,7 @@ import "aos/dist/aos.css";
 import "./App.css";
 import Tools from './containers/tools/Tools';
 import ChatBotPage from './pages/ChatBotPage';
-import ConsultingSession from './pages/ConsultingSession/ConsultingSession';
-import Booking from './pages/Booking/Booking';
-import BookingWizardPage from './pages/BookingWizard/BookingWizardPage';
-import Payment from './pages/Payment/Payment';
-import PaymentSuccess from './pages/PaymentSuccess/PaymentSuccess';
-import PaymentError from './pages/PaymentError/PaymentError';
-import BookConsultationMobile from './pages/BookConsultationMobile/BookConsultationMobile';
+import TalkToUs from './pages/TalkToUs/TalkToUs';
 import Onboarding from "./pages/Onboarding/Onboarding";
 import SignupPage from "./pages/Signup/Signup";
 import AdminMediaPanel from "./pages/AdminMediaPanel/AdminMediaPanel";
@@ -93,12 +87,14 @@ function App() {
           <Route path="calculators" element={<Calculators />} />
           <Route path="calculators/child-education" element={<Calculators />} />
           <Route path="calculators/child-education-v2" element={<Calculators />} />
-          <Route path="consulting-session" element={<ConsultingSession />} />
-          <Route path="booking" element={<Booking />} />
-          <Route path="book-session" element={<BookingWizardPage />} />
-          <Route path="payment" element={<Payment />} />
-          <Route path="payment-success" element={<PaymentSuccess />} />
-          <Route path="payment-error" element={<PaymentError />} />
+          <Route path="talk-to-us" element={<TalkToUs />} />
+          {/* Paid consulting / booking / payment funnel → free call */}
+          <Route path="consulting-session" element={<Navigate to="/talk-to-us" replace />} />
+          <Route path="booking" element={<Navigate to="/talk-to-us" replace />} />
+          <Route path="book-session" element={<Navigate to="/talk-to-us" replace />} />
+          <Route path="payment" element={<Navigate to="/talk-to-us" replace />} />
+          <Route path="payment-success" element={<Navigate to="/talk-to-us" replace />} />
+          <Route path="payment-error" element={<Navigate to="/talk-to-us" replace />} />
           <Route path="signup" element={<SignupPage />} />
           <Route path="valuation" element={<MarketDeploymentIntelligencePage />} />
           <Route path="valuation/login" element={<CompassLoginPage />} />
@@ -161,8 +157,7 @@ function App() {
         <Route path="/ArthAI" element={<ChatBotPage />} />
         {/* Legacy route for backward compatibility */}
         <Route path="/chatbot" element={<ChatBotPage />} />
-        {/* Standalone Mobile Booking Funnel - No MainLayout */}
-        <Route path="/book-consultation" element={<BookConsultationMobile />} />
+        <Route path="/book-consultation" element={<Navigate to="/talk-to-us" replace />} />
         <Route path="/onboarding" element={<Onboarding />} />
         <Route path="/internal/media-library" element={<AdminMediaPanel />} />
         <Route path="/mediadata" element={<AdminMediaPanel />} />

@@ -22,16 +22,15 @@ export const sendEmailConfirmation = async (data) => {
       user_phone: data.userData.phone,
       booking_reference: data.bookingReference,
       booking_date: data.bookingData.startTime || 'To be scheduled',
-      payment_amount: `₹${data.paymentData.amount}`,
-      payment_id: data.paymentData.paymentId,
-      service_type: '1-on-1 Financial Consulting Session',
-      message: `Thank you for booking a consulting session with Anupaat Nivesh!
+      payment_amount: data.paymentData?.amount ? `₹${data.paymentData.amount}` : 'Free',
+      payment_id: data.paymentData?.paymentId || 'N/A',
+      service_type: 'Free call booked — Anupaat Nivesh',
+      message: `Free call booked — Anupaat Nivesh
 
 Booking Reference: ${data.bookingReference}
-Session Date: ${data.bookingData.startTime || 'To be scheduled'}
-Amount Paid: ₹${data.paymentData.amount}
+Call time: ${data.bookingData.startTime || 'To be scheduled'}
 
-We look forward to helping you achieve your financial goals!`
+This is a free call about mutual funds, SIP and SWP. No charges.`
     };
 
     // Use existing EmailJS service
@@ -63,7 +62,7 @@ export const sendWhatsAppConfirmation = async (phone, bookingData) => {
   console.log('WhatsApp confirmation placeholder:', {
     phone,
     bookingReference: bookingData.bookingReference,
-    message: `Your consulting session is confirmed! Reference: ${bookingData.bookingReference}`
+    message: `Free call booked — Anupaat Nivesh. Reference: ${bookingData.bookingReference}`
   });
 
   // Placeholder: In production, this would call WhatsApp Business API

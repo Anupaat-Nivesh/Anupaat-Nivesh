@@ -51,8 +51,7 @@ jobs:
           REACT_APP_BASE_URL: ${{ vars.REACT_APP_BASE_URL || 'https://www.anupaatnivesh.com' }}
           REACT_APP_WHATSAPP_NUMBER: ${{ vars.REACT_APP_WHATSAPP_NUMBER || '919501195200' }}
           REACT_APP_AMFI_ARN: ${{ vars.REACT_APP_AMFI_ARN || 'ARN-347085' }}
-          REACT_APP_CONSULTING_SESSION_PRICE: ${{ vars.REACT_APP_CONSULTING_SESSION_PRICE || '999' }}
-          REACT_APP_CONSULTING_SESSION_ACTUAL_PRICE: ${{ vars.REACT_APP_CONSULTING_SESSION_ACTUAL_PRICE || '999' }}
+          REACT_APP_CALENDLY_FREE_CALL_URL: ${{ vars.REACT_APP_CALENDLY_FREE_CALL_URL || vars.REACT_APP_CALENDLY_CONSULTING_URL || 'https://calendly.com/anupaatnivesh/financial-planning-session' }}
           REACT_APP_CALENDLY_CONSULTING_URL: ${{ vars.REACT_APP_CALENDLY_CONSULTING_URL || 'https://calendly.com/anupaatnivesh/financial-planning-session' }}
           REACT_APP_CALENDLY_URL: ${{ vars.REACT_APP_CALENDLY_URL || 'https://calendly.com/anupaatnivesh' }}
           REACT_APP_ADMIN_EMAIL: ${{ vars.REACT_APP_ADMIN_EMAIL || 'info@anupaatnivesh.com' }}

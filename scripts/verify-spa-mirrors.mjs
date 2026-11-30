@@ -27,6 +27,7 @@ const ROUTES = [
   'calculators',
   'calculators/child-education',
   'calculators/child-education-v2',
+  'talk-to-us',
   'consulting-session',
   'booking',
   'book-session',

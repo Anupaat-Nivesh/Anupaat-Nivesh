@@ -40,7 +40,7 @@ export const createRazorpayOrder = async (userData, bookingData) => {
   if (isBackendAvailable()) {
     try {
       const orderData = await apiCreateOrder({
-        amount: paymentConfig.consultingSessionPrice,
+        amount: bookingData?.amount || userData?.amount || 0,
         userData,
         bookingData
       });
@@ -103,7 +103,7 @@ export const initializeRazorpayCheckout = async ({
     const options = {
       ...paymentConfig.checkoutOptions,
       key: paymentConfig.razorpayKeyId,
-      amount: formatAmountForRazorpay(paymentConfig.consultingSessionPrice),
+      amount: formatAmountForRazorpay(userData?.amount || userData?.bookingData?.amount || 0),
       order_id: orderId,
       prefill: {
         name: `${userData.firstName} ${userData.lastName}`.trim(),
@@ -127,7 +127,7 @@ export const initializeRazorpayCheckout = async ({
             userData,
             bookingData: userData.bookingData || {},
             bookingReference: userData.bookingReference || userData.bookingData?.bookingReference,
-            amount: paymentConfig.consultingSessionPrice,
+            amount: userData?.amount || userData?.bookingData?.amount || 0,
             currency: paymentConfig.currency || 'INR',
             source: userData.source || userData.bookingData?.source
           });
@@ -216,7 +216,7 @@ export const handlePaymentSuccess = (paymentResponse, userData, bookingData) => 
     paymentId: paymentResponse.razorpay_payment_id,
     orderId: paymentResponse.razorpay_order_id,
     signature: paymentResponse.razorpay_signature,
-    amount: paymentConfig.consultingSessionPrice,
+    amount: bookingData?.amount || userData?.amount || 0,
     currency: paymentConfig.currency,
     timestamp: new Date().toISOString(),
     userData,

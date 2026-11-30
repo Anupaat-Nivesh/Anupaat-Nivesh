@@ -8,13 +8,9 @@ export const paymentConfig = {
   // Razorpay Key ID (public key - safe for frontend)
   razorpayKeyId: process.env.REACT_APP_RAZORPAY_KEY_ID || '',
   
-  // Consulting session pricing (INR; Razorpay uses rupees in our API layer)
-  consultingSessionPrice: parseInt(process.env.REACT_APP_CONSULTING_SESSION_PRICE || '999', 10),
-  consultingSessionActualPrice: parseInt(process.env.REACT_APP_CONSULTING_SESSION_ACTUAL_PRICE || '999', 10),
-  
-  // Currency
+  // Currency (basket unlock / other paid flows may still use Razorpay)
   currency: 'INR',
-  
+
   // Payment methods enabled
   paymentMethods: {
     upi: true,
@@ -23,30 +19,28 @@ export const paymentConfig = {
     wallet: false,
     emi: false
   },
-  
-  // Razorpay checkout options
+
+  // Razorpay checkout options (amount/description set per flow)
   checkoutOptions: {
     key: process.env.REACT_APP_RAZORPAY_KEY_ID || '',
-    amount: 0, // Will be set dynamically
+    amount: 0,
     currency: 'INR',
     name: 'Anupaat Nivesh',
-    description: '1-on-1 Financial Consulting Session',
+    description: 'Anupaat Nivesh',
     image: '/logo.webp',
-    order_id: '', // Will be set from backend
-    handler: null, // Will be set dynamically
+    order_id: '',
+    handler: null,
     prefill: {
       name: '',
       email: '',
       contact: ''
     },
-    notes: {
-      service: 'consulting_session'
-    },
+    notes: {},
     theme: {
-      color: '#FE0101' // Brand primary color
+      color: '#FE0101'
     },
     modal: {
-      ondismiss: function() {
+      ondismiss: function () {
         console.log('Payment modal closed');
       }
     }
@@ -63,18 +57,6 @@ export const validatePaymentConfig = () => {
     return false;
   }
   return true;
-};
-
-/**
- * Get discount percentage
- * @returns {number} Discount percentage
- */
-export const getDiscountPercentage = () => {
-  const actual = paymentConfig.consultingSessionActualPrice;
-  const price = paymentConfig.consultingSessionPrice;
-  if (!actual || actual <= price) return 0;
-  const discount = actual - price;
-  return Math.round((discount / actual) * 100);
 };
 
 /**

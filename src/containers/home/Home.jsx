@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import React from 'react'
 import { Link } from 'react-router-dom';
 import './home.css';
 import { Carousel } from './Carousel';
@@ -11,31 +11,8 @@ import Contact from '../../components/contact/Contact';
 import { OurApp, TrustHighlights, MediaPresence } from '../../components';
 import HowWeWork from '../../components/HowWeWork/HowWeWork';
 import BasketHomePromo from '../../basket/components/basket-analytics/BasketHomePromo';
-import { paymentConfig, formatAmountForDisplay, getDiscountPercentage } from '../../utils/paymentConfig';
-import { MARKET_COMPASS_LOGIN_PATH } from '../../data/insightTools';
-
-
-
-
-
-
 
 const Home = () => {
-    const [heroScreen, setHeroScreen] = useState(0); // 0 Advisor, 1 Consulting, 2 MarketCompass
-    const [heroMouseInside, setHeroMouseInside] = useState(false);
-
-    // Auto-rotate hero screens every 6 seconds; pause while pointer is over the hero (read time)
-    useEffect(() => {
-        if (heroMouseInside) return undefined;
-        const interval = setInterval(() => {
-            setHeroScreen(prev => (prev + 1) % 3);
-        }, 6000);
-        return () => clearInterval(interval);
-    }, [heroMouseInside]);
-
-    const consultingHasDiscount =
-        paymentConfig.consultingSessionActualPrice > paymentConfig.consultingSessionPrice;
-
     const img1 = require('../../assets/ImpanelmentsImages/empanelment1.png')
     const img2 = require('../../assets/ImpanelmentsImages/empanelment2.png')
     const img3 = require('../../assets/ImpanelmentsImages/empanelment3.png')
@@ -51,197 +28,54 @@ const Home = () => {
 
     return (
         <>
-
             <div className='anupaat_home' id="home">
-
-                <section
-                    className="home-hero home-section"
-                    onMouseEnter={() => setHeroMouseInside(true)}
-                    onMouseLeave={() => setHeroMouseInside(false)}
-                >
+                <section className="home-hero home-section">
                     <div className="hero-slider-container">
-                        {/* Screen 1: Talk to Advisor (Free) */}
-                        <div className={`hero-screen ${heroScreen === 0 ? 'active' : ''}`}>
-                    <div className="hero-content">
-                        <p className="eyebrow">AMFI Registered Mutual Fund Distributor</p>
+                        <div className="hero-screen active">
+                            <div className="hero-content">
+                                <p className="eyebrow">AMFI Registered Mutual Fund Distributor</p>
                                 <h1>Build Long-Term Wealth<br />Through Clarity & Discipline</h1>
-                                <p className="hero-benefit">Expert guidance for goal-based investing with disciplined SIPs and regular portfolio reviews.</p>
-                        <div className="hero-actions">
-                                    <Link to="/contact" className="btn btn-primary hero-cta-btn">Talk to an Advisor</Link>
-                        </div>
-                        <div className="hero-pills">
-                                    <span>✓ Free Consultation</span>
-                                    <span>✓ Expert Guidance</span>
-                                    <span>✓ Personalized Planning</span>
-                        </div>
-                    </div>
-                    <div className="hero-panel" data-aos="fade-up">
-                        <div className="hero-panel__badge">Trusted by growing families & professionals</div>
-                        <div className="hero-panel__stat">
-                                    <div className="stat-item">
-                                <p className="stat-label">AUM managed</p>
-                                <p className="stat-value">₹30 Cr+</p>
-                                <p className="stat-hint">Goal ₹100 Cr by 2027</p>
-                            </div>
-                                    <div className="stat-item">
-                                <p className="stat-label">Monthly SIPs</p>
-                                <p className="stat-value">₹50 Lac+</p>
-                                <p className="stat-hint">Disciplined, goal-aligned</p>
-                            </div>
-                        </div>
-                        <div className="hero-panel__stat">
-                                    <div className="stat-item">
-                                <p className="stat-label">Happy clients</p>
-                                <p className="stat-value">500+</p>
-                                <p className="stat-hint">Across India & abroad</p>
-                            </div>
-                                    <div className="stat-item">
-                                <p className="stat-label">Experience</p>
-                                <p className="stat-value">10 Years+</p>
-                                <p className="stat-hint">Advisory & reviews</p>
-                            </div>
-                        </div>
-                        <div className="hero-panel__note">
-                            We pair expert advisors with digital tracking so you always know where your money stands.
-                        </div>
-                            </div>
-                        </div>
-
-                        {/* Screen 2: Consulting Session (Paid) */}
-                        <div className={`hero-screen ${heroScreen === 1 ? 'active' : ''}`}>
-                            <div className="hero-content">
-                                <div className="consulting-badge">{consultingHasDiscount ? 'Limited Time Offer' : 'Session fee'}</div>
-                                <h1>1-on-1 Financial Consulting<br />Session</h1>
-                                <p className="hero-benefit">Get personalized financial planning, investment strategies, and goal achievement roadmap in one session.</p>
-                                <div className="hero-consulting-price">
-                                    <div className="price-group">
-                                        {consultingHasDiscount ? (
-                                            <>
-                                                <span className="price-old">{formatAmountForDisplay(paymentConfig.consultingSessionActualPrice)}</span>
-                                                <span className="price-new">{formatAmountForDisplay(paymentConfig.consultingSessionPrice)}</span>
-                                                <span className="price-discount">Save {getDiscountPercentage()}%</span>
-                                            </>
-                                        ) : (
-                                            <span className="price-new">{formatAmountForDisplay(paymentConfig.consultingSessionPrice)}</span>
-                                        )}
-                                    </div>
-                                    <Link to="/consulting-session" className="btn btn-primary hero-cta-btn hero-price-btn">Book Session</Link>
-                                </div>
-                                <div className="hero-pills">
-                                    <span>✓ AMFI Registered</span>
-                                    <span>✓ BSE STAR MF</span>
-                                    <span>✓ 10+ Years Experience</span>
-                                </div>
-                            </div>
-                            <div className="hero-panel" data-aos="fade-up">
-                                <div className="hero-panel__badge">What's Included</div>
-                                <div className="hero-panel__stat">
-                                    <div className="stat-item">
-                                        <p className="stat-label">Session Duration</p>
-                                        <p className="stat-value">30 Minutes</p>
-                                        <p className="stat-hint">One-on-one consultation</p>
-                                    </div>
-                                    <div className="stat-item">
-                                        <p className="stat-label">Format</p>
-                                        <p className="stat-value">Online</p>
-                                        <p className="stat-hint">Video call / Web conferencing</p>
-                                    </div>
-                                </div>
-                                <div className="hero-panel__stat">
-                                    <div className="stat-item">
-                                        <p className="stat-label">Includes</p>
-                                        <p className="stat-value">Financial Planning</p>
-                                        <p className="stat-hint">Investment guidance & goal setting</p>
-                                    </div>
-                                    <div className="stat-item">
-                                        <p className="stat-label">Value</p>
-                                        <p className="stat-value">{formatAmountForDisplay(paymentConfig.consultingSessionPrice)}</p>
-                                        <p className="stat-hint">
-                                            {consultingHasDiscount
-                                                ? `Now ${formatAmountForDisplay(paymentConfig.consultingSessionPrice)} (${getDiscountPercentage()}% off)`
-                                                : 'Flat session fee · 30 minutes'}
-                                        </p>
-                                    </div>
-                                </div>
-                                <div className="hero-panel__note">
-                                    This session is educational and advisory in nature. No guaranteed returns or stock tips.
-                                </div>
-                            </div>
-                        </div>
-
-                        {/* Screen 3: MarketCompass (coming soon) */}
-                        <div className={`hero-screen ${heroScreen === 2 ? 'active' : ''}`}>
-                            <div className="hero-content">
-                                <div className="marketcompass-hero-badge">Log in</div>
-                                <h1>MarketCompass<br />Market-ready guidance</h1>
-                                <p className="hero-benefit">
-                                    Simple hints on when to add money (lump sum vs step-by-step) and where equities fit
-                                    the backdrop — built on 20+ years of Indian market data, not rumours or fixed PE
-                                    rules.
-                                </p>
+                                <p className="hero-benefit">Goal-based SIPs, regular reviews, and simple tools for mutual fund investing.</p>
                                 <div className="hero-actions">
-                                    <Link to="/valuation" className="btn btn-primary hero-cta-btn">View MarketCompass</Link>
-                                    <Link to={MARKET_COMPASS_LOGIN_PATH} className="btn hero-cta-btn hero-cta-btn--outline-dark">
-                                        Log in
-                                    </Link>
+                                    <Link to="/talk-to-us" className="btn btn-primary hero-cta-btn">Talk to Anupaat Nivesh</Link>
                                 </div>
                                 <div className="hero-pills">
-                                    <span>✓ 20+ years tested</span>
-                                    <span>✓ All market phases</span>
-                                    <span>✓ Not stock tips</span>
+                                    <span>✓ Free call, no charges</span>
+                                    <span>✓ Mutual fund education</span>
+                                    <span>✓ SIP &amp; SWP support</span>
                                 </div>
                             </div>
                             <div className="hero-panel" data-aos="fade-up">
-                                <div className="hero-panel__badge">What you will get</div>
+                                <div className="hero-panel__badge">Trusted by growing families & professionals</div>
                                 <div className="hero-panel__stat">
                                     <div className="stat-item">
-                                        <p className="stat-label">Focus</p>
-                                        <p className="stat-value">Timing</p>
-                                        <p className="stat-hint">Lump sum vs STP style pacing</p>
+                                        <p className="stat-label">AUM managed</p>
+                                        <p className="stat-value">₹30 Cr+</p>
+                                        <p className="stat-hint">Goal ₹100 Cr by 2027</p>
                                     </div>
                                     <div className="stat-item">
-                                        <p className="stat-label">Focus</p>
-                                        <p className="stat-value">Allocation</p>
-                                        <p className="stat-hint">Equity posture &amp; sleeves</p>
+                                        <p className="stat-label">Monthly SIPs</p>
+                                        <p className="stat-value">₹50 Lac+</p>
+                                        <p className="stat-hint">Disciplined, goal-aligned</p>
                                     </div>
                                 </div>
                                 <div className="hero-panel__stat">
                                     <div className="stat-item">
-                                        <p className="stat-label">Data depth</p>
-                                        <p className="stat-value">20+ yrs</p>
-                                        <p className="stat-hint">Booms, crashes, events</p>
+                                        <p className="stat-label">Happy clients</p>
+                                        <p className="stat-value">500+</p>
+                                        <p className="stat-hint">Across India & abroad</p>
                                     </div>
                                     <div className="stat-item">
-                                        <p className="stat-label">Status</p>
-                                        <p className="stat-value">Waitlist</p>
-                                        <p className="stat-hint">Early access opening soon</p>
+                                        <p className="stat-label">Experience</p>
+                                        <p className="stat-value">10 Years+</p>
+                                        <p className="stat-hint">Mutual fund distribution</p>
                                     </div>
                                 </div>
                                 <div className="hero-panel__note">
-                                    Same research discipline as our advisory — packaged as a clear score for deployment
-                                    decisions. Not live advice; read disclaimers on the product page.
+                                    Our team pairs human support with digital tracking so you always know where your money stands.
                                 </div>
                             </div>
                         </div>
-                    </div>
-
-                    {/* Hero Navigation Dots */}
-                    <div className="hero-navigation">
-                        <button 
-                            className={`hero-dot ${heroScreen === 0 ? 'active' : ''}`}
-                            onClick={() => setHeroScreen(0)}
-                            aria-label="Talk to Advisor"
-                        />
-                        <button 
-                            className={`hero-dot ${heroScreen === 1 ? 'active' : ''}`}
-                            onClick={() => setHeroScreen(1)}
-                            aria-label="Consulting Session"
-                        />
-                        <button 
-                            className={`hero-dot ${heroScreen === 2 ? 'active' : ''}`}
-                            onClick={() => setHeroScreen(2)}
-                            aria-label="MarketCompass coming soon"
-                        />
                     </div>
                 </section>
 
@@ -253,9 +87,6 @@ const Home = () => {
 
                 <BasketHomePromo />
 
-                {/* Merged About area: TrustHighlights (compact about) + Whyanupaat
-                    (detailed why-us). The standalone /whyanupaat menu has been
-                    removed; both render together as one cohesive About story. */}
                 <section className='home-section about-section'>
                     <TrustHighlights />
                     <Whyanupaat />
@@ -266,7 +97,6 @@ const Home = () => {
                 <section className='home-section media-presence-section'><MediaPresence /></section>
                 <section className='home-section testimonials-section'><Testimonials /></section>
 
-
                 <section className='home-section contact-section'><Contact /></section>
                 <section className='home-section our-app-section'><OurApp /></section>
 
@@ -276,7 +106,6 @@ const Home = () => {
                         <p className="lead"> </p></div>
                     <div className="empanelment_container">
                         <div data-aos="fade-up">
-
                             <img src={img1} alt='empanels' />
                             <img src={img2} alt='empanels' />
                             <img src={img3} alt='empanels' />
@@ -289,21 +118,10 @@ const Home = () => {
                             <img src={img10} alt='empanels' />
                             <img src={img11} alt='empanels' />
                             <img src={img12} alt='empanels' />
-
-
-
-
                         </div>
                     </div>
                 </section>
-
-
-
-
             </div>
-
-
-
         </>
     )
 }

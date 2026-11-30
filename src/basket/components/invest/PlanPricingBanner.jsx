@@ -22,10 +22,10 @@ export default function PlanPricingBanner({ basketsHref = '#baskets' }) {
           <li>Execution via ARN / existing RM process</li>
         </ul>
         <div className="an-plan-card__footer">
-          <Link to="/consulting-session" className="btn an-plan-card__btn">
-            Book consultation
+          <Link to="/talk-to-us" className="btn an-plan-card__btn">
+            Talk to Anupaat Nivesh
           </Link>
-          <p className="an-plan-card__cta-hint">Free introductory session</p>
+          <p className="an-plan-card__cta-hint">Free call, no charges</p>
         </div>
       </article>
 

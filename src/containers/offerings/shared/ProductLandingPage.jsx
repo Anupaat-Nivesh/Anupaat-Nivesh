@@ -35,7 +35,7 @@ export default function ProductLandingPage({ product }) {
           <p className="product-landing__intro">{product.description}</p>
           <div className="offerings-cta product-landing__cta">
             <Link
-              to={product.ctaPath || '/book-consultation'}
+              to={product.ctaPath || '/talk-to-us'}
               className="offerings-btn offerings-btn--primary"
             >
               {product.ctaLabel || 'Book consultation'}
@@ -100,7 +100,7 @@ export default function ProductLandingPage({ product }) {
         </div>
         <div className="offerings-cta product-landing__consult-cta">
           <Link
-            to={product.ctaPath || '/book-consultation'}
+            to={product.ctaPath || '/talk-to-us'}
             className="offerings-btn offerings-btn--primary"
           >
             {product.ctaLabel || 'Book consultation'}

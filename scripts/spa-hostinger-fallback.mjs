@@ -57,6 +57,7 @@ const SPA_MIRROR_ROUTES = [
   'calculators/child-education',
   'calculators/child-education-v2',
   // Booking / payments
+  'talk-to-us',
   'consulting-session',
   'booking',
   'book-session',

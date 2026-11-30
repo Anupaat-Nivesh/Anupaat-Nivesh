@@ -11,8 +11,8 @@ const BookingWidget = ({
   type = 'calendly', // 'calendly' or 'google'
   calendlyUrl = null, // Override Calendly URL (optional)
   googleBookingUrl = null,
-  title = "Book a Free Consultation",
-  subtitle = "Schedule a time that works for you",
+  title = "Talk to Anupaat Nivesh",
+  subtitle = "Schedule a free call that works for you",
   userData = null, // User data for prefill
   showHeader = true // Show header section (default true for backward compatibility)
 }) => {
@@ -25,13 +25,14 @@ const BookingWidget = ({
   
   // Build Calendly URL with prefill parameters using config utility
   const getCalendlyUrl = useCallback(() => {
-    // Priority: prop > REACT_APP_CALENDLY_CONSULTING_URL > REACT_APP_CALENDLY_URL > config utility
+    // Priority: prop > FREE_CALL > CONSULTING > CALENDLY_URL > config utility
     const propUrl = calendlyUrl;
+    const envFreeCallUrl = process.env.REACT_APP_CALENDLY_FREE_CALL_URL;
     const envConsultingUrl = process.env.REACT_APP_CALENDLY_CONSULTING_URL;
     const envUrl = process.env.REACT_APP_CALENDLY_URL;
     const configUrl = buildCalendlyUrl(userData);
-    
-    const urlToUse = propUrl || envConsultingUrl || envUrl || configUrl;
+
+    const urlToUse = propUrl || envFreeCallUrl || envConsultingUrl || envUrl || configUrl;
     
     if (!urlToUse || urlToUse.trim() === '') {
       console.warn('Calendly URL not found. Checked:', {

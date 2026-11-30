@@ -5,17 +5,26 @@
  */
 
 export const calendlyConfig = {
-  // Calendly Event URL (public URL - safe for frontend)
-  consultingUrl: process.env.REACT_APP_CALENDLY_CONSULTING_URL || 
-                 process.env.REACT_APP_CALENDLY_URL || 
-                 '',
-  
+  // Free-call Calendly (preferred) → legacy consulting URL → generic Calendly URL
+  freeCallUrl:
+    process.env.REACT_APP_CALENDLY_FREE_CALL_URL ||
+    process.env.REACT_APP_CALENDLY_CONSULTING_URL ||
+    process.env.REACT_APP_CALENDLY_URL ||
+    '',
+
+  // Legacy alias kept for older components
+  consultingUrl:
+    process.env.REACT_APP_CALENDLY_FREE_CALL_URL ||
+    process.env.REACT_APP_CALENDLY_CONSULTING_URL ||
+    process.env.REACT_APP_CALENDLY_URL ||
+    '',
+
   // Calendly API Token (for backend API calls - not used in frontend)
   // This should only be used in backend services
   apiToken: process.env.REACT_APP_CALENDLY_API_TOKEN || '',
-  
+
   // Default event type
-  defaultEventType: 'consulting_session',
+  defaultEventType: 'free_call',
   
   // Prefill options
   prefillOptions: {
@@ -48,8 +57,10 @@ export const calendlyConfig = {
  * @returns {boolean} True if configuration is valid
  */
 export const validateCalendlyConfig = () => {
-  if (!calendlyConfig.consultingUrl) {
-    console.warn('Calendly URL not configured. Set REACT_APP_CALENDLY_CONSULTING_URL in .env');
+  if (!calendlyConfig.freeCallUrl) {
+    console.warn(
+      'Calendly URL not configured. Set REACT_APP_CALENDLY_FREE_CALL_URL (or REACT_APP_CALENDLY_URL) in .env'
+    );
     return false;
   }
   return true;
@@ -61,12 +72,12 @@ export const validateCalendlyConfig = () => {
  * @returns {string} Calendly URL with prefill parameters
  */
 export const buildCalendlyUrl = (userData = null) => {
-  if (!calendlyConfig.consultingUrl) {
+  if (!calendlyConfig.freeCallUrl) {
     return '';
   }
-  
+
   if (!userData) {
-    return calendlyConfig.consultingUrl;
+    return calendlyConfig.freeCallUrl;
   }
   
   const params = new URLSearchParams();
@@ -97,7 +108,7 @@ export const buildCalendlyUrl = (userData = null) => {
     }
   }
   
-  return `${calendlyConfig.consultingUrl}?${params.toString()}`;
+  return `${calendlyConfig.freeCallUrl}?${params.toString()}`;
 };
 
 /**
@@ -127,7 +138,7 @@ export const extractCalendlyBookingData = (calendlyEvent) => {
     calendlyEventId: event.uuid || '',
     calendlyEventUri: event.uri || '',
     calendlyInviteeUri: invitee.uri || '',
-    eventName: event.name || 'Consulting Session',
+    eventName: event.name || 'Free call — Anupaat Nivesh',
     startTime: event.start_time || '',
     endTime: event.end_time || '',
     timezone: event.timezone || 'Asia/Kolkata',

@@ -79,15 +79,20 @@ export const SEO_BY_PATH = {
       'investment planner, child education calculator, education SIP, Anupaat Nivesh',
     ogImage: '/og/calculators/investment-planner.png',
   },
-  '/consulting-session': {
-    title: '1-on-1 Consulting Session',
+  '/talk-to-us': {
+    title: 'Talk to Anupaat Nivesh — Free Call',
     description:
-      'Book a paid 1-on-1 financial consulting session with Anupaat Nivesh for goal planning, asset allocation, and portfolio clarity.',
+      'Book a free 20-minute call about mutual funds, SIP and SWP with Anupaat Nivesh (AMFI-registered Mutual Fund Distributor, ARN-347085). No charges, no obligation.',
+  },
+  '/consulting-session': {
+    title: 'Talk to Anupaat Nivesh — Free Call',
+    description:
+      'Book a free 20-minute call about mutual funds, SIP and SWP with Anupaat Nivesh.',
   },
   '/book-session': {
-    title: 'Book a Consulting Session',
+    title: 'Talk to Anupaat Nivesh — Free Call',
     description:
-      'Schedule your Anupaat Nivesh consulting session — pick a slot, share goals, and pay securely online.',
+      'Book a free 20-minute call about mutual funds, SIP and SWP with Anupaat Nivesh.',
   },
   '/signup': {
     title: 'Sign Up — Start Investing',

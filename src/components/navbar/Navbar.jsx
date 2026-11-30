@@ -18,7 +18,7 @@ const whatWeDoLinks = [
     { label: 'Unlisted stocks', path: '/unlisted-stocks' },
     { label: 'Fixed deposits', path: '/fixed-deposits' },
     { label: 'Bonds', path: '/bonds' },
-    { label: 'Book a session', path: '/book-session' },
+    { label: 'Talk to Anupaat Nivesh', path: '/talk-to-us' },
     { label: 'Partner with us', path: '/partner-with-us' },
 ];
 

@@ -42,7 +42,7 @@ export default function FixedIncomeAlternativesHub() {
             understand fit before you invest — not investment advice; partner and issuer terms apply.
           </p>
           <div className="offerings-cta fia-hub__cta">
-            <Link to="/book-consultation" className="offerings-btn offerings-btn--primary">
+            <Link to="/talk-to-us" className="offerings-btn offerings-btn--primary">
               Book consultation
             </Link>
             <Link to="/contact" className="offerings-btn offerings-btn--secondary">

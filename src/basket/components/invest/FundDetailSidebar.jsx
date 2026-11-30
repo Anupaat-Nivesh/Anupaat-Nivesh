@@ -123,7 +123,7 @@ export default function FundDetailSidebar({
       </div>
 
       <div className="an-fund-sidebar-cta">
-        <Link to="/book-consultation" className="an-fund-cta-btn an-fund-cta-btn--primary">
+        <Link to="/talk-to-us" className="an-fund-cta-btn an-fund-cta-btn--primary">
           Book consultation
         </Link>
         <Link to="/invest/baskets" className="an-fund-cta-btn an-fund-cta-btn--secondary">
