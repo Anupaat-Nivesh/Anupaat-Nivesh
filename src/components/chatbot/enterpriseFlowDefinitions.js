@@ -193,7 +193,7 @@ export const whatIsMutualFundFlow = [
       { id: 'example_allocation', label: '💡 Example Allocation', next: 'what_is_mf_level_6_example_allocation' },
       { id: 'why_allocation_matters', label: '❓ Why Allocation Matters', next: 'what_is_mf_level_6_example_allocation' },
       { id: 'calculate_sip_for_plan', label: '🧮 Calculate SIP for Plan', next: 'sip_calc_entry' },
-      { id: 'talk_to_advisor', label: '👩‍💼 Talk to Advisor', next: 'talk_to_advisor_step_1_name' }
+      { id: 'talk_to_advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'talk_to_advisor_step_1_name' }
     ]
   }),
 
@@ -208,7 +208,7 @@ export const whatIsMutualFundFlow = [
     },
     ctas: [
       { id: 'sip_simulation', label: '🧮 SIP Simulation', next: 'sip_calc_entry' },
-      { id: 'goal_planning', label: '🎯 Goal Planning', next: 'goal_planning_select_goal' },
+      { id: 'goal_planning', label: '🎯 Goal calculator', next: 'goal_planning_select_goal' },
       { id: 'risk_profile', label: '🛡️ Risk Profiling', next: 'risk_profiling_questionnaire_flow' },
       { id: 'continue_learning', label: '📚 Continue Learning', next: 'what_is_mf_level_7_behaviour' }
     ]
@@ -255,7 +255,7 @@ export const whatIsMutualFundFlow = [
     requiresLLM: true,
     requiresContactForm: true,
     message: (state) => {
-      return "Our advisors can help you create a personalized investment plan. Would you like to connect?";
+      return "Anupaat Nivesh se baat karo — free call, koi charge nahi. Would you like to connect?";
     },
     ctas: [
       { id: 'share_contact', label: '📞 Share Contact', next: 'talk_to_advisor_step_1_name' },
@@ -408,9 +408,9 @@ export const equityInvestmentFlow = [
       return "Important reminders about equity investment reality...";
     },
     ctas: [
-      { id: 'plan_wealth_goal', label: '🎯 Plan Wealth Goal', next: 'goal_planning_select_goal' },
+      { id: 'plan_wealth_goal', label: '🎯 Goal calculator', next: 'goal_planning_select_goal' },
       { id: 'start_sip_journey', label: '🚀 Start SIP Journey', next: 'sip_calc_entry' },
-      { id: 'talk_to_advisor', label: '👩‍💼 Talk to Advisor', next: 'talk_to_advisor_step_1_name' }
+      { id: 'talk_to_advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'talk_to_advisor_step_1_name' }
     ]
   }),
 
@@ -422,7 +422,7 @@ export const equityInvestmentFlow = [
     requiresLLM: true,
     requiresContactForm: true,
     message: (state) => {
-      return "Would you like personalized guidance for your equity investment journey?";
+      return "Would you like to talk to Anupaat Nivesh? It's a free call.";
     },
     ctas: [
       { id: 'share_contact', label: '📞 Share Contact', next: 'talk_to_advisor_step_1_name' },
@@ -457,7 +457,7 @@ export const goalPlanningFlow = [
     level: 1,
     requiresLLM: true,
     message: (state) => {
-      return "What financial goal would you like to plan for?";
+      return "Which goal would you like to understand?";
     },
     ctas: [
       { id: 'retirement', label: '🏖️ Retirement', next: 'goal_planning_generic_flow' },
@@ -475,7 +475,7 @@ export const goalPlanningFlow = [
     level: 2,
     requiresLLM: true,
     message: (state) => {
-      return "Let's plan your goal step by step. First, what's your time horizon?";
+      return "Let's look at your goal as an illustration, step by step. First, what's your time horizon?";
     },
     ctas: [
       { id: 'time_horizon', label: '⏰ Time Horizon', next: 'goal_planning_generic_flow' },
@@ -520,8 +520,8 @@ export const sipCalculatorFlow = [
     },
     ctas: [
       { id: 'step_up_sip', label: '📈 Step-up SIP', next: 'sip_calc_step_up_explanation' },
-      { id: 'link_goal_planning', label: '🎯 Link to Goal Planning', next: 'goal_planning_select_goal' },
-      { id: 'talk_to_advisor', label: '👩‍💼 Talk to Advisor', next: 'talk_to_advisor_step_1_name' }
+      { id: 'link_goal_planning', label: '🎯 Goal calculator', next: 'goal_planning_select_goal' },
+      { id: 'talk_to_advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'talk_to_advisor_step_1_name' }
     ]
   }),
 
@@ -541,7 +541,7 @@ export const sipCalculatorFlow = [
 ];
 
 /**
- * TALK TO ADVISOR Flow (Lead Capture)
+ * TALK TO ANUPAAT NIVESH Flow (Lead Capture)
  */
 export const talkToAdvisorFlow = [
   new CTANode({
@@ -550,7 +550,7 @@ export const talkToAdvisorFlow = [
     level: 1,
     requiresContactForm: true,
     message: (state) => {
-      return "I'd love to connect you with our expert advisors. Please share your name.";
+      return "Anupaat Nivesh se baat karo — free call, koi charge nahi. Please share your name.";
     },
     ctas: [
       { id: 'next', label: '➡️ Next', next: 'talk_to_advisor_step_2_contact' }
@@ -614,7 +614,7 @@ export const talkToAdvisorFlow = [
     intent: getSystemIntent('lead_confirmation_acknowledgement'),
     level: 6,
     message: (state) => {
-      return "Thank you! Our advisor will connect with you soon.";
+      return "Thank you! The Anupaat Nivesh team will call you soon.";
     },
     ctas: [
       { id: 'continue', label: '➡️ Continue Exploring', next: 'home' }
@@ -627,7 +627,7 @@ export const talkToAdvisorFlow = [
     level: 7,
     requiresLLM: true,
     message: (state) => {
-      return "Our advisors are here to help you make informed investment decisions.";
+      return "Anupaat Nivesh is an AMFI-registered Mutual Fund Distributor (ARN-347085). We explain things honestly; we do not give personalised advice.";
     },
     ctas: [
       { id: 'back', label: '🔙 Back', next: 'home' }

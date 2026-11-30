@@ -29,7 +29,7 @@ import analytics from './analyticsService';
 import './ChatBot.css';
 
 // Helper function to get default quick replies based on language
-// Excludes "Talk to advisor" if it has already been shown
+// Excludes "Talk to Anupaat Nivesh" if it has already been shown
 const getDefaultQuickReplies = (lang, includeAdvisor = true) => {
   const t = translations[lang] || translations.en;
   const defaultReplies = [
@@ -63,7 +63,7 @@ const ChatBot = ({ standalone = false }) => {
   });
   const [isOpen, setIsOpen] = useState(standalone); // Auto-open if standalone
   const [showContactForm, setShowContactForm] = useState(false);
-  const [hasShownAdvisorCTA, setHasShownAdvisorCTA] = useState(false); // Track if "Talk to advisor" has been shown
+  const [hasShownAdvisorCTA, setHasShownAdvisorCTA] = useState(false); // Track if "Talk to Anupaat Nivesh" has been shown
   const [contactInfo, setContactInfo] = useState({ email: '', phone: '' });
   const [conversationStage, setConversationStage] = useState('greeting'); // greeting, exploring, contact, engaged
   const [goalContext, setGoalContext] = useState(null); // Track selected goal to prevent repetition
@@ -662,17 +662,17 @@ const ChatBot = ({ standalone = false }) => {
 
       // Thank you message in user's language
       const thankYouMessages = {
-        [LANGUAGES.HINGLISH]: `Dhanyavad! ✅\n\nAapne apna contact share kiya hai. Humare expert advisors jald hi aapse connect karenge aur personalized investment plan ke saath aayenge.\n\nIs beech, main aapki investment journey mein kaise madad kar sakta hoon?`,
-        [LANGUAGES.HINDI]: `धन्यवाद! ✅\n\nआपने अपना संपर्क साझा किया है। हमारे विशेषज्ञ सलाहकार जल्द ही आपसे संपर्क करेंगे और व्यक्तिगत निवेश योजना के साथ आएंगे।\n\nइस बीच, मैं आपकी निवेश यात्रा में कैसे मदद कर सकता हूं?`,
-        [LANGUAGES.ENGLISH]: `Thank you! ✅\n\nWe've noted your contact details. Our expert advisors will connect with you shortly with a personalized investment plan.\n\nMeanwhile, how can I help you with your investment journey?`,
-        [LANGUAGES.PUNJABI]: `ਧੰਨਵਾਦ! ✅\n\nਤੁਸੀਂ ਆਪਣਾ ਸੰਪਰਕ ਸਾਂਝਾ ਕੀਤਾ ਹੈ। ਸਾਡੇ ਮਾਹਿਰ ਸਲਾਹਕਾਰ ਜਲਦੀ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜਣਗੇ ਅਤੇ ਨਿੱਜੀ ਨਿਵੇਸ਼ ਯੋਜਨਾ ਦੇ ਨਾਲ ਆਉਣਗੇ।\n\nਇਸ ਦੌਰਾਨ, ਮੈਂ ਤੁਹਾਡੀ ਨਿਵੇਸ਼ ਯਾਤਰਾ ਵਿੱਚ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?`
+        [LANGUAGES.HINGLISH]: `Dhanyavad! ✅\n\nAapne apna contact share kiya hai. Anupaat Nivesh ki team jald hi aapko free call karegi — koi charge nahi.\n\nIs beech, main mutual funds samjhane ya calculators chalane mein kaise madad kar sakta hoon?`,
+        [LANGUAGES.HINDI]: `धन्यवाद! ✅\n\nआपने अपना संपर्क साझा किया है। अनुपात निवेश की टीम जल्द ही आपको फ्री कॉल करेगी — कोई चार्ज नहीं।\n\nइस बीच, मैं म्यूचुअल फंड समझाने या कैलकुलेटर चलाने में कैसे मदद कर सकता हूं?`,
+        [LANGUAGES.ENGLISH]: `Thank you! ✅\n\nWe've noted your contact details. The Anupaat Nivesh team will give you a free call shortly — no charge.\n\nMeanwhile, how can I help you understand mutual funds or use the calculators?`,
+        [LANGUAGES.PUNJABI]: `ਧੰਨਵਾਦ! ✅\n\nਤੁਸੀਂ ਆਪਣਾ ਸੰਪਰਕ ਸਾਂਝਾ ਕੀਤਾ ਹੈ। ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਦੀ ਟੀਮ ਜਲਦੀ ਹੀ ਤੁਹਾਨੂੰ ਮੁਫ਼ਤ ਕਾਲ ਕਰੇਗੀ — ਕੋਈ ਚਾਰਜ ਨਹੀਂ।\n\nਇਸ ਦੌਰਾਨ, ਮੈਂ ਮਿਊਚੁਅਲ ਫੰਡ ਸਮਝਾਉਣ ਜਾਂ ਕੈਲਕੁਲੇਟਰ ਚਲਾਉਣ ਵਿੱਚ ਕਿਵੇਂ ਮਦਦ ਕਰ ਸਕਦਾ ਹਾਂ?`
       };
 
       const quickRepliesByLang = {
-        [LANGUAGES.HINGLISH]: ['SIP start karein', 'Goal planning', 'Calculator', 'Aur samjhao'],
-        [LANGUAGES.HINDI]: ['SIP शुरू करें', 'Goal planning', 'Calculator', 'और समझाएं'],
-        [LANGUAGES.ENGLISH]: ['Start SIP', 'Goal planning', 'Calculator', 'Tell me more'],
-        [LANGUAGES.PUNJABI]: ['SIP ਸ਼ੁਰੂ ਕਰੋ', 'Goal planning', 'Calculator', 'ਹੋਰ ਸਮਝਾਓ']
+        [LANGUAGES.HINGLISH]: ['SIP start karein', 'Goal calculator', 'Calculator', 'Aur samjhao'],
+        [LANGUAGES.HINDI]: ['SIP शुरू करें', 'Goal calculator', 'Calculator', 'और समझाएं'],
+        [LANGUAGES.ENGLISH]: ['Start SIP', 'Goal calculator', 'Calculator', 'Tell me more'],
+        [LANGUAGES.PUNJABI]: ['SIP ਸ਼ੁਰੂ ਕਰੋ', 'Goal calculator', 'Calculator', 'ਹੋਰ ਸਮਝਾਓ']
       };
 
       const thankYouMessage = {
@@ -990,7 +990,7 @@ const ChatBot = ({ standalone = false }) => {
       setShowCalculator(true);
       setCalculatorType('sip');
       const calculatorMessages = {
-        [LANGUAGES.ENGLISH]: '**SIP Calculator** 📊\n\nUse the calculator below to plan your SIP. Enter monthly amount, years, and expected return.\n\n**Adjust values below!**',
+        [LANGUAGES.ENGLISH]: '**SIP Calculator** 📊\n\nUse the calculator below to see an illustration. Enter monthly amount, years, and an assumed return (market-linked, not guaranteed).\n\n**Adjust values below!**',
         [LANGUAGES.HINDI]: '**SIP कैलकुलेटर** 📊\n\nनीचे कैलकुलेटर में मासिक राशि, अवधि (years) और अपेक्षित रिटर्न भरें।\n\n**नीचे मान समायोजित करें!**',
         [LANGUAGES.PUNJABI]: '**SIP ਕੈਲਕੁਲੇਟਰ** 📊\n\nਹੇਠਾਂ ਕੈਲਕੁਲੇਟਰ ਵਿੱਚ monthly amount, years ਅਤੇ expected return ਭਰੋ।\n\n**ਹੇਠਾਂ ਮੁੱਲ ਸਮਾਯੋਜਿਤ ਕਰੋ!**',
         [LANGUAGES.HINGLISH]: '**SIP Calculator** 📊\n\nNeeche calculator mein monthly amount, years aur expected return daal dijiye.\n\n**Neeche values adjust karein!**'
@@ -1067,16 +1067,17 @@ const ChatBot = ({ standalone = false }) => {
     // Check for "Goal planning" - show sub-options (only if not already in goal context)
     if ((lowerUserMessage.includes(t.goalPlanning.toLowerCase()) ||
       lowerUserMessage.includes('goal planning') ||
+      lowerUserMessage.includes('goal calculator') ||
       lowerUserMessage.includes('लक्ष्य योजना') ||
       lowerUserMessage.includes('ਲਕਸ਼ ਯੋਜਨਾ')) && !goalContext) {
       // Set goal context to prevent repetition
       setGoalContext('planning');
       // Get goal planning message in current language
       const goalPlanningMessages = {
-        'en': '**Goal Planning** 🎯\n\nLet\'s plan for your financial goals! Choose a goal below:',
-        'hi': '**लक्ष्य योजना** 🎯\n\nआइए अपने वित्तीय लक्ष्यों की योजना बनाएं! नीचे एक लक्ष्य चुनें:',
-        'pa': '**ਲਕਸ਼ ਯੋਜਨਾ** 🎯\n\nਆਓ ਆਪਣੇ ਵਿੱਤੀ ਲਕਸ਼ਾਂ ਦੀ ਯੋਜਨਾ ਬਣਾਈਏ! ਹੇਠਾਂ ਇੱਕ ਲਕਸ਼ ਚੁਣੋ:',
-        'hinglish': '**Goal Planning** 🎯\n\nAapke financial goals ki planning karte hain! Neeche ek goal choose karein:'
+        'en': '**Goal Calculator** 🎯\n\nLet\'s look at an illustration for a goal (market-linked, not guaranteed). Choose a goal below:',
+        'hi': '**Goal Calculator** 🎯\n\nआइए किसी लक्ष्य का उदाहरण देखें (बाजार-लिंक्ड, गारंटी नहीं)। नीचे एक लक्ष्य चुनें:',
+        'pa': '**Goal Calculator** 🎯\n\nਆਓ ਕਿਸੇ ਟੀਚੇ ਦੀ ਉਦਾਹਰਣ ਵੇਖੀਏ (ਮਾਰਕੀਟ-ਲਿੰਕਡ, ਗਾਰੰਟੀ ਨਹੀਂ)। ਹੇਠਾਂ ਇੱਕ ਟੀਚਾ ਚੁਣੋ:',
+        'hinglish': '**Goal Calculator** 🎯\n\nChaliye ek goal ka illustration dekhte hain (market-linked, not guaranteed). Neeche ek goal choose karein:'
       };
       response = {
         id: `msg-${++messageIdCounter.current}`,
@@ -1117,6 +1118,10 @@ const ChatBot = ({ standalone = false }) => {
       // This will be handled by LLM Agent with BEGINNER_QUERY intent
       // Continue to main flow
     } else if (lowerUserMessage.includes(t.talkToAdvisor.toLowerCase()) ||
+      lowerUserMessage.includes('talk to anupaat') ||
+      lowerUserMessage.includes('anupaat se baat') ||
+      lowerUserMessage.includes('अनुपात निवेश से बात') ||
+      lowerUserMessage.includes('ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ') ||
       lowerUserMessage.includes('talk to advisor') ||
       lowerUserMessage.includes('advisor') ||
       lowerUserMessage.includes('सलाहकार')) {
@@ -1306,10 +1311,10 @@ const ChatBot = ({ standalone = false }) => {
     else if (message.includes('calculator') || message.includes('calculate')) {
       response = {
         id: `msg-${++messageIdCounter.current}`,
-        text: "We have comprehensive calculators:\n\n📊 **Available Calculators:**\n• SIP Calculator - Plan monthly investments\n• Step-up SIP Calculator - Increase SIP annually\n• Lumpsum Calculator - One-time investment planning\n• Time Value of Money (PV) - Calculate present value for future goals\n\n**Features:**\n✓ Real-time calculations\n✓ Visual bar charts (invested vs returns)\n✓ Indian currency formatting\n✓ Percentage breakdowns\n\n**Example Use Cases:**\n• Plan for child's education (15-20 years)\n• Retirement corpus (20-30 years)\n• Dream home down payment (5-10 years)\n• Tax-saving investments\n\n**Visit our Calculators page to try them out!**",
+        text: "We have comprehensive calculators:\n\n📊 **Available Calculators:**\n• SIP Calculator - See a monthly SIP illustration\n• Step-up SIP Calculator - Increase SIP annually\n• Lumpsum Calculator - One-time investment illustration\n• Time Value of Money (PV) - Calculate present value for future goals\n\n**Features:**\n✓ Real-time calculations\n✓ Visual bar charts (invested vs returns)\n✓ Indian currency formatting\n✓ Percentage breakdowns\n\n**Example Use Cases (illustrations only, market-linked, not guaranteed):**\n• Child's education goal (15-20 years)\n• Retirement goal (20-30 years)\n• Home down payment goal (5-10 years)\n\n**Visit our Calculators page to try them out!**",
         sender: 'bot',
         timestamp: new Date(),
-        quickReplies: ['SIP Calculator', 'Lumpsum Calculator', 'View All', 'Help me choose'],
+        quickReplies: ['SIP Calculator', 'Lumpsum Calculator', 'View All', 'What is SIP?'],
         showCTAs: true,
         ctaType: 'calculators'
       };
@@ -1337,6 +1342,10 @@ const ChatBot = ({ standalone = false }) => {
     // Advisor/Help Query - Show contact form for advisor connection
     else if ((intent === INTENTS.LEAD_CAPTURE_OPPORTUNITY ||
       message.includes('advisor') ||
+      message.includes('talk to anupaat') ||
+      message.includes('anupaat se baat') ||
+      message.includes('अनुपात निवेश से बात') ||
+      message.includes('ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ') ||
       message.includes('help') ||
       message.includes('consult')) &&
       !message.toLowerCase().includes('contact information') &&
@@ -1346,7 +1355,7 @@ const ChatBot = ({ standalone = false }) => {
         setHasShownAdvisorCTA(true); // Mark as shown - will not appear again
         response = {
           id: `msg-${++messageIdCounter.current}`,
-          text: "I'd love to connect you with our expert advisors! Please share your contact details so we can reach out to you.",
+          text: "Anupaat Nivesh se baat karo — free call, koi charge nahi. Number ya email share karein, team aapko call karegi.",
           sender: 'bot',
           timestamp: new Date()
         };
@@ -1357,7 +1366,7 @@ const ChatBot = ({ standalone = false }) => {
           text: advisorResponse.text,
           sender: 'bot',
           timestamp: new Date(),
-          quickReplies: advisorResponse.quickReplies || ['Mutual Funds', 'SIP Planning', 'Calculators']
+          quickReplies: advisorResponse.quickReplies || ['Mutual Funds', 'SIP Calculator', 'Calculators']
         };
       }
     }
@@ -1409,7 +1418,7 @@ const ChatBot = ({ standalone = false }) => {
         }
         // "What is SIP?" → Could add SIP flow here, but currently handled by SIP router
         // Goal Planning → goal_planning flow select_goal
-        else if (lowerMsg.match(/(goal planning|goal.*plan|financial goal)/i)) {
+        else if (lowerMsg.match(/(goal planning|goal calculator|goal.*plan|financial goal)/i)) {
           flowId = 'goal_planning';
           flowNodeId = 'goal_planning_select_goal';
           flowNode = conversationEngine.getCurrentNode(flowId, flowNodeId);
@@ -1609,6 +1618,9 @@ const ChatBot = ({ standalone = false }) => {
               // Check if response already mentions contact/advisor help
               const mentionsContact = agentResponse.text.toLowerCase().includes('contact') ||
                 agentResponse.text.toLowerCase().includes('advisor') ||
+                agentResponse.text.toLowerCase().includes('baat karo') ||
+                agentResponse.text.toLowerCase().includes('talk to anupaat') ||
+                agentResponse.text.toLowerCase().includes('talk-to-us') ||
                 agentResponse.text.toLowerCase().includes('team') ||
                 agentResponse.text.toLowerCase().includes('connect');
 
@@ -1708,16 +1720,16 @@ const ChatBot = ({ standalone = false }) => {
 
           if (currentLang === LANGUAGES.HINGLISH) {
             productText = "**Mutual Fund Baskets** 📊\n\nMutual fund baskets illustrations hain jo dikhate hain ki portfolio alag-alag fund categories mein kaise spread ho sakta hai (FIRE, WATER, EARTH). Yeh sirf illustration hain — recommendation nahi.\n\nMutual fund investments market risk ke adheen hain, aur returns guaranteed nahi hote.\n\nAap kis goal ke liye explore kar rahe hain?";
-            productReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+            productReplies = ['Goal calculator', 'SIP Calculation', 'Talk to Anupaat Nivesh'];
           } else if (currentLang === LANGUAGES.HINDI) {
             productText = "**म्यूचुअल फंड बास्केट** 📊\n\nम्यूचुअल फंड बास्केट केवल उदाहरण हैं जो दिखाते हैं कि पोर्टफोलियो अलग-अलग फंड श्रेणियों में कैसे बंट सकता है (FIRE, WATER, EARTH)। ये सिफारिश नहीं हैं।\n\nम्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं और रिटर्न की गारंटी नहीं है।\n\nआप किस लक्ष्य के लिए जानकारी चाहते हैं?";
-            productReplies = ['लक्ष्य योजना', 'SIP गणना', 'सलाहकार से बात करें'];
+            productReplies = ['Goal calculator', 'SIP गणना', 'अनुपात निवेश से बात करें'];
           } else if (currentLang === LANGUAGES.PUNJABI) {
             productText = "**ਮਿਊਚੁਅਲ ਫੰਡ ਬਾਸਕਟ** 📊\n\nਮਿਊਚੁਅਲ ਫੰਡ ਬਾਸਕਟ ਸਿਰਫ਼ ਉਦਾਹਰਣ ਹਨ ਜੋ ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ ਪੋਰਟਫੋਲੀਓ ਵੱਖ-ਵੱਖ ਫੰਡ ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚ ਕਿਵੇਂ ਵੰਡਿਆ ਜਾ ਸਕਦਾ ਹੈ (FIRE, WATER, EARTH)। ਇਹ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਹਨ।\n\nਮਿਊਚੁਅਲ ਫੰਡ ਨਿਵੇਸ਼ ਮਾਰਕੀਟ ਜੋਖਮਾਂ ਦੇ ਅਧੀਨ ਹਨ ਅਤੇ ਰਿਟਰਨ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।\n\nਤੁਸੀਂ ਕਿਸ ਟੀਚੇ ਲਈ ਜਾਣਕਾਰੀ ਚਾਹੁੰਦੇ ਹੋ?";
-            productReplies = ['ਟੀਚਾ ਯੋਜਨਾ', 'SIP ਗਣਨਾ', 'ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ'];
+            productReplies = ['Goal calculator', 'SIP ਗਣਨਾ', 'ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ ਕਰੋ'];
           } else {
             productText = "**Mutual Fund Baskets** 📊\n\nMutual fund baskets are illustrations of how a portfolio can be spread across fund categories (FIRE, WATER, EARTH). They are for illustration only — not a recommendation.\n\nMutual fund investments are subject to market risks, and returns are not guaranteed.\n\nWhat goal are you exploring this for?";
-            productReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+            productReplies = ['Goal calculator', 'SIP Calculation', 'Talk to Anupaat Nivesh'];
           }
 
           intentResponse = {
@@ -1806,16 +1818,16 @@ const ChatBot = ({ standalone = false }) => {
 
               if (currentLang === LANGUAGES.HINGLISH) {
                 productText = "**Mutual Fund Baskets** 📊\n\nMutual fund baskets illustrations hain jo dikhate hain ki portfolio alag-alag fund categories mein kaise spread ho sakta hai (FIRE, WATER, EARTH). Yeh sirf illustration hain — recommendation nahi.\n\nMutual fund investments market risk ke adheen hain, aur returns guaranteed nahi hote.\n\nAap kis goal ke liye explore kar rahe hain?";
-                productReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+                productReplies = ['Goal calculator', 'SIP Calculation', 'Talk to Anupaat Nivesh'];
               } else if (currentLang === LANGUAGES.HINDI) {
                 productText = "**म्यूचुअल फंड बास्केट** 📊\n\nम्यूचुअल फंड बास्केट केवल उदाहरण हैं जो दिखाते हैं कि पोर्टफोलियो अलग-अलग फंड श्रेणियों में कैसे बंट सकता है (FIRE, WATER, EARTH)। ये सिफारिश नहीं हैं।\n\nम्यूचुअल फंड निवेश बाजार जोखिमों के अधीन हैं और रिटर्न की गारंटी नहीं है।\n\nआप किस लक्ष्य के लिए जानकारी चाहते हैं?";
-                productReplies = ['लक्ष्य योजना', 'SIP गणना', 'सलाहकार से बात करें'];
+                productReplies = ['Goal calculator', 'SIP गणना', 'अनुपात निवेश से बात करें'];
               } else if (currentLang === LANGUAGES.PUNJABI) {
                 productText = "**ਮਿਊਚੁਅਲ ਫੰਡ ਬਾਸਕਟ** 📊\n\nਮਿਊਚੁਅਲ ਫੰਡ ਬਾਸਕਟ ਸਿਰਫ਼ ਉਦਾਹਰਣ ਹਨ ਜੋ ਦਿਖਾਉਂਦੇ ਹਨ ਕਿ ਪੋਰਟਫੋਲੀਓ ਵੱਖ-ਵੱਖ ਫੰਡ ਸ਼੍ਰੇਣੀਆਂ ਵਿੱਚ ਕਿਵੇਂ ਵੰਡਿਆ ਜਾ ਸਕਦਾ ਹੈ (FIRE, WATER, EARTH)। ਇਹ ਸਿਫ਼ਾਰਸ਼ ਨਹੀਂ ਹਨ।\n\nਮਿਊਚੁਅਲ ਫੰਡ ਨਿਵੇਸ਼ ਮਾਰਕੀਟ ਜੋਖਮਾਂ ਦੇ ਅਧੀਨ ਹਨ ਅਤੇ ਰਿਟਰਨ ਦੀ ਗਾਰੰਟੀ ਨਹੀਂ ਹੈ।\n\nਤੁਸੀਂ ਕਿਸ ਟੀਚੇ ਲਈ ਜਾਣਕਾਰੀ ਚਾਹੁੰਦੇ ਹੋ?";
-                productReplies = ['ਟੀਚਾ ਯੋਜਨਾ', 'SIP ਗਣਨਾ', 'ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ'];
+                productReplies = ['Goal calculator', 'SIP ਗਣਨਾ', 'ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ ਕਰੋ'];
               } else {
                 productText = "**Mutual Fund Baskets** 📊\n\nMutual fund baskets are illustrations of how a portfolio can be spread across fund categories (FIRE, WATER, EARTH). They are for illustration only — not a recommendation.\n\nMutual fund investments are subject to market risks, and returns are not guaranteed.\n\nWhat goal are you exploring this for?";
-                productReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+                productReplies = ['Goal calculator', 'SIP Calculation', 'Talk to Anupaat Nivesh'];
               }
 
               intentResponse2 = {
@@ -1888,6 +1900,10 @@ const ChatBot = ({ standalone = false }) => {
         // If advisor connect intent, prepare for lead capture (soft approach)
         // Only show if user has shown high intent or explicitly asked for advisor
         const userAskedForAdvisor = message.includes('advisor') ||
+          message.includes('anupaat se baat') ||
+          message.includes('talk to anupaat') ||
+          message.includes('अनुपात निवेश से बात') ||
+          message.includes('ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ') ||
           message.includes('expert') ||
           message.includes('team') ||
           message.includes('consult') ||
@@ -1982,14 +1998,14 @@ const ChatBot = ({ standalone = false }) => {
       if (fallbackText && (lowerFallbackMessage.includes('sip') || lowerFallbackMessage.includes('systematic investment'))) {
         // SIP-specific quick replies
         fallbackQuickReplies = currentLang === LANGUAGES.HINGLISH
-          ? ['SIP kaise start karein?', 'SIP Calculation', 'Goal planning']
+          ? ['SIP kaise start karein?', 'SIP Calculation', 'Goal calculator']
           : currentLang === LANGUAGES.HINDI
-            ? ['SIP कैसे शुरू करें?', 'SIP Calculation', 'लक्ष्य योजना']
+            ? ['SIP कैसे शुरू करें?', 'SIP Calculation', 'Goal calculator']
             : currentLang === LANGUAGES.PUNJABI
-              ? ['SIP ਕਿਵੇਂ ਸ਼ੁਰੂ ਕਰੀਏ?', 'SIP Calculation', 'ਟੀਚਾ ਯੋਜਨਾ']
-              : ['How to start SIP?', 'SIP Calculation', 'Goal planning'];
+              ? ['SIP ਕਿਵੇਂ ਸ਼ੁਰੂ ਕਰੀਏ?', 'SIP Calculation', 'Goal calculator']
+              : ['How to start SIP?', 'SIP Calculation', 'Goal calculator'];
       } else if (fallbackText) {
-        fallbackQuickReplies = ['Goal planning', 'SIP Calculation', 'Talk to advisor'];
+        fallbackQuickReplies = ['Goal calculator', 'SIP Calculation', 'Talk to Anupaat Nivesh'];
       } else {
         fallbackQuickReplies = langResponses.greeting?.quickReplies || getDefaultQuickReplies(language, !hasShownAdvisorCTA);
       }
@@ -2499,7 +2515,7 @@ const ChatBot = ({ standalone = false }) => {
                         }}
                       >
                         <FaUser />
-                        <span>{language === LANGUAGES.HINGLISH ? 'Advisor se baat' : language === LANGUAGES.HINDI ? 'सलाहकार से बात करें' : language === LANGUAGES.PUNJABI ? 'ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ' : 'Talk to Advisor'}</span>
+                        <span>{language === LANGUAGES.HINGLISH ? 'Anupaat se baat karo' : language === LANGUAGES.HINDI ? 'अनुपात निवेश से बात करें' : language === LANGUAGES.PUNJABI ? 'ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ ਕਰੋ' : 'Talk to Anupaat Nivesh'}</span>
                       </button>
                     )}
                   </div>
@@ -2543,10 +2559,10 @@ const ChatBot = ({ standalone = false }) => {
                           'Share Your Contact'}
                   </h4>
                   <p className="contact-form-subtitle">
-                    {language === LANGUAGES.HINGLISH ? 'Agar aap chahein, hum aapke liye ek simple personalised plan bana sakte hain. Aap apna email ya phone number share kar sakte hain — jo bhi aapko comfortable ho.' :
-                      language === LANGUAGES.HINDI ? 'अगर आप चाहें, हम आपके लिए एक सरल व्यक्तिगत योजना बना सकते हैं। आप अपना ईमेल या फोन नंबर साझा कर सकते हैं — जो भी आपको सुविधाजनक हो।' :
-                        language === LANGUAGES.PUNJABI ? 'ਜੇ ਤੁਸੀਂ ਚਾਹੋ, ਅਸੀਂ ਤੁਹਾਡੇ ਲਈ ਇੱਕ ਸਧਾਰਨ ਨਿੱਜੀ ਯੋਜਨਾ ਬਣਾ ਸਕਦੇ ਹਾਂ। ਤੁਸੀਂ ਆਪਣਾ ਈਮੇਲ ਜਾਂ ਫੋਨ ਨੰਬਰ ਸਾਂਝਾ ਕਰ ਸਕਦੇ ਹੋ — ਜੋ ਵੀ ਤੁਹਾਨੂੰ ਸੁਵਿਧਾਜਨਕ ਹੋਵੇ।' :
-                          'If you\'d like, we can help you create a simple personalised plan. You may share your email or phone number — whichever you\'re comfortable with.'}
+                    {language === LANGUAGES.HINGLISH ? 'Anupaat Nivesh se baat karo — free call, koi charge nahi. Number ya email share karein, team aapko call karegi.' :
+                      language === LANGUAGES.HINDI ? 'अनुपात निवेश से बात करें — फ्री कॉल, कोई चार्ज नहीं। नंबर या ईमेल साझा करें, टीम आपको कॉल करेगी।' :
+                        language === LANGUAGES.PUNJABI ? 'ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ ਕਰੋ — ਮੁਫ਼ਤ ਕਾਲ, ਕੋਈ ਚਾਰਜ ਨਹੀਂ। ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਸਾਂਝਾ ਕਰੋ, ਟੀਮ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰੇਗੀ।' :
+                          'Talk to Anupaat Nivesh — free call, no charge. Share your number or email and the team will call you.'}
                   </p>
                   <div className="contact-input-group">
                     <FaEnvelope className="contact-icon" />
@@ -2607,7 +2623,7 @@ const ChatBot = ({ standalone = false }) => {
                           text: noPressureMessages[language] || noPressureMessages[LANGUAGES.HINGLISH],
                           sender: 'bot',
                           timestamp: new Date(),
-                          quickReplies: ['Calculator', 'Goal planning', 'SIP samjhao']
+                          quickReplies: ['Calculator', 'Goal calculator', 'SIP samjhao']
                         };
                         setMessages(prev => [...prev, noPressureMsg]);
                       }}

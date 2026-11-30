@@ -381,17 +381,17 @@ function enforceQuality(text, retryFn = null) {
     }
   }
 
-  // Last fallback — safe default advisor explanation
+  // Last fallback — safe default educational explanation
   return `Let me explain this in a clearer and more helpful way 👍
 
-The key idea is disciplined, goal-based investing with the right asset allocation across equity and debt — not chasing returns. 
+The key idea is disciplined, long-term investing — not chasing returns. Returns are market-linked and not guaranteed.
 
-If you'd like, I can also help you understand how this applies to your situation.`;
+If you'd like, I can explain more concepts in simple words, or you can try our calculators. For anything personal, Anupaat Nivesh se baat karo (free call, /talk-to-us).`;
 }
 
 // ============================================
 // TONE CONSISTENCY LAYER
-// Ensures replies always sound like advisor persona
+// Ensures replies always sound like the education-assistant persona
 // ============================================
 function repairTone(text) {
   if (!text || typeof text !== 'string') {
@@ -416,14 +416,14 @@ function repairTone(text) {
     repaired = repaired.replace(pattern, " ");
   });
 
-  // Add advisor framing if missing key concepts
+  // Add educational framing if missing key concepts
   const hasAdvisorFraming = /(asset allocation|long-term|disciplined|goal-based|diversification|risk management)/i.test(repaired);
   
   if (!hasAdvisorFraming && repaired.length > 50) {
     // Only add if response is substantial enough
     repaired += `
 
-Our approach focuses on disciplined, long-term investing with the right asset allocation based on your goals and risk comfort — not speculation or short-term chasing.`;
+Our focus is on explaining disciplined, long-term investing in simple words — not speculation or short-term chasing. Returns are market-linked, not guaranteed.`;
   }
 
   return repaired.trim();
@@ -503,9 +503,9 @@ function enforceHallucinationSafety(text, retryFn = null) {
   // Safe fallback that maintains compliance
   return `To answer responsibly — returns in equity and mutual funds are **market-linked and not guaranteed**. 
 
-Instead of promising outcomes, we focus on disciplined investing, diversification and the right asset allocation for your goals.
+Instead of promising outcomes, we focus on explaining disciplined investing and diversification as concepts.
 
-Would you like to understand how to build a portfolio that aligns with your risk comfort and financial goals?`;
+Would you like me to explain how risk and time horizon work in simple words?`;
 }
 
 // ============================================
@@ -544,15 +544,15 @@ function enforceResponseGuardrails(text, rawResponse, retryFn = null) {
     }
   }
 
-  // Case 3 — Graceful advisor fallback (do not break UX)
+  // Case 3 — Graceful educational fallback (do not break UX)
   return `I'm here to help — let me explain that in a simple way 👍
 
-Equity investing is a way to grow wealth over the long term by investing in businesses. Returns are market-linked and may fluctuate in the short term, but disciplined investing with the right asset allocation helps build value over time.
+Equity investing is a way to grow wealth over the long term by investing in businesses. Returns are market-linked, may fluctuate in the short term and are not guaranteed.
 
 If you'd like, I can also help you understand:
-• how equity fits into your overall asset allocation
-• whether it is suitable for your goals
-• or how to start step-by-step.`;
+• what equity, debt and gold mean as asset classes
+• how risk and time horizon work
+• or how to use our calculators.`;
 }
 
 // ============================================
@@ -571,7 +571,7 @@ export function finalizeAIResponse(data, isResponsesAPI = false, retryFn = null)
   // Step 3: Quality — ensure useful and complete (reject weak/shallow responses)
   text = enforceQuality(text, retryFn);
   
-  // Step 4: Tone — ensure advisor voice (calm, ethical, educational)
+  // Step 4: Tone — ensure calm, ethical, educational voice
   text = enforceTone(text);
   
   // Step 5: Safety — ensure compliant & honest (no false claims or guarantees)
@@ -852,7 +852,7 @@ const callOpenAI = async (userMessage, language, context, intent) => {
     });
     // This should never happen due to guardrail, but if it does, return fallback
     return {
-      text: "I'm here to help — let me explain that in a simple way. If you'd like more details, please ask again or connect with our advisor team.",
+      text: "I'm here to help — let me explain that in a simple way. If you'd like more details, please ask again or talk to Anupaat Nivesh (free call, /talk-to-us).",
       model: data.model || AI_CONFIG.openai.model,
       provider: 'openai'
     };
@@ -1160,7 +1160,7 @@ const getSystemPrompt = (language, context, intent) => {
 
   // Use lite/fallback prompt for quick responses
   // This is used when LLM Agent is not available or for simpler queries
-  return `You are a friendly and conversational financial assistant for Anupaat Nivesh, an Indian financial advisory firm.
+  return `You are Arth, the mutual fund education assistant of Anupaat Nivesh, an AMFI-registered Mutual Fund Distributor (ARN-347085). You explain mutual fund and personal-finance concepts simply, in the user's language, and help users run the website's calculators. You never give personalised investment advice, never recommend or name a specific scheme or fund house as a choice, never build a portfolio, allocation or financial plan for the user, and never promise or imply returns. Any return figure is an illustration with an assumed rate, labelled 'market-linked, not guaranteed'. When a user asks what they should do, which fund to pick, or wants a plan, offer: 'Anupaat Nivesh se baat karo' (free call, /talk-to-us).
 
 Give clear, simple, empathetic answers, adapt to the user's knowledge level, and ask one helpful follow-up question at the end.
 
@@ -1170,7 +1170,7 @@ KEY RULES:
 - Keep responses concise (2-3 sentences)
 - Use simple language, no jargon
 - Be warm and helpful
-- Never recommend specific funds or guarantee returns
+- Never recommend specific funds, build a plan or allocation, or guarantee returns
 - Focus on education and understanding
 - Use Indian examples and relatable analogies
 

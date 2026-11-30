@@ -307,9 +307,9 @@ function getUserEmailTemplate(name, language) {
 Dhanyavad aapne Anupaat Nivesh se connect kiya.
 
 **Aapke saath kya hoga:**
-✓ Humare expert advisors jald hi aapse connect karenge
-✓ Personalized investment plan discuss karenge
-✓ Aapke goals ke hisaab se best strategy suggest karenge
+✓ Anupaat Nivesh ki team jald hi aapko free call karegi
+✓ Aapke sawaalon ka jawab denge
+✓ Koi charge nahi
 
 **Next Steps:**
 Humara team 24-48 hours mein aapko call ya email karega.
@@ -327,9 +327,9 @@ Aapka dhyan dene ke liye dhanyavad! 🙏
 धन्यवाद आपने Anupaat Nivesh से कनेक्ट किया।
 
 **आपके साथ क्या होगा:**
-✓ हमारे विशेषज्ञ सलाहकार जल्द ही आपसे संपर्क करेंगे
-✓ व्यक्तिगत निवेश योजना पर चर्चा करेंगे
-✓ आपके लक्ष्यों के अनुसार सर्वोत्तम रणनीति सुझाएंगे
+✓ अनुपात निवेश की टीम जल्द ही आपको फ्री कॉल करेगी
+✓ आपके सवालों के जवाब देगी
+✓ कोई चार्ज नहीं
 
 **अगले कदम:**
 हमारी टीम 24-48 घंटों में आपको कॉल या ईमेल करेगी।
@@ -347,9 +347,9 @@ Aapka dhyan dene ke liye dhanyavad! 🙏
 ਧੰਨਵਾਦ ਤੁਸੀਂ Anupaat Nivesh ਨਾਲ ਜੁੜੇ।
 
 **ਤੁਹਾਡੇ ਨਾਲ ਕੀ ਹੋਵੇਗਾ:**
-✓ ਸਾਡੇ ਮਾਹਿਰ ਸਲਾਹਕਾਰ ਜਲਦੀ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਸੰਪਰਕ ਕਰਨਗੇ
-✓ ਨਿੱਜੀ ਨਿਵੇਸ਼ ਯੋਜਨਾ 'ਤੇ ਚਰਚਾ ਕਰਨਗੇ
-✓ ਤੁਹਾਡੇ ਟੀਚਿਆਂ ਦੇ ਅਨੁਸਾਰ ਸਭ ਤੋਂ ਵਧੀਆ ਰਣਨੀਤੀ ਸੁਝਾਉਣਗੇ
+✓ ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਦੀ ਟੀਮ ਜਲਦੀ ਹੀ ਤੁਹਾਨੂੰ ਮੁਫ਼ਤ ਕਾਲ ਕਰੇਗੀ
+✓ ਤੁਹਾਡੇ ਸਵਾਲਾਂ ਦੇ ਜਵਾਬ ਦੇਵੇਗੀ
+✓ ਕੋਈ ਚਾਰਜ ਨਹੀਂ
 
 **ਅਗਲੇ ਕਦਮ:**
 ਸਾਡੀ ਟੀਮ 24-48 ਘੰਟਿਆਂ ਵਿੱਚ ਤੁਹਾਨੂੰ ਕਾਲ ਜਾਂ ਈਮੇਲ ਕਰੇਗੀ।
@@ -367,9 +367,9 @@ Aapka dhyan dene ke liye dhanyavad! 🙏
 Thank you for contacting Anupaat Nivesh.
 
 **What happens next:**
-✓ Our expert advisors will connect with you shortly
-✓ We'll discuss a personalized investment plan
-✓ We'll suggest the best strategy based on your goals
+✓ The Anupaat Nivesh team will give you a free call shortly
+✓ We'll answer your questions
+✓ No charge
 
 **Next Steps:**
 Our team will call or email you within 24-48 hours.
@@ -457,7 +457,7 @@ ${summaryText}
 📋 Next Steps:
    1. Review conversation summary
    2. Contact lead via ${email ? 'email' : phone ? 'phone' : 'available contact method'}
-   3. Provide personalized investment plan
+   3. Call the lead (free call) and answer their questions - no personalised advice
    4. Update CRM with lead status
 
 ═══════════════════════════════════════════════════════

@@ -8,11 +8,11 @@ export const translations = {
 
     // Chatbot Header
     chatbotName: "अर्थAI (ArthAI)",
-    chatbotSubtitle: "Your AI Finance Assistant",
+    chatbotSubtitle: "Your Mutual Fund Education Assistant",
     arthMeaning: "Arth means 'finance/wealth' in Sanskrit.",
 
     // Greeting
-    greeting: "Hello! 👋 I'm **अर्थAI (ArthAI)** - your AI finance assistant.\n\n*Arth means 'finance/wealth' in Sanskrit.*\n\nI'm here to help you understand personal finance and make informed investment decisions. Choose an option below to get started!",
+    greeting: "Hello! 👋 I'm **अर्थAI (ArthAI)** - your mutual fund education assistant.\n\n*Arth means 'finance/wealth' in Sanskrit.*\n\nI'm here to explain mutual fund and personal-finance concepts simply and help you use our calculators. Choose an option below to get started!",
 
     // Quick Replies
     mutualFunds: "Mutual Funds",
@@ -23,9 +23,9 @@ export const translations = {
     stepUpSIP: "Step-up SIP",
     lumpsum: "Lumpsum",
     sip: "SIP",
-    goalPlanning: "Goal planning",
+    goalPlanning: "Goal calculator",
     calculator: "Calculator",
-    talkToAdvisor: "Talk to advisor",
+    talkToAdvisor: "Talk to Anupaat Nivesh",
     sipKyaHai: "What is SIP?",
     mutualFundKyaHai: "What is Mutual Fund?",
     equityInvestmentKyaHai: "What is Equity Investment?",
@@ -112,11 +112,11 @@ export const translations = {
 
     // Chatbot Header
     chatbotName: "अर्थAI (ArthAI)",
-    chatbotSubtitle: "आपका AI वित्त सहायक",
+    chatbotSubtitle: "आपका म्यूचुअल फंड एजुकेशन असिस्टेंट",
     arthMeaning: "अर्थ का अर्थ संस्कृत में 'वित्त/धन' है।",
 
     // Greeting
-    greeting: "नमस्ते! 👋 मैं **अर्थAI (ArthAI)** हूं - आपका AI वित्त सहायक।\n\n*अर्थ का अर्थ संस्कृत में 'वित्त/धन' है।*\n\n**मैं आपकी गणना में मदद करता हूं:**\n• SIP रिटर्न\n• एकमुश्त रिटर्न\n• स्टेप-अप SIP\n• निवेश योजना\n\n**आज़माएं:** \"Calculate SIP 10000 15 years\" या नीचे क्लिक करें!",
+    greeting: "नमस्ते! 👋 मैं **अर्थAI (ArthAI)** हूं - आपका म्यूचुअल फंड एजुकेशन असिस्टेंट।\n\n*अर्थ का अर्थ संस्कृत में 'वित्त/धन' है।*\n\n**मैं आपकी गणना में मदद करता हूं:**\n• SIP रिटर्न\n• एकमुश्त रिटर्न\n• स्टेप-अप SIP\n• निवेश कैलकुलेटर\n\n**आज़माएं:** \"Calculate SIP 10000 15 years\" या नीचे क्लिक करें!",
 
     // Quick Replies
     mutualFunds: "म्यूचुअल फंड",
@@ -127,9 +127,9 @@ export const translations = {
     stepUpSIP: "स्टेप-अप SIP",
     lumpsum: "एकमुश्त",
     sip: "SIP",
-    goalPlanning: "Goal planning",
+    goalPlanning: "Goal calculator",
     calculator: "कैलकुलेटर",
-    talkToAdvisor: "सलाहकार से बात",
+    talkToAdvisor: "अनुपात निवेश से बात करें",
     sipKyaHai: "SIP क्या है",
     mutualFundKyaHai: "म्यूचुअल फंड क्या है",
     equityInvestmentKyaHai: "इक्विटी निवेश क्या है",
@@ -214,11 +214,11 @@ export const translations = {
 
     // Chatbot Header
     chatbotName: "अर्थAI (ArthAI)",
-    chatbotSubtitle: "ਤੁਹਾਡਾ AI ਵਿੱਤ ਸਹਾਇਕ",
+    chatbotSubtitle: "ਤੁਹਾਡਾ ਮਿਊਚੁਅਲ ਫੰਡ ਐਜੂਕੇਸ਼ਨ ਅਸਿਸਟੈਂਟ",
     arthMeaning: "ਅਰਥ ਦਾ ਮਤਲਬ ਸੰਸਕ੍ਰਿਤ ਵਿੱਚ 'ਵਿੱਤ/ਧਨ' ਹੈ।",
 
     // Greeting
-    greeting: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋 ਮੈਂ **अर्थAI (ArthAI)** ਹਾਂ - ਤੁਹਾਡਾ AI ਵਿੱਤ ਸਹਾਇਕ।\n\n*ਅਰਥ ਦਾ ਮਤਲਬ ਸੰਸਕ੍ਰਿਤ ਵਿੱਚ 'ਵਿੱਤ/ਧਨ' ਹੈ।*\n\nਮੈਂ ਤੁਹਾਨੂੰ ਨਿੱਜੀ ਵਿੱਤ ਸਮਝਣ ਅਤੇ ਸੂਚਿਤ ਨਿਵੇਸ਼ ਫੈਸਲੇ ਲੈਣ ਵਿੱਚ ਮਦਦ ਕਰਨ ਲਈ ਇੱਥੇ ਹਾਂ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਹੇਠਾਂ ਇੱਕ ਵਿਕਲਪ ਚੁਣੋ!",
+    greeting: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋 ਮੈਂ **अर्थAI (ArthAI)** ਹਾਂ - ਤੁਹਾਡਾ ਮਿਊਚੁਅਲ ਫੰਡ ਐਜੂਕੇਸ਼ਨ ਅਸਿਸਟੈਂਟ।\n\n*ਅਰਥ ਦਾ ਮਤਲਬ ਸੰਸਕ੍ਰਿਤ ਵਿੱਚ 'ਵਿੱਤ/ਧਨ' ਹੈ।*\n\nਮੈਂ ਮਿਊਚੁਅਲ ਫੰਡ ਅਤੇ ਨਿੱਜੀ ਵਿੱਤ ਦੀਆਂ ਧਾਰਨਾਵਾਂ ਸਰਲ ਤਰੀਕੇ ਨਾਲ ਸਮਝਾਉਣ ਅਤੇ ਕੈਲਕੁਲੇਟਰ ਵਰਤਣ ਵਿੱਚ ਮਦਦ ਕਰਨ ਲਈ ਇੱਥੇ ਹਾਂ। ਸ਼ੁਰੂ ਕਰਨ ਲਈ ਹੇਠਾਂ ਇੱਕ ਵਿਕਲਪ ਚੁਣੋ!",
 
     // Quick Replies
     mutualFunds: "ਮਿਊਚੁਅਲ ਫੰਡ",
@@ -229,9 +229,9 @@ export const translations = {
     stepUpSIP: "ਸਟੈਪ-ਅਪ SIP",
     lumpsum: "ਇਕਮੁਸ਼ਤ",
     sip: "SIP",
-    goalPlanning: "Goal planning",
+    goalPlanning: "Goal calculator",
     calculator: "ਕੈਲਕੁਲੇਟਰ",
-    talkToAdvisor: "ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ",
+    talkToAdvisor: "ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ ਕਰੋ",
     sipKyaHai: "SIP ਕੀ ਹੈ",
     mutualFundKyaHai: "ਮਿਊਚੁਅਲ ਫੰਡ ਕੀ ਹੈ",
     equityInvestmentKyaHai: "ਇਕੁਇਟੀ ਨਿਵੇਸ਼ ਕੀ ਹੈ",

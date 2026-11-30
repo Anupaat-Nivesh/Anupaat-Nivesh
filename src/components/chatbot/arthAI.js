@@ -212,7 +212,7 @@ export const detectIntent = (message, language = LANGUAGES.HINGLISH) => {
     }
 
     // Lead Capture Opportunity
-    if (msg.match(/(advisor|expert|help|consult|plan|best|recommend|kya karein|what should)/i)) {
+    if (msg.match(/(advisor|expert|help|consult|plan|best|recommend|kya karein|what should|talk to anupaat|anupaat se baat|baat karo|अनुपात निवेश से बात|ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ)/i)) {
         return INTENTS.LEAD_CAPTURE_OPPORTUNITY;
     }
 
@@ -226,47 +226,47 @@ export const detectIntent = (message, language = LANGUAGES.HINGLISH) => {
 export const responses = {
     [LANGUAGES.HINGLISH]: {
         greeting: {
-            text: "Namaste! 👋\n\nMain **ArthAI** hoon — Anupaat Nivesh ka AI finance assistant.\n\nMain aapki madad karta hoon:\n• Mutual funds samajhne mein\n• SIP aur investment planning mein\n• Apne financial goals set karne mein\n\n**Bina kisi pressure ke, bas simple baat-cheet.**\n\nAap kya janna chahte hain?",
-            quickReplies: ['SIP kya hai?', 'Kaise start karein?', 'Goal planning', 'Calculator']
+            text: "Namaste! 👋\n\nMain **ArthAI** hoon — Anupaat Nivesh ka mutual fund education assistant.\n\nMain aapki madad karta hoon:\n• Mutual funds aur SIP simple bhasha mein samajhne mein\n• Calculators chalane mein\n• Goal calculator se illustration dekhne mein\n\n**Bina kisi pressure ke, bas simple baat-cheet.**\n\nAap kya janna chahte hain?",
+            quickReplies: ['SIP kya hai?', 'Kaise start karein?', 'Goal calculator', 'Calculator']
         },
 
         whatIsSIP: {
             text: "**SIP — Simple Explanation** 💡\n\n**SIP matlab:** Systematic Investment Plan\n\n**Aasan bhasha mein:**\nJaise aap har mahine mobile recharge karte ho, waise hi SIP mein har mahine ek fixed amount invest karte ho.\n\n**Kyun SIP?**\n✓ **Discipline:** Har mahine automatically invest hota hai\n✓ **Small start:** ₹500 se bhi shuru kar sakte hain\n✓ **Market timing ki tension nahi:** Regular invest karke average price milta hai\n✓ **Long-term wealth:** Time ke saath paisa grow hota hai\n\n**Example:**\nAgar aap ₹5,000/month SIP start karte ho 20 saal ke liye (12% return maan kar):\n• Invest: ₹12 lakh\n• Maturity: ~₹50 lakh\n• Return: ~₹38 lakh\n\n**Important:** SIP ek habit hai, lottery nahi. Patience chahiye. 💪",
-            quickReplies: ['Kaise start karein?', 'Calculator use karein', 'Goal planning']
+            quickReplies: ['Kaise start karein?', 'Calculator use karein', 'Goal calculator']
         },
 
         howToStart: {
             text: "**How to start investing (simple)**\n\n- **Goal choose karein:** retirement / child education / wealth creation\n- **KYC complete:** PAN + Aadhaar (one-time)\n- **Small SIP start:** ₹500–₹2,000/month se bhi start ho sakta hai\n- **Auto-debit set:** salary date ke aas-paas\n- **Disciplined rehna:** 12+ months habit banayein (market-linked, not guaranteed)\n\nAap kis goal ke liye start karna chahte hain?",
-            quickReplies: ['Goal planning', 'SIP calculation', 'Talk to advisor']
+            quickReplies: ['Goal calculator', 'SIP calculation', 'Talk to Anupaat Nivesh']
         },
 
         youngEarner: {
-            text: "**25 saal — Yehi Perfect Time Hai! 🎯**\n\n**Aapke paas sabse badi cheez hai:**\n⏰ **TIME** — Compounding ka magic time ke saath hi kaam karta hai\n\n**Simple example:**\n• **25 saal se start:** ₹10,000/month × 35 saal = ~₹6.5 Cr\n• **35 saal se start:** ₹10,000/month × 25 saal = ~₹1.8 Cr\n• **45 saal se start:** ₹10,000/month × 15 saal = ~₹50 Lakh\n\n**Dekhiye, 10 saal ka difference kitna bada hai!**\n\n**Kya karein?**\n✓ **Chhote se shuru karein:** ₹2,000-5,000/month bhi kaafi hai\n✓ **Goal set karein:** Retirement? House? Child education?\n✓ **SIP start karein:** Discipline se, har mahine\n✓ **Patience rakhein:** 10-15 saal ka soch kar invest karein\n\n**Anupaat Nivesh mein hum aapke saath hain — planning se tracking tak.**",
-            quickReplies: ['Goal planning', 'SIP calculator', 'Advisor se baat']
+            text: "**25 saal — Yehi Perfect Time Hai! 🎯**\n\n**Aapke paas sabse badi cheez hai:**\n⏰ **TIME** — Compounding ka magic time ke saath hi kaam karta hai\n\n**Simple example:**\n• **25 saal se start:** ₹10,000/month × 35 saal = ~₹6.5 Cr\n• **35 saal se start:** ₹10,000/month × 25 saal = ~₹1.8 Cr\n• **45 saal se start:** ₹10,000/month × 15 saal = ~₹50 Lakh\n\n**Dekhiye, 10 saal ka difference kitna bada hai!**\n\n**Kya karein?**\n✓ **Chhote se shuru karein:** ₹2,000-5,000/month bhi kaafi hai\n✓ **Goal set karein:** Retirement? House? Child education?\n✓ **SIP start karein:** Discipline se, har mahine\n✓ **Patience rakhein:** 10-15 saal ka soch kar invest karein\n\n**Anupaat Nivesh (AMFI-registered Mutual Fund Distributor, ARN-347085) aapko simple bhasha mein samjhane ke liye yahan hai.** Yeh sirf illustration hai (market-linked, not guaranteed).",
+            quickReplies: ['Goal calculator', 'SIP calculator', 'Anupaat se baat karo']
         },
 
         unrealisticExpectation: {
-            text: "**Return Expectations — Realistic Approach** 💰\n\n**Sach bataun?**\nLong-term equity investing mein **~12% per year** ek reasonable expectation hai — par yeh **guaranteed nahi hai**, market-linked hai.\n\n**Important:**\n• **Monthly return** ki baat nahi karte — market up-down hota rehta hai\n• **Annual return** (saal ka) realistic hai — 10-15% long-term\n• **No shortcuts:** Fast money = high risk = possible loss\n\n**Anupaat Nivesh ka approach:**\n✓ **Honest advice:** Koi fake promise nahi\n✓ **Long-term focus:** 10-15 saal ka soch kar invest\n✓ **Goal-based:** Kya chahiye, kab chahiye — uske hisaab se plan\n✓ **Risk management:** Right balance of equity + debt\n\n**Example:**\n₹5 lakh invest karein 10 saal ke liye (12% return maan kar):\n• Maturity: ~₹15.5 lakh (3x ho jayega!)\n\n**Agar aap serious hain long-term planning ke liye, toh humare advisor se baat kar sakte hain — free consultation.**",
-            quickReplies: ['Calculator', 'Advisor se baat', 'Goal planning']
+            text: "**Return Expectations — Realistic Approach** 💰\n\n**Sach bataun?**\nLong-term equity investing mein **~12% per year** ek reasonable expectation hai — par yeh **guaranteed nahi hai**, market-linked hai.\n\n**Important:**\n• **Monthly return** ki baat nahi karte — market up-down hota rehta hai\n• **Annual return** (saal ka) realistic hai — 10-15% long-term\n• **No shortcuts:** Fast money = high risk = possible loss\n\n**Anupaat Nivesh ka approach:**\n✓ **Honest explanations:** Koi fake promise nahi\n✓ **Long-term focus:** 10-15 saal ka soch kar invest\n✓ **Goal-based soch:** Kya chahiye, kab chahiye — calculator se illustration\n✓ **Risk awareness:** Equity aur debt alag tarah se behave karte hain\n\n**Example:**\n₹5 lakh invest karein 10 saal ke liye (12% return maan kar):\n• Maturity: ~₹15.5 lakh (3x ho jayega!)\n\n**Anupaat Nivesh se baat karo — free call, koi charge nahi.**",
+            quickReplies: ['Calculator', 'Anupaat se baat karo', 'Goal calculator']
         },
 
         fearRisk: {
-            text: "**Market Risk — Samjhein, Daro Mat** 😌\n\n**Main samajh sakta hoon — market girne par dar lagta hai.**\n\n**Sachai yeh hai:**\n• Market up-down hota rehta hai — **yeh normal hai**\n• Short-term mein volatility hoti hai\n• **Long-term mein (10+ saal) market upar hi jata hai**\n\n**Kya karein?**\n✓ **SIP continue rakhein:** Market down ho toh zyada units milte hain\n✓ **Long-term soch kar invest:** 10-15 saal ka horizon\n✓ **Diversify:** Equity + Debt balance\n✓ **Panic mat karein:** Market recover hota hai\n\n**Example:**\n2008 crash ke baad bhi market recover hua — jo log SIP continue rakhe, unko fayda hua.\n\n**Anupaat Nivesh mein:**\n✓ Regular portfolio review\n✓ Rebalancing when needed\n✓ Advisor support hamesha available\n\n**Agar aap confused hain, toh humare advisor se baat karein — free consultation.**",
-            quickReplies: ['SIP samjhein', 'Portfolio review', 'Advisor se baat']
+            text: "**Market Risk — Samjhein, Daro Mat** 😌\n\n**Main samajh sakta hoon — market girne par dar lagta hai.**\n\n**Sachai yeh hai:**\n• Market up-down hota rehta hai — **yeh normal hai**\n• Short-term mein volatility hoti hai\n• **Long-term mein (10+ saal) market upar hi jata hai**\n\n**Kya karein?**\n✓ **SIP continue rakhein:** Market down ho toh zyada units milte hain\n✓ **Long-term soch kar invest:** 10-15 saal ka horizon\n✓ **Diversification samjhein:** Alag-alag asset classes alag tarah se chalte hain\n✓ **Panic mat karein:** Market recover hota hai\n\n**Example:**\n2008 crash ke baad bhi market recover hua — jo log SIP continue rakhe, unko fayda hua.\n\n**Agar aap confused hain, toh Anupaat Nivesh se baat karo — free call, koi charge nahi.**",
+            quickReplies: ['SIP samjhein', 'Aur samjhao', 'Anupaat se baat karo']
         },
 
         goalRetirement: {
-            text: "**Retirement Planning — Abhi Start Karein** 🏖️\n\n**Kyun zaroori hai?**\n• Inflation: Aaj ₹1 lakh, 20 saal baad ₹3-4 lakh ki value hogi\n• Life expectancy badh rahi hai — zyada paisa chahiye\n• Pension se kaam nahi chalega\n\n**Kya karein?**\n✓ **Age calculate karein:** Retirement tak kitne saal hain?\n✓ **Expense estimate:** Monthly kitna chahiye?\n✓ **SIP start karein:** Har mahine invest karein\n✓ **Long-term focus:** 20-25 saal ka soch kar\n\n**Example (Anupaat Nivesh style):**\nAgar aap 35 saal ke hain aur 60 saal mein retire karna chahte hain:\n• ₹20,000/month SIP × 25 saal (12% return maan kar)\n• Maturity: ~₹4.5 Cr\n• Monthly income: ~₹3-4 lakh (SWP se)\n\n**Hum aapko right plan choose karne, discipline maintain karne aur tracking mein help karte hain.**\n\n**Agar aap chahein, hum aapke liye ek simple plan bana sakte hain — free consultation.**",
-            quickReplies: ['Calculator', 'Advisor se baat', 'SWP samjhein']
+            text: "**Retirement — Concept Samjhein** 🏖️\n\n**Kyun zaroori hai?**\n• Inflation: Aaj ₹1 lakh, 20 saal baad ₹3-4 lakh ki value hogi\n• Life expectancy badh rahi hai — zyada paisa chahiye\n• Pension se kaam nahi chalega\n\n**Kya karein?**\n✓ **Age calculate karein:** Retirement tak kitne saal hain?\n✓ **Expense estimate:** Monthly kitna chahiye?\n✓ **SIP start karein:** Har mahine invest karein\n✓ **Long-term focus:** 20-25 saal ka soch kar\n\n**Illustration (assumed 12% rate — market-linked, not guaranteed):**\n• ₹20,000/month SIP × 25 saal\n• Maturity: ~₹4.5 Cr (sirf illustration)\n\n**Goal calculator mein apne numbers daal kar illustration dekh sakte hain.**\n\n**Kya karein, yeh decide karne ke liye: Anupaat Nivesh se baat karo — free call, koi charge nahi.**",
+            quickReplies: ['Calculator', 'Anupaat se baat karo', 'SWP samjhein']
         },
 
         goalChildEducation: {
-            text: "**Child Education Planning — Abhi Start Karein** 🎓\n\n**Kyun zaroori hai?**\n• Education cost har saal 8-10% badh raha hai\n• Aaj ₹10 lakh, 15 saal baad ₹30-40 lakh ho jayega\n• Last moment mein paisa nahi jama hoga\n\n**Kya karein?**\n✓ **Age calculate:** Bacche ki age se college tak kitne saal?\n✓ **Amount estimate:** Kitna chahiye hoga?\n✓ **SIP start:** Har mahine invest karein\n✓ **Step-up SIP:** Salary badhne par SIP bhi badhayen\n\n**Example (Anupaat Nivesh style):**\nBaccha 2 saal ka hai, 18 saal mein college jayega:\n• ₹15,000/month SIP × 16 saal (12% return maan kar)\n• Maturity: ~₹1 Cr\n• Education ke liye kaafi hai!\n\n**Hum aapko right plan choose karne, discipline maintain karne aur tracking mein help karte hain.**\n\n**Agar aap chahein, hum aapke liye ek simple plan bana sakte hain — free consultation.**",
-            quickReplies: ['Calculator', 'Advisor se baat', 'Step-up SIP']
+            text: "**Child Education Goal — Concept Samjhein** 🎓\n\n**Kyun zaroori hai?**\n• Education cost har saal 8-10% badh raha hai\n• Aaj ₹10 lakh, 15 saal baad ₹30-40 lakh ho jayega\n• Last moment mein paisa nahi jama hoga\n\n**Kya karein?**\n✓ **Age calculate:** Bacche ki age se college tak kitne saal?\n✓ **Amount estimate:** Kitna chahiye hoga?\n✓ **SIP start:** Har mahine invest karein\n✓ **Step-up SIP:** Salary badhne par SIP bhi badhayen\n\n**Illustration (assumed 12% rate — market-linked, not guaranteed):**\n• ₹15,000/month SIP × 16 saal\n• Maturity: ~₹1 Cr (sirf illustration)\n\n**Goal calculator mein apne numbers daal kar illustration dekh sakte hain.**\n\n**Kya karein, yeh decide karne ke liye: Anupaat Nivesh se baat karo — free call, koi charge nahi.**",
+            quickReplies: ['Calculator', 'Anupaat se baat karo', 'Step-up SIP']
         },
 
         leadCapture: {
-            text: "**Expert Help — Free Consultation** 🤝\n\n**Agar aap chahein, hum aapke liye ek simple personalised plan bana sakte hain — bina koi pressure ke.**\n\n**Kya milega?**\n✓ Personalized investment plan\n✓ Goal-based SIP recommendation\n✓ Portfolio review\n✓ Regular support\n\n**Bas yeh details chahiye:**\n• Mobile number ya Email ID\n\n**Humara advisor aapko call karega — free consultation, koi charge nahi.**\n\n**Aap ready hain details share karne ke liye?**",
+            text: "**Anupaat Nivesh se baat karo** 🤝\n\n**Free call, koi charge nahi. Number ya email share karein, team aapko call karegi.**\n\n**Bas yeh details chahiye:**\n• Mobile number ya Email ID\n\n**Aap ready hain details share karne ke liye?**",
             quickReplies: ['Haan, details share karta hoon', 'Baad mein', 'Calculator pehle']
         },
 
@@ -276,63 +276,63 @@ export const responses = {
         },
 
         contactInfo: {
-            text: "**Anupaat Nivesh Contact Information** 📞\n\n**Aap humse is tarah connect kar sakte hain:**\n\n📧 **Email:** contact@anupaatnivesh.com\n📱 **Customer Care:** 9501195200\n\n**Hum aapki madad karte hain:**\n• Investment planning\n• SIP guidance\n• Portfolio review\n• Goal-based planning\n\n**Agar aap chahein, humare advisor se baat kar sakte hain — free consultation.**",
-            quickReplies: ['Talk to advisor', 'Goal planning', 'Calculator']
+            text: "**Anupaat Nivesh Contact Information** 📞\n\n**Aap humse is tarah connect kar sakte hain:**\n\n📧 **Email:** contact@anupaatnivesh.com\n📱 **Customer Care:** 9501195200\n\n**Hum aapki madad karte hain:**\n• Mutual funds aur SIP samjhane mein\n• Calculators chalane mein\n\n**Anupaat Nivesh se baat karo — free call, koi charge nahi.**",
+            quickReplies: ['Talk to Anupaat Nivesh', 'Goal calculator', 'Calculator']
         }
     },
 
     // Add other languages (Hindi, English, Punjabi) with similar structure
     [LANGUAGES.HINDI]: {
         greeting: {
-            text: "नमस्ते! 👋\n\nमैं **ArthAI** हूं — Anupaat Nivesh का AI वित्त सहायक।\n\nमैं आपकी मदद करता हूं:\n• म्यूचुअल फंड समझने में\n• SIP और निवेश योजना में\n• अपने वित्तीय लक्ष्य निर्धारित करने में\n\n**बिना किसी दबाव के, बस सरल बात-चीत।**\n\nआप क्या जानना चाहते हैं?",
-            quickReplies: ['SIP क्या है?', 'कैसे शुरू करें?', 'लक्ष्य योजना', 'कैलकुलेटर']
+            text: "नमस्ते! 👋\n\nमैं **ArthAI** हूं — Anupaat Nivesh का म्यूचुअल फंड एजुकेशन असिस्टेंट।\n\nमैं आपकी मदद करता हूं:\n• म्यूचुअल फंड और SIP सरल भाषा में समझने में\n• कैलकुलेटर चलाने में\n• Goal calculator से उदाहरण देखने में\n\n**बिना किसी दबाव के, बस सरल बात-चीत।**\n\nआप क्या जानना चाहते हैं?",
+            quickReplies: ['SIP क्या है?', 'कैसे शुरू करें?', 'Goal calculator', 'कैलकुलेटर']
         },
 
         contactInfo: {
-            text: "**Anupaat Nivesh संपर्क जानकारी** 📞\n\n**आप हमसे इस तरह जुड़ सकते हैं:**\n\n📧 **ईमेल:** contact@anupaatnivesh.com\n📱 **ग्राहक सेवा:** 9501195200\n\n**हम आपकी मदद करते हैं:**\n• निवेश योजना\n• SIP मार्गदर्शन\n• पोर्टफोलियो समीक्षा\n• लक्ष्य-आधारित योजना\n\n**अगर आप चाहें, तो आप हमारे सलाहकार से बात कर सकते हैं — मुफ्त परामर्श।**",
-            quickReplies: ['सलाहकार से बात करें', 'लक्ष्य योजना', 'कैलकुलेटर']
+            text: "**Anupaat Nivesh संपर्क जानकारी** 📞\n\n**आप हमसे इस तरह जुड़ सकते हैं:**\n\n📧 **ईमेल:** contact@anupaatnivesh.com\n📱 **ग्राहक सेवा:** 9501195200\n\n**हम आपकी मदद करते हैं:**\n• म्यूचुअल फंड और SIP समझाने में\n• कैलकुलेटर चलाने में\n\n**अनुपात निवेश से बात करें — फ्री कॉल, कोई चार्ज नहीं।**",
+            quickReplies: ['अनुपात निवेश से बात करें', 'Goal calculator', 'कैलकुलेटर']
         }
     },
 
     [LANGUAGES.ENGLISH]: {
         greeting: {
-            text: "Hello! 👋\n\nI'm **ArthAI** — Anupaat Nivesh's AI finance assistant.\n\nI help you with:\n• Understanding mutual funds\n• SIP and investment planning\n• Setting your financial goals\n\n**No pressure, just simple conversation.**\n\nWhat would you like to know?",
-            quickReplies: ['What is SIP?', 'How to start?', 'Goal planning', 'Calculator']
+            text: "Hello! 👋\n\nI'm **ArthAI** — Anupaat Nivesh's mutual fund education assistant.\n\nI help you with:\n• Understanding mutual funds and SIP in simple words\n• Using the calculators\n• Seeing goal illustrations in the goal calculator\n\n**No pressure, just simple conversation.**\n\nWhat would you like to know?",
+            quickReplies: ['What is SIP?', 'How to start?', 'Goal calculator', 'Calculator']
         }
         ,
         howToStart: {
             text: "**How to start investing (simple)**\n\n- Pick 1 goal (retirement / child education / wealth creation)\n- Complete KYC (PAN + Aadhaar, one-time)\n- Start a small SIP (₹500–₹2,000/month is fine)\n- Set auto-debit and stay consistent (market-linked, not guaranteed)\n- Track in the Anupaat Nivesh app; our team can guide you if needed\n\nWhich goal are you starting for?",
-            quickReplies: ['Goal planning', 'SIP Calculation', 'Talk to advisor']
+            quickReplies: ['Goal calculator', 'SIP Calculation', 'Talk to Anupaat Nivesh']
         }
         ,
         goalRetirement: {
-            text: "**Retirement goal (quick plan)**\n\n- Retirement needs a long horizon (15–30 years) and inflation matters\n- Start with a SIP + increase it as income grows\n- Keep it disciplined and diversified (market-linked, not guaranteed)\n\nWhich target feels closer for you?",
-            quickReplies: ['1 Cr for Retirement', '5 Cr for Retirement', 'Talk to advisor']
+            text: "**Retirement goal (quick overview)**\n\n- Retirement needs a long horizon (15–30 years) and inflation matters\n- Start with a SIP + increase it as income grows\n- Keep it disciplined and diversified (market-linked, not guaranteed)\n\nWhich target feels closer for you?",
+            quickReplies: ['1 Cr for Retirement', '5 Cr for Retirement', 'Talk to Anupaat Nivesh']
         },
         goalChildEducation: {
-            text: "**Child education goal (quick plan)**\n\n- Education costs rise fast, so starting early helps\n- SIP + step-up SIP works well if you can increase yearly\n- Keep it disciplined (market-linked, not guaranteed)\n\nWhat target are you aiming for?",
-            quickReplies: ['1 Cr for Children', '2 Cr for Children', 'Talk to advisor']
+            text: "**Child education goal (quick overview)**\n\n- Education costs rise fast, so starting early helps\n- SIP + step-up SIP works well if you can increase yearly\n- Keep it disciplined (market-linked, not guaranteed)\n\nWhat target are you aiming for?",
+            quickReplies: ['1 Cr for Children', '2 Cr for Children', 'Talk to Anupaat Nivesh']
         },
         goalFirstCrore: {
-            text: "**Make your 1st Crore (wealth creation)**\n\n- This works best with a 10–20 year horizon\n- Start a SIP, increase yearly, and avoid stopping in market ups/downs\n- Track progress in the Anupaat Nivesh app (market-linked, not guaranteed)\n\nChoose a target to start planning:",
+            text: "**Make your 1st Crore (wealth creation)**\n\n- This works best with a 10–20 year horizon\n- Start a SIP, increase yearly, and avoid stopping in market ups/downs\n- Track progress in the Anupaat Nivesh app (market-linked, not guaranteed)\n\nChoose a target to see an illustration:",
             quickReplies: ['My first 1 Cr', 'My first 5 Cr', 'SIP Calculation']
         },
 
         contactInfo: {
-            text: "**Anupaat Nivesh Contact Information** 📞\n\n**You can reach us at:**\n\n📧 **Email:** contact@anupaatnivesh.com\n📱 **Customer Care:** 9501195200\n\n**We help you with:**\n• Investment planning\n• SIP guidance\n• Portfolio review\n• Goal-based planning\n\n**If you'd like, you can talk to our advisor — free consultation.**",
-            quickReplies: ['Talk to advisor', 'Goal planning', 'Calculator']
+            text: "**Anupaat Nivesh Contact Information** 📞\n\n**You can reach us at:**\n\n📧 **Email:** contact@anupaatnivesh.com\n📱 **Customer Care:** 9501195200\n\n**We help you with:**\n• Explaining mutual funds and SIP\n• Running the calculators\n\n**Talk to Anupaat Nivesh — free call, no charge.**",
+            quickReplies: ['Talk to Anupaat Nivesh', 'Goal calculator', 'Calculator']
         }
     },
 
     [LANGUAGES.PUNJABI]: {
         greeting: {
-            text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋\n\nਮੈਂ **ArthAI** ਹਾਂ — Anupaat Nivesh ਦਾ AI ਵਿੱਤ ਸਹਾਇਕ।\n\nਮੈਂ ਤੁਹਾਡੀ ਮਦਦ ਕਰਦਾ ਹਾਂ:\n• ਮਿਊਚੁਅਲ ਫੰਡ ਸਮਝਣ ਵਿੱਚ\n• SIP ਅਤੇ ਨਿਵੇਸ਼ ਯੋਜਨਾ ਵਿੱਚ\n• ਆਪਣੇ ਵਿੱਤੀ ਟੀਚੇ ਨਿਰਧਾਰਤ ਕਰਨ ਵਿੱਚ\n\n**ਕੋਈ ਦਬਾਅ ਨਹੀਂ, ਬਸ ਸਧਾਰਨ ਗੱਲਬਾਤ।**\n\nਤੁਸੀਂ ਕੀ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
-            quickReplies: ['SIP ਕੀ ਹੈ?', 'ਕਿਵੇਂ ਸ਼ੁਰੂ ਕਰੀਏ?', 'ਟੀਚਾ ਯੋਜਨਾ', 'ਕੈਲਕੁਲੇਟਰ']
+            text: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋\n\nਮੈਂ **ArthAI** ਹਾਂ — Anupaat Nivesh ਦਾ ਮਿਊਚੁਅਲ ਫੰਡ ਐਜੂਕੇਸ਼ਨ ਅਸਿਸਟੈਂਟ।\n\nਮੈਂ ਤੁਹਾਡੀ ਮਦਦ ਕਰਦਾ ਹਾਂ:\n• ਮਿਊਚੁਅਲ ਫੰਡ ਅਤੇ SIP ਸਰਲ ਭਾਸ਼ਾ ਵਿੱਚ ਸਮਝਣ ਵਿੱਚ\n• ਕੈਲਕੁਲੇਟਰ ਵਰਤਣ ਵਿੱਚ\n• Goal calculator ਨਾਲ ਉਦਾਹਰਣ ਦੇਖਣ ਵਿੱਚ\n\n**ਕੋਈ ਦਬਾਅ ਨਹੀਂ, ਬਸ ਸਧਾਰਨ ਗੱਲਬਾਤ।**\n\nਤੁਸੀਂ ਕੀ ਜਾਣਨਾ ਚਾਹੁੰਦੇ ਹੋ?",
+            quickReplies: ['SIP ਕੀ ਹੈ?', 'ਕਿਵੇਂ ਸ਼ੁਰੂ ਕਰੀਏ?', 'Goal calculator', 'ਕੈਲਕੁਲੇਟਰ']
         },
 
         contactInfo: {
-            text: "**Anupaat Nivesh ਸੰਪਰਕ ਜਾਣਕਾਰੀ** 📞\n\n**ਤੁਸੀਂ ਸਾਡੇ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਜੁੜ ਸਕਦੇ ਹੋ:**\n\n📧 **ਈਮੇਲ:** contact@anupaatnivesh.com\n📱 **ਗ੍ਰਾਹਕ ਸੇਵਾ:** 9501195200\n\n**ਅਸੀਂ ਤੁਹਾਡੀ ਮਦਦ ਕਰਦੇ ਹਾਂ:**\n• ਨਿਵੇਸ਼ ਯੋਜਨਾ\n• SIP ਮਾਰਗਦਰਸ਼ਨ\n• ਪੋਰਟਫੋਲੀਓ ਸਮੀਖਿਆ\n• ਟੀਚਾ-ਅਧਾਰਿਤ ਯੋਜਨਾ\n\n**ਜੇ ਤੁਸੀਂ ਚਾਹੋ, ਤਾਂ ਤੁਸੀਂ ਸਾਡੇ ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰ ਸਕਦੇ ਹੋ — ਮੁਫ਼ਤ ਸਲਾਹ।**",
-            quickReplies: ['ਸਲਾਹਕਾਰ ਨਾਲ ਗੱਲ ਕਰੋ', 'ਟੀਚਾ ਯੋਜਨਾ', 'ਕੈਲਕੁਲੇਟਰ']
+            text: "**Anupaat Nivesh ਸੰਪਰਕ ਜਾਣਕਾਰੀ** 📞\n\n**ਤੁਸੀਂ ਸਾਡੇ ਨਾਲ ਇਸ ਤਰ੍ਹਾਂ ਜੁੜ ਸਕਦੇ ਹੋ:**\n\n📧 **ਈਮੇਲ:** contact@anupaatnivesh.com\n📱 **ਗ੍ਰਾਹਕ ਸੇਵਾ:** 9501195200\n\n**ਅਸੀਂ ਤੁਹਾਡੀ ਮਦਦ ਕਰਦੇ ਹਾਂ:**\n• ਮਿਊਚੁਅਲ ਫੰਡ ਅਤੇ SIP ਸਮਝਾਉਣ ਵਿੱਚ\n• ਕੈਲਕੁਲੇਟਰ ਵਰਤਣ ਵਿੱਚ\n\n**ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ ਕਰੋ — ਮੁਫ਼ਤ ਕਾਲ, ਕੋਈ ਚਾਰਜ ਨਹੀਂ।**",
+            quickReplies: ['ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ ਕਰੋ', 'Goal calculator', 'ਕੈਲਕੁਲੇਟਰ']
         }
     }
 };
@@ -456,7 +456,8 @@ export class ConversationFlow {
             'kitna invest', 'how much', 'corpus', 'goal',
             'child education', 'retirement', 'marriage', 'baccha', 'budhapa',
             'advisor', 'expert', 'team', 'consultation', 'consult',
-            'best fund', 'plan', 'what should'
+            'best fund', 'plan', 'what should',
+            'talk to anupaat', 'anupaat se baat', 'baat karo', 'अनुपात निवेश से बात', 'ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ'
         ];
 
         // Check for high-intent keywords
@@ -566,7 +567,7 @@ export class ConversationFlow {
 
             // Add calculator offer after education
             response.text = (response.text || '') + `\n\nAgar aap calculations karna chahte hain, toh main aapko calculator dikha sakta hoon. Calculator use karein?`;
-            response.quickReplies = response.quickReplies || ['Haan, calculator dikhao', 'Aur samjhao', 'Goal planning'];
+            response.quickReplies = response.quickReplies || ['Haan, calculator dikhao', 'Aur samjhao', 'Goal calculator'];
             response.showCalculator = false; // Don't show calculator yet
 
             return response;
@@ -602,8 +603,8 @@ export class ConversationFlow {
                 const langResponses = responses[language] || responses[LANGUAGES.HINGLISH];
                 leadResponse = langResponses.leadCapture || langResponses.greeting || {
                     text: language === LANGUAGES.HINGLISH
-                        ? 'Agar aap chahein, hum aapke liye ek simple plan bana sakte hain. Aap apna mobile number ya email share karna chahenge?'
-                        : 'If you would like, we can create a simple plan for you. Would you like to share your mobile number or email?',
+                        ? 'Anupaat Nivesh se baat karo — free call, koi charge nahi. Number ya email share karein, team aapko call karegi.'
+                        : 'Talk to Anupaat Nivesh — free call, no charge. Share your number or email and the team will call you.',
                     quickReplies: []
                 };
             }
@@ -639,15 +640,15 @@ export class ConversationFlow {
     getQuickRepliesForIntent(intent, language) {
         switch (intent) {
             case INTENTS.BEGINNER_EDUCATION:
-                return ['Calculator', 'Kaise start karein?', 'Goal planning'];
+                return ['Calculator', 'Kaise start karein?', 'Goal calculator'];
             case INTENTS.HOW_TO_START:
-                return ['SIP samjhao', 'Calculator', 'Advisor se baat'];
+                return ['SIP samjhao', 'Calculator', 'Anupaat se baat karo'];
             case INTENTS.CALCULATOR:
                 return ['SIP Calculator', 'Lumpsum Calculator', 'Aur samjhao'];
             case INTENTS.GOAL_PLANNING:
-                return ['Calculator', 'Advisor se baat', 'Website visit'];
+                return ['Calculator', 'Anupaat se baat karo', 'Website visit'];
             default:
-                return ['Calculator', 'Goal planning', 'Advisor se baat'];
+                return ['Calculator', 'Goal calculator', 'Anupaat se baat karo'];
         }
     }
 }

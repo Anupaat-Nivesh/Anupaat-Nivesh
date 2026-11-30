@@ -48,8 +48,34 @@ export const COMPLIANCE_RULES = {
         'monthly 10%',
         'monthly return',
         'har mahine return'
+    ],
+
+    // Advisory wording (Anupaat Nivesh is an AMFI-registered Mutual Fund Distributor,
+    // not an investment adviser - the bot must not describe itself or the firm this way)
+    advisoryPhrases: [
+        'advisor',
+        'adviser',
+        'advisory',
+        'financial plan',
+        'consultation',
+        'recommend',
+        'सलाहकार',
+        'ਸਲਾਹਕਾਰ'
     ]
 };
+
+// Neutral replacements used when advisory wording slips into a response.
+// Order matters: more specific patterns first.
+const ADVISORY_REPLACEMENTS = [
+    { pattern: /financial\s+plans?\b/gi, replacement: 'goal calculation' },
+    { pattern: /\brecommendations?\b/gi, replacement: 'suggestion' },
+    { pattern: /\brecommend(?:s|ed|ing)?\b/gi, replacement: 'suggest' },
+    { pattern: /\bconsultations?\b/gi, replacement: 'free call' },
+    { pattern: /\badvis[eo]rs?\b/gi, replacement: 'Anupaat Nivesh team' },
+    { pattern: /\badvisory\b/gi, replacement: 'educational' },
+    { pattern: /सलाहकार(?:ों)?/g, replacement: 'अनुपात निवेश टीम' },
+    { pattern: /ਸਲਾਹਕਾਰ(?:ਾਂ)?/g, replacement: 'ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਟੀਮ' }
+];
 
 /**
  * Check response for compliance violations
@@ -90,6 +116,18 @@ export function checkCompliance(responseText, language = 'en') {
                 phrase,
                 severity: 'medium',
                 message: `Misleading statement detected: "${phrase}"`
+            });
+        }
+    });
+
+    // Check for advisory wording (advisor, adviser, advisory, financial plan, consultation, recommend)
+    COMPLIANCE_RULES.advisoryPhrases.forEach(phrase => {
+        if (responseLower.includes(phrase.toLowerCase())) {
+            violations.push({
+                type: 'advisory_wording',
+                phrase,
+                severity: 'high',
+                message: `Advisory wording detected: "${phrase}"`
             });
         }
     });
@@ -137,6 +175,16 @@ export function sanitizeResponse(responseText, language = 'en') {
 
             console.warn(`⚠️ Compliance: Replaced "${phrase}" with "${replacement}"`);
         }
+    });
+
+    // Replace advisory wording with neutral, MFD-appropriate wording
+    ADVISORY_REPLACEMENTS.forEach(({ pattern, replacement }) => {
+        if (pattern.test(sanitized)) {
+            pattern.lastIndex = 0;
+            sanitized = sanitized.replace(pattern, replacement);
+            console.warn(`⚠️ Compliance: Replaced advisory wording with "${replacement}"`);
+        }
+        pattern.lastIndex = 0;
     });
 
     // Add market-linked disclaimer if return-related
@@ -220,10 +268,10 @@ export function checkAggressiveExpectations(userMessage) {
  */
 export function getComplianceDisclaimer(language = 'en') {
     const disclaimers = {
-        'en': 'Please note: This is for educational purposes only. Returns are market-linked and not guaranteed. For personalized advice, please consult with our human advisors.',
-        'hi': 'कृपया ध्यान दें: यह केवल शैक्षिक उद्देश्यों के लिए है। रिटर्न बाजार-लिंक्ड हैं और गारंटीशुदा नहीं हैं। व्यक्तिगत सलाह के लिए, कृपया हमारे मानव सलाहकारों से परामर्श करें।',
-        'hinglish': 'Please note: Yeh educational purposes ke liye hai. Returns market-linked hain aur guaranteed nahi hain. Personalized advice ke liye, humare human advisors se consult karein.',
-        'pa': 'ਕਿਰਪਾ ਕਰਕੇ ਨੋਟ ਕਰੋ: ਇਹ ਸਿਰਫ਼ ਸਿੱਖਿਆਤਮਕ ਉਦੇਸ਼ਾਂ ਲਈ ਹੈ। ਰਿਟਰਨ ਮਾਰਕੀਟ-ਲਿੰਕਡ ਹਨ ਅਤੇ ਗਾਰੰਟੀਸ਼ੁਦਾ ਨਹੀਂ ਹਨ। ਨਿੱਜੀ ਸਲਾਹ ਲਈ, ਕਿਰਪਾ ਕਰਕੇ ਸਾਡੇ ਮਨੁੱਖੀ ਸਲਾਹਕਾਰਾਂ ਨਾਲ ਸਲਾਹ-ਮਸ਼ਵਰਾ ਕਰੋ।'
+        'en': 'Please note: This is for educational purposes only. Returns are market-linked and not guaranteed. To talk to us, call Anupaat Nivesh (free call, /talk-to-us).',
+        'hi': 'कृपया ध्यान दें: यह केवल शैक्षिक उद्देश्यों के लिए है। रिटर्न बाजार-लिंक्ड हैं और गारंटीशुदा नहीं हैं। हमसे बात करने के लिए अनुपात निवेश को कॉल करें (फ्री कॉल, /talk-to-us)।',
+        'hinglish': 'Please note: Yeh educational purposes ke liye hai. Returns market-linked hain aur guaranteed nahi hain. Anupaat Nivesh se baat karo (free call, /talk-to-us).',
+        'pa': 'ਕਿਰਪਾ ਕਰਕੇ ਨੋਟ ਕਰੋ: ਇਹ ਸਿਰਫ਼ ਸਿੱਖਿਆਤਮਕ ਉਦੇਸ਼ਾਂ ਲਈ ਹੈ। ਰਿਟਰਨ ਮਾਰਕੀਟ-ਲਿੰਕਡ ਹਨ ਅਤੇ ਗਾਰੰਟੀਸ਼ੁਦਾ ਨਹੀਂ ਹਨ। ਸਾਡੇ ਨਾਲ ਗੱਲ ਕਰਨ ਲਈ ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨੂੰ ਕਾਲ ਕਰੋ (ਮੁਫ਼ਤ ਕਾਲ, /talk-to-us)।'
     };
 
     return disclaimers[language] || disclaimers['en'];

@@ -115,28 +115,28 @@ function generateMessage(intent, language) {
       'mutual_fund_intro_level_1': "Main aapko mutual funds ke baare mein explain karta hoon...",
       'mutual_fund_simple_explanation_level_2': "Simple terms mein, mutual fund ek professional manager ke through investment hai...",
       'equity_intro_level_1': "Equity investment ke baare mein detail mein batata hoon...",
-      'goal_planning_intro': "Aapke financial goals ke liye planning karte hain...",
+      'goal_planning_intro': "Aapke goals ko ek illustration ke saath samajhte hain (market-linked, not guaranteed)...",
       'sip_amount_choice_instruction': "SIP calculator mein monthly amount select karein...",
     },
     [LANGUAGES.ENGLISH]: {
       'mutual_fund_intro_level_1': "Let me explain mutual funds to you...",
       'mutual_fund_simple_explanation_level_2': "In simple terms, a mutual fund is an investment through a professional manager...",
       'equity_intro_level_1': "Let me explain equity investment in detail...",
-      'goal_planning_intro': "Let's plan for your financial goals...",
+      'goal_planning_intro': "Let's understand your goals with an illustration (market-linked, not guaranteed)...",
       'sip_amount_choice_instruction': "Select monthly amount in SIP calculator...",
     },
     [LANGUAGES.HINDI]: {
       'mutual_fund_intro_level_1': "मैं आपको म्यूचुअल फंड के बारे में समझाता हूं...",
       'mutual_fund_simple_explanation_level_2': "सरल शब्दों में, म्यूचुअल फंड एक पेशेवर प्रबंधक के माध्यम से निवेश है...",
       'equity_intro_level_1': "मैं इक्विटी निवेश के बारे में विस्तार से बताता हूं...",
-      'goal_planning_intro': "आइए आपके वित्तीय लक्ष्यों के लिए योजना बनाएं...",
+      'goal_planning_intro': "आइए आपके लक्ष्यों को एक उदाहरण के साथ समझें (बाजार-लिंक्ड, गारंटी नहीं)...",
       'sip_amount_choice_instruction': "SIP कैलकुलेटर में मासिक राशि चुनें...",
     },
     [LANGUAGES.PUNJABI]: {
       'mutual_fund_intro_level_1': "ਮੈਂ ਤੁਹਾਨੂੰ ਮਿਊਚੁਅਲ ਫੰਡਾਂ ਬਾਰੇ ਸਮਝਾਉਂਦਾ ਹਾਂ...",
       'mutual_fund_simple_explanation_level_2': "ਸਧਾਰਨ ਸ਼ਬਦਾਂ ਵਿੱਚ, ਮਿਊਚੁਅਲ ਫੰਡ ਇੱਕ ਪੇਸ਼ੇਵਰ ਪ੍ਰਬੰਧਕ ਦੁਆਰਾ ਨਿਵੇਸ਼ ਹੈ...",
       'equity_intro_level_1': "ਮੈਂ ਇਕੁਇਟੀ ਨਿਵੇਸ਼ ਬਾਰੇ ਵਿਸਤਾਰ ਨਾਲ ਦੱਸਦਾ ਹਾਂ...",
-      'goal_planning_intro': "ਆਓ ਤੁਹਾਡੇ ਵਿੱਤੀ ਟੀਚਿਆਂ ਲਈ ਯੋਜਨਾ ਬਣਾਈਏ...",
+      'goal_planning_intro': "ਆਓ ਤੁਹਾਡੇ ਟੀਚਿਆਂ ਨੂੰ ਇੱਕ ਉਦਾਹਰਣ ਨਾਲ ਸਮਝੀਏ (ਮਾਰਕੀਟ-ਲਿੰਕਡ, ਗਾਰੰਟੀ ਨਹੀਂ)...",
       'sip_amount_choice_instruction': "SIP ਕੈਲਕੁਲੇਟਰ ਵਿੱਚ ਮਹੀਨਾਵਾਰ ਰਾਸ਼ੀ ਚੁਣੋ...",
     }
   };
@@ -390,8 +390,38 @@ function formatCTALabel(ctaId) {
     'advisor_help_option': '👩‍💼',
   };
 
+  // Wording overrides: Anupaat Nivesh is an AMFI-registered Mutual Fund Distributor,
+  // so CTAs must not imply advice, planning for the user, or suitability checks.
+  const labelOverrides = {
+    'talk_to_advisor': 'Talk to Anupaat Nivesh',
+    'advisor_help_option': 'Talk to Anupaat Nivesh',
+    'goal_planning': 'Goal calculator',
+    'link_goal_planning': 'Goal calculator',
+    'plan_wealth_goal': 'Goal calculator',
+    'calculate_sip_for_plan': 'Try the SIP calculator',
+    'retirement_planning': 'Retirement as a goal',
+    'child_future_planning': 'Child future goals',
+    'is_it_suitable': 'Who typically invests in equity?',
+    'how_much_equity': 'What is equity share?',
+    'should_i_start': 'What first-timers should know',
+    'which_is_right': 'How categories differ',
+    'risk_profile': 'Understand risk tolerance',
+    'risk_profiling': 'Understand risk tolerance',
+    'allocation_guidance': 'What is asset allocation?',
+    'step_5_allocation_concept': 'What is asset allocation?',
+    'asset_allocation_intro': 'What is asset allocation?',
+    'role_of_allocation': 'What is asset allocation?',
+    'example_allocation': 'How asset classes differ',
+    'allocation_example': 'How asset classes differ',
+    'show_example_mix': 'How asset classes differ',
+    'hybrid_allocation': 'What are hybrid funds?',
+    'why_allocation_matters': 'Why diversification matters',
+    'portfolio_thinking': 'What is diversification?',
+    'step_3_affordability_check': 'How SIP amounts work'
+  };
+
   const emoji = emojiMap[ctaId] || '•';
-  const label = ctaId
+  const label = labelOverrides[ctaId] || ctaId
     .split('_')
     .map(word => word.charAt(0).toUpperCase() + word.slice(1))
     .join(' ');
@@ -665,7 +695,7 @@ export const riskProfilingFlow = [
 ];
 
 /**
- * TALK TO ADVISOR FLOW
+ * TALK TO ANUPAAT NIVESH FLOW (free call lead capture)
  */
 export const talkToAdvisorFlow = [
   createCTANode('talk_to_advisor', 'step_1_name', {

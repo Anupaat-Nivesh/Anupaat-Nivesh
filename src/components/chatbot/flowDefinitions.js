@@ -29,7 +29,7 @@ export const sipInfoFlow = [
     ctas: [
       { id: 'explain_simple', label: '💡 Explain in Simple Terms', next: 'sip_simple_l2' },
       { id: 'returns', label: '📈 How much return can SIP give?', next: 'sip_returns_l2' },
-      { id: 'plan_sip', label: '🎯 Plan My SIP', next: 'goal_entry_l1' },
+      { id: 'plan_sip', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'calculator', label: '🧮 SIP Calculator', next: 'sip_calc_entry' },
       { id: 'back', label: '🔙 Back to Menu', next: 'home' }
     ]
@@ -53,10 +53,10 @@ export const sipInfoFlow = [
     },
     ctas: [
       { id: 'is_safe', label: '🤔 Is SIP Safe?', next: 'sip_safety_l3' },
-      { id: 'how_much', label: '🎯 How much should I invest monthly?', next: 'sip_amount_l3' },
+      { id: 'how_much', label: '🎯 How do SIP amounts work?', next: 'sip_amount_l3' },
       { id: 'where_invested', label: '📊 Where does SIP money get invested?', next: 'sip_investment_l3' },
       { id: 'calculate_goal', label: '🧮 Calculate SIP for my goal', next: 'goal_entry_l1' },
-      { id: 'advisor', label: '🗣️ Talk to Advisor', next: 'advisor_entry' },
+      { id: 'advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'advisor_entry' },
       { id: 'back', label: '🔙 Back', next: 'sip_intro_l1' }
     ]
   }),
@@ -95,10 +95,10 @@ export const sipInfoFlow = [
       return "Let me explain SIP safety and risk factors...";
     },
     ctas: [
-      { id: 'risk_profiling', label: '🛡️ How much risk is OK for me?', next: 'risk_profiling_l4' },
-      { id: 'goal_sip', label: '🎯 Plan a Goal-Based SIP', next: 'goal_entry_l1' },
+      { id: 'risk_profiling', label: '🛡️ What is risk tolerance?', next: 'risk_profiling_l4' },
+      { id: 'goal_sip', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'simulation', label: '🧮 Run a SIP Simulation', next: 'sip_calc_entry' },
-      { id: 'advisor_guidance', label: '👩‍💼 Advisor Guidance', next: 'advisor_entry' },
+      { id: 'advisor_guidance', label: '🗣️ Talk to Anupaat Nivesh', next: 'advisor_entry' },
       { id: 'back', label: '🔙 Back', next: 'sip_simple_l2' }
     ]
   }),
@@ -111,8 +111,8 @@ export const sipInfoFlow = [
     message: (state) => {
       const lang = state.userProfile.language;
       const messages = {
-        [LANGUAGES.ENGLISH]: "**Risk Profiling** 🛡️\n\nTo recommend the right investment approach, I need to understand your situation better.\n\n**What is your primary purpose for investing?**",
-        [LANGUAGES.HINGLISH]: "**Risk Profiling** 🛡️\n\nSahi investment approach suggest karne ke liye, mujhe aapki situation samajhni hogi.\n\n**Aapka primary purpose kya hai investing ka?**"
+        [LANGUAGES.ENGLISH]: "**Risk Profiling** 🛡️\n\nTo explain risk concepts in the way that matters most to you, tell me a little about what you are curious about. This is for education only — not advice.\n\n**What is your primary purpose for investing?**",
+        [LANGUAGES.HINGLISH]: "**Risk Profiling** 🛡️\n\nRisk ke concepts aapke hisaab se samjhane ke liye, bataiye aap kis cheez ke baare mein jaanna chahte hain. Yeh sirf education ke liye hai — advice nahi.\n\n**Aapka primary purpose kya hai investing ka?**"
       };
       return messages[lang] || messages[LANGUAGES.HINGLISH];
     },
@@ -158,36 +158,36 @@ export const sipInfoFlow = [
     ]
   }),
 
-  // Level 7: Asset Allocation Recommendation
+  // Level 7: Asset Allocation Concept (education only)
   new CTANode({
     id: 'allocation_l7',
     intent: 'portfolio_allocation_education',
     level: 7,
-    requiresLLM: true, // Use LLM to generate personalized allocation
+    requiresLLM: true, // Use LLM for a general, educational explanation - NEVER a personalised allocation
     message: (state) => {
       const { riskProfile, timeHorizon, goalFocus } = state.userProfile;
-      return `Based on your profile (${riskProfile} risk, ${timeHorizon} horizon, ${goalFocus} goal), let me suggest an appropriate asset allocation...`;
+      return `You mentioned ${riskProfile} risk comfort, a ${timeHorizon} horizon and a ${goalFocus} goal. I can't suggest an allocation for you, but let me explain in general terms how asset classes behave over such horizons...`;
     },
     ctas: [
-      { id: 'show_portfolio', label: '📊 Show Example Portfolio', next: 'portfolio_example_l8' },
-      { id: 'calculate_sip', label: '🧮 Calculate SIP for this plan', next: 'sip_calc_entry' },
-      { id: 'advisor', label: '👩‍💼 Talk to Advisor', next: 'advisor_entry' },
+      { id: 'show_portfolio', label: '📊 How asset classes differ', next: 'portfolio_example_l8' },
+      { id: 'calculate_sip', label: '🧮 Try the SIP calculator', next: 'sip_calc_entry' },
+      { id: 'advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'advisor_entry' },
       { id: 'back', label: '🔙 Back', next: 'risk_capacity_l6' }
     ]
   }),
 
-  // Level 8: Portfolio Example
+  // Level 8: Asset class illustration (general, not a recommendation)
   new CTANode({
     id: 'portfolio_example_l8',
     intent: 'portfolio_allocation_education',
     level: 8,
     requiresLLM: true,
     message: (state) => {
-      return "Here's an example portfolio structure based on your profile...";
+      return "Here's a general illustration of how asset classes differ (not a recommendation or a portfolio for you)...";
     },
     ctas: [
       { id: 'calculate', label: '🧮 Calculate SIP', next: 'sip_calc_entry' },
-      { id: 'goal_planning', label: '🎯 Link to Goal Planning', next: 'goal_entry_l1' },
+      { id: 'goal_planning', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'share_details', label: '📞 Share your details', next: 'lead_capture_l9' },
       { id: 'back', label: '🔙 Back', next: 'allocation_l7' }
     ]
@@ -199,7 +199,7 @@ export const sipInfoFlow = [
     intent: INTENTS.LEAD_CAPTURE_OPPORTUNITY,
     level: 9,
     message: (state) => {
-      return "If you'd like personal guidance, share your phone or email — we'll help you set up the right plan.";
+      return "Anupaat Nivesh se baat karo — free call, koi charge nahi. Number ya email share karein, team aapko call karegi.";
     },
     ctas: [
       { id: 'submit', label: '📞 Submit', next: 'lead_thankyou_l10' },
@@ -216,16 +216,16 @@ export const sipInfoFlow = [
     message: (state) => {
       const lang = state.userProfile.language;
       const messages = {
-        [LANGUAGES.ENGLISH]: "**Thank you!** 🙏\n\nOur advisor will connect with you soon. Meanwhile, you can continue exploring your goals.",
-        [LANGUAGES.HINGLISH]: "**Thank you!** 🙏\n\nHamara advisor jald hi aap se connect karega. Is beech mein, aap apne goals explore karte rahein.",
-        [LANGUAGES.HINDI]: "**धन्यवाद!** 🙏\n\nहमारा सलाहकार जल्द ही आपसे जुड़ेगा। इस बीच, आप अपने लक्ष्यों का पता लगाते रह सकते हैं।",
-        [LANGUAGES.PUNJABI]: "**ਧੰਨਵਾਦ!** 🙏\n\nਸਾਡਾ ਸਲਾਹਕਾਰ ਜਲਦੀ ਹੀ ਤੁਹਾਡੇ ਨਾਲ ਜੁੜੇਗਾ। ਇਸ ਦੌਰਾਨ, ਤੁਸੀਂ ਆਪਣੇ ਟੀਚਿਆਂ ਦੀ ਖੋਜ ਜਾਰੀ ਰੱਖ ਸਕਦੇ ਹੋ।"
+        [LANGUAGES.ENGLISH]: "**Thank you!** 🙏\n\nThe Anupaat Nivesh team will call you soon. Meanwhile, you can continue exploring the calculators.",
+        [LANGUAGES.HINGLISH]: "**Thank you!** 🙏\n\nAnupaat Nivesh ki team aapko jald hi call karegi. Is beech mein, aap calculators explore karte rahein.",
+        [LANGUAGES.HINDI]: "**धन्यवाद!** 🙏\n\nअनुपात निवेश की टीम जल्द ही आपको कॉल करेगी। इस बीच, आप कैलकुलेटर देखते रह सकते हैं।",
+        [LANGUAGES.PUNJABI]: "**ਧੰਨਵਾਦ!** 🙏\n\nਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਦੀ ਟੀਮ ਜਲਦੀ ਹੀ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰੇਗੀ। ਇਸ ਦੌਰਾਨ, ਤੁਸੀਂ ਕੈਲਕੁਲੇਟਰ ਦੇਖਦੇ ਰਹਿ ਸਕਦੇ ਹੋ।"
       };
       return messages[lang] || messages[LANGUAGES.HINGLISH];
     },
     ctas: [
       { id: 'continue', label: 'Continue Exploring', next: 'home' },
-      { id: 'goal_planning', label: '🎯 Goal Planning', next: 'goal_entry_l1' },
+      { id: 'goal_planning', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'calculator', label: '🧮 Calculator', next: 'sip_calc_entry' }
     ]
   }),
@@ -238,12 +238,12 @@ export const sipInfoFlow = [
     level: 3,
     requiresLLM: true,
     message: (state) => {
-      return "The amount you should invest monthly depends on your goals, income, and expenses. Let me help you determine the right amount...";
+      return "How much to invest monthly is a personal decision, so I can't suggest an amount. I can explain how SIP amounts, time and an assumed rate affect an illustration — try the calculator, or talk to Anupaat Nivesh (free call).";
     },
     ctas: [
-      { id: 'goal_planning', label: '🎯 Start Goal Planning', next: 'goal_entry_l1' },
+      { id: 'goal_planning', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'calculator', label: '🧮 Use Calculator', next: 'sip_calc_entry' },
-      { id: 'advisor', label: '🗣️ Talk to Advisor', next: 'advisor_entry' },
+      { id: 'advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'advisor_entry' },
       { id: 'back', label: '🔙 Back', next: 'sip_simple_l2' }
     ]
   }),
@@ -259,7 +259,7 @@ export const sipInfoFlow = [
     },
     ctas: [
       { id: 'mf_types', label: '📦 Types of Mutual Funds', next: 'mf_types_l2' },
-      { id: 'portfolio', label: '📊 Portfolio Structure', next: 'portfolio_example_l8' },
+      { id: 'portfolio', label: '📊 How funds hold investments', next: 'portfolio_example_l8' },
       { id: 'back', label: '🔙 Back', next: 'sip_simple_l2' }
     ]
   }),
@@ -274,7 +274,7 @@ export const sipInfoFlow = [
     },
     ctas: [
       { id: 'calculator', label: '🧮 Calculate Your SIP', next: 'sip_calc_entry' },
-      { id: 'goal_planning', label: '🎯 Plan for My Goal', next: 'goal_entry_l1' },
+      { id: 'goal_planning', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'back', label: '🔙 Back', next: 'sip_returns_l2' }
     ]
   }),
@@ -289,7 +289,7 @@ export const sipInfoFlow = [
       return "Several factors affect SIP returns: market performance, fund selection, time horizon, and investment discipline. Let me explain each...";
     },
     ctas: [
-      { id: 'fund_selection', label: '📊 Fund Selection Tips', next: 'fund_selection_l4' },
+      { id: 'fund_selection', label: '📊 How funds are categorised', next: 'fund_selection_l4' },
       { id: 'time_horizon', label: '⏰ Time Horizon Impact', next: 'time_horizon_l4' },
       { id: 'back', label: '🔙 Back', next: 'sip_returns_l2' }
     ]
@@ -312,7 +312,7 @@ export const sipInfoFlow = [
     },
     ctas: [
       { id: 'home', label: '🏠 Back to Home', next: 'home' },
-      { id: 'goal_planning', label: '🎯 Goal Planning', next: 'goal_entry_l1' },
+      { id: 'goal_planning', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'calculator', label: '🧮 Calculator', next: 'sip_calc_entry' }
     ]
   })
@@ -342,7 +342,7 @@ export const mutualFundInfoFlow = [
       { id: 'types', label: '📦 Types of Mutual Funds', next: 'mf_types_l2' },
       { id: 'equity_vs_debt', label: '⚖️ Equity vs Debt vs Hybrid', next: 'mf_comparison_l2' },
       { id: 'risk', label: '⚠️ Risk Comparison', next: 'mf_risk_l2' },
-      { id: 'goal_fit', label: '🎯 How to choose for my goal?', next: 'goal_entry_l1' },
+      { id: 'goal_fit', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'back', label: '🔙 Back to Menu', next: 'home' }
     ]
   }),
@@ -360,7 +360,7 @@ export const mutualFundInfoFlow = [
       { id: 'equity_details', label: '📈 Equity Funds Details', next: 'mf_equity_l3' },
       { id: 'debt_details', label: '🛡️ Debt Funds Details', next: 'mf_debt_l3' },
       { id: 'hybrid_details', label: '⚖️ Hybrid Funds Details', next: 'mf_hybrid_l3' },
-      { id: 'which_suitable', label: '🎯 Which is suitable for me?', next: 'risk_profiling_l4' },
+      { id: 'which_suitable', label: '🎯 How do these categories differ?', next: 'risk_profiling_l4' },
       { id: 'back', label: '🔙 Back', next: 'mf_intro_l1' }
     ]
   }),
@@ -377,8 +377,8 @@ export const mutualFundInfoFlow = [
     ctas: [
       { id: 'equity_benefits', label: '✅ Benefits of Equity Funds', next: 'mf_equity_benefits_l4' },
       { id: 'equity_risks', label: '⚠️ Risks to Consider', next: 'mf_equity_risks_l4' },
-      { id: 'equity_suitable', label: '👤 Who Should Invest?', next: 'mf_equity_suitable_l4' },
-      { id: 'plan_equity', label: '🎯 Plan Equity Investment', next: 'goal_entry_l1' },
+      { id: 'equity_suitable', label: '👤 Who typically invests?', next: 'mf_equity_suitable_l4' },
+      { id: 'plan_equity', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
       { id: 'back', label: '🔙 Back', next: 'mf_types_l2' }
     ]
   }),
@@ -395,7 +395,7 @@ export const mutualFundInfoFlow = [
     ctas: [
       { id: 'equity_example', label: '💡 See Example', next: 'mf_equity_example_l5' },
       { id: 'calculate_equity', label: '🧮 Calculate Returns', next: 'sip_calc_entry' },
-      { id: 'risk_profiling', label: '🛡️ Check My Risk Profile', next: 'risk_profiling_l4' },
+      { id: 'risk_profiling', label: '🛡️ Understand risk tolerance', next: 'risk_profiling_l4' },
       { id: 'back', label: '🔙 Back', next: 'mf_equity_l3' }
     ]
   }),
@@ -411,8 +411,8 @@ export const mutualFundInfoFlow = [
     },
     ctas: [
       { id: 'calculate_sip', label: '🧮 Calculate SIP for Equity', next: 'sip_calc_entry' },
-      { id: 'goal_planning', label: '🎯 Start Goal Planning', next: 'goal_entry_l1' },
-      { id: 'advisor', label: '👩‍💼 Talk to Advisor', next: 'advisor_entry' },
+      { id: 'goal_planning', label: '🎯 Goal calculator', next: 'goal_entry_l1' },
+      { id: 'advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'advisor_entry' },
       { id: 'back', label: '🔙 Back', next: 'mf_equity_benefits_l4' }
     ]
   }),
@@ -479,9 +479,9 @@ export const mutualFundInfoFlow = [
     },
     ctas: [
       { id: 'diversification', label: '📊 Diversification Strategy', next: 'mf_diversification_l4' },
-      { id: 'asset_allocation', label: '⚖️ Asset Allocation', next: 'allocation_l7' },
+      { id: 'asset_allocation', label: '⚖️ What is asset allocation?', next: 'allocation_l7' },
       { id: 'sip_benefit', label: '💡 SIP Benefits for Risk', next: 'sip_intro_l1' },
-      { id: 'advisor', label: '👩‍💼 Advisor Guidance', next: 'advisor_entry' },
+      { id: 'advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'advisor_entry' },
       { id: 'back', label: '🔙 Back', next: 'mf_risk_l2' }
     ]
   }),
@@ -496,9 +496,9 @@ export const mutualFundInfoFlow = [
       return "Diversification is key to managing risk. Let me explain how it works...";
     },
     ctas: [
-      { id: 'portfolio_example', label: '📊 Example Portfolio', next: 'portfolio_example_l8' },
+      { id: 'portfolio_example', label: '📊 How asset classes differ', next: 'portfolio_example_l8' },
       { id: 'calculate', label: '🧮 Calculate Diversified SIP', next: 'sip_calc_entry' },
-      { id: 'advisor', label: '👩‍💼 Get Personal Advice', next: 'advisor_entry' },
+      { id: 'advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'advisor_entry' },
       { id: 'back', label: '🔙 Back', next: 'mf_risk_manage_l3' }
     ]
   })
@@ -514,7 +514,7 @@ export const goalPlanningFlow = [
     intent: INTENTS.GOAL_PLANNING,
     level: 1,
     message: (state) => {
-      return "**Goal Planning** 🎯\n\nWhat financial goal would you like to plan for?";
+      return "**Goal calculator** 🎯\n\nWhich goal would you like to understand?";
     },
     ctas: [
       { id: 'retirement', label: '🏖️ Retirement', next: 'goal_retirement_l2', condition: (state) => { state.updateProfile('goalFocus', 'retirement'); return true; } },
@@ -533,7 +533,7 @@ export const goalPlanningFlow = [
     level: 2,
     requiresLLM: true,
     message: (state) => {
-      return "Let me help you plan for retirement...";
+      return "Let me explain how retirement works as a goal (concepts and illustration only)...";
     },
     ctas: [
       { id: 'time_horizon', label: '⏰ Time Horizon', next: 'goal_time_l3' },
@@ -555,10 +555,10 @@ export const homeNode = new CTANode({
   message: (state) => {
     const lang = state.userProfile.language;
     const messages = {
-      [LANGUAGES.ENGLISH]: "Hello! 👋 I help you understand investments, SIPs, mutual funds, and plan your financial goals — in simple language.",
-      [LANGUAGES.HINDI]: "नमस्ते! 👋 मैं आपको निवेश, SIP, म्यूचुअल फंड समझने और अपने वित्तीय लक्ष्यों की योजना बनाने में मदद करता हूं — सरल भाषा में।",
-      [LANGUAGES.HINGLISH]: "Hello! 👋 Main aapko investments, SIPs, mutual funds samajhne aur apne financial goals plan karne mein madad karta hoon — simple language mein.",
-      [LANGUAGES.PUNJABI]: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋 ਮੈਂ ਤੁਹਾਡੀ ਨਿਵੇਸ਼, SIP, ਮਿਊਚੁਅਲ ਫੰਡ ਸਮਝਣ ਅਤੇ ਆਪਣੇ ਵਿੱਤੀ ਟੀਚਿਆਂ ਦੀ ਯੋਜਨਾ ਬਣਾਉਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹਾਂ — ਸਧਾਰਨ ਭਾਸ਼ਾ ਵਿੱਚ।"
+      [LANGUAGES.ENGLISH]: "Hello! 👋 I help you understand investments, SIPs, mutual funds, and use our calculators — in simple language.",
+      [LANGUAGES.HINDI]: "नमस्ते! 👋 मैं आपको निवेश, SIP, म्यूचुअल फंड समझने और कैलकुलेटर इस्तेमाल करने में मदद करता हूं — सरल भाषा में।",
+      [LANGUAGES.HINGLISH]: "Hello! 👋 Main aapko investments, SIPs, mutual funds samajhne aur calculators use karne mein madad karta hoon — simple language mein.",
+      [LANGUAGES.PUNJABI]: "ਸਤ ਸ੍ਰੀ ਅਕਾਲ! 👋 ਮੈਂ ਤੁਹਾਡੀ ਨਿਵੇਸ਼, SIP, ਮਿਊਚੁਅਲ ਫੰਡ ਸਮਝਣ ਅਤੇ ਕੈਲਕੁਲੇਟਰ ਵਰਤਣ ਵਿੱਚ ਮਦਦ ਕਰਦਾ ਹਾਂ — ਸਧਾਰਨ ਭਾਸ਼ਾ ਵਿੱਚ।"
     };
     return messages[lang] || messages[LANGUAGES.HINGLISH];
   },
@@ -566,10 +566,10 @@ export const homeNode = new CTANode({
     { id: 'what_is_sip', label: 'What is SIP?', next: 'sip_intro_l1' },
     { id: 'what_is_mf', label: 'What is Mutual Fund?', next: 'mf_intro_l1' },
     { id: 'what_is_equity', label: 'What is Equity Investment?', next: 'equity_intro_l1' },
-    { id: 'goal_planning', label: 'Goal Planning', next: 'goal_entry_l1' },
+    { id: 'goal_planning', label: 'Goal calculator', next: 'goal_entry_l1' },
     { id: 'sip_calculator', label: 'SIP Calculator', next: 'sip_calc_entry' },
     { id: 'lumpsum_calculator', label: 'Lumpsum Calculator', next: 'lumpsum_calc_entry' },
-    { id: 'talk_to_advisor', label: 'Talk to an Advisor', next: 'advisor_entry' },
+    { id: 'talk_to_advisor', label: 'Talk to Anupaat Nivesh', next: 'advisor_entry' },
     { id: 'visit_website', label: 'Visit Website / Download App', next: 'external_link' }
   ]
 });
@@ -608,7 +608,7 @@ export const equityInvestmentFlow = [
     ctas: [
       { id: 'equity_compounding', label: '💡 Power of Compounding', next: 'equity_compounding_l3' },
       { id: 'equity_example', label: '📊 Real Example', next: 'equity_example_l3' },
-      { id: 'equity_suitable', label: '👤 Who Should Invest?', next: 'equity_suitable_l3' },
+      { id: 'equity_suitable', label: '👤 Who typically invests?', next: 'equity_suitable_l3' },
       { id: 'back', label: '🔙 Back', next: 'equity_intro_l1' }
     ]
   }),
@@ -624,7 +624,7 @@ export const equityInvestmentFlow = [
     },
     ctas: [
       { id: 'equity_calc', label: '🧮 Calculate Returns', next: 'sip_calc_entry' },
-      { id: 'equity_portfolio', label: '📊 Portfolio Role', next: 'portfolio_example_l8' },
+      { id: 'equity_portfolio', label: '📊 How asset classes differ', next: 'portfolio_example_l8' },
       { id: 'equity_strategy', label: '📈 Investment Strategy', next: 'equity_strategy_l2' },
       { id: 'back', label: '🔙 Back', next: 'equity_benefits_l2' }
     ]
@@ -658,8 +658,8 @@ export const equityInvestmentFlow = [
     },
     ctas: [
       { id: 'equity_sip_benefit', label: '💡 SIP Reduces Risk', next: 'sip_intro_l1' },
-      { id: 'equity_allocation', label: '⚖️ Asset Allocation', next: 'allocation_l7' },
-      { id: 'equity_advisor', label: '👩‍💼 Advisor Guidance', next: 'advisor_entry' },
+      { id: 'equity_allocation', label: '⚖️ What is asset allocation?', next: 'allocation_l7' },
+      { id: 'equity_advisor', label: '🗣️ Talk to Anupaat Nivesh', next: 'advisor_entry' },
       { id: 'back', label: '🔙 Back', next: 'equity_risks_l2' }
     ]
   }),
@@ -675,8 +675,8 @@ export const equityInvestmentFlow = [
     },
     ctas: [
       { id: 'equity_sip', label: '📊 SIP Strategy', next: 'sip_intro_l1' },
-      { id: 'equity_allocation', label: '⚖️ Asset Allocation', next: 'allocation_l7' },
-      { id: 'equity_portfolio', label: '📊 Portfolio Example', next: 'portfolio_example_l8' },
+      { id: 'equity_allocation', label: '⚖️ What is asset allocation?', next: 'allocation_l7' },
+      { id: 'equity_portfolio', label: '📊 How asset classes differ', next: 'portfolio_example_l8' },
       { id: 'back', label: '🔙 Back', next: 'equity_intro_l1' }
     ]
   })

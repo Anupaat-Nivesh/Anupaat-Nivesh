@@ -14,14 +14,14 @@ const WEBSITE_KNOWLEDGE_BASE = {
         chunks: [
             {
                 id: 'about_1',
-                content: 'Anupaat Nivesh is a trusted financial advisory firm focused on long-term wealth creation through disciplined investing. We help individuals and families plan for their financial goals with transparency and personalized guidance.',
+                content: 'Anupaat Nivesh is an AMFI-registered Mutual Fund Distributor (ARN-347085) focused on explaining long-term, disciplined investing in simple words. We help individuals and families understand mutual funds and use our calculators with transparency. We do not give personalised investment advice.',
                 section: 'About Us',
                 page_url: '/about',
                 language: 'en'
             },
             {
                 id: 'about_2',
-                content: 'Anupaat Nivesh mein hum sirf invest nahi karwate, hum saath chalte hain — planning se tracking tak. Hum trust-driven, tech-enabled, long-term focused approach ke saath kaam karte hain.',
+                content: 'Anupaat Nivesh ek AMFI-registered Mutual Fund Distributor (ARN-347085) hai. Hum mutual funds ko simple bhasha mein samjhate hain aur calculators ke saath madad karte hain. Hum trust-driven, tech-enabled, long-term focused approach ke saath kaam karte hain.',
                 section: 'About Us',
                 page_url: '/about',
                 language: 'hinglish'
@@ -103,14 +103,14 @@ const WEBSITE_KNOWLEDGE_BASE = {
         chunks: [
             {
                 id: 'philosophy_1',
-                content: 'Our investment philosophy emphasizes: Long-term thinking, Discipline over timing, Goal-based planning, Risk awareness, Transparency in all dealings. We do not guarantee returns or recommend specific schemes.',
+                content: 'Our investment philosophy emphasizes: Long-term thinking, Discipline over timing, Goal-based investing, Risk awareness, Transparency in all dealings. We do not guarantee returns or recommend specific schemes.',
                 section: 'Investment Philosophy',
                 page_url: '/whyanupaat',
                 language: 'en'
             },
             {
                 id: 'philosophy_2',
-                content: 'Anupaat Nivesh ka approach: Honest advice, Long-term focus, Goal-based investing, Risk management, No commission pushing, App-based portfolio tracking, Human advisor support.',
+                content: 'Anupaat Nivesh ka approach: Honest explanations, Long-term focus, Goal-based investing, Risk awareness, No commission pushing, App-based portfolio tracking, Free call with the Anupaat Nivesh team.',
                 section: 'Investment Philosophy',
                 page_url: '/whyanupaat',
                 language: 'hinglish'
@@ -281,7 +281,7 @@ ${retrievedContent.contextText}
 INSTRUCTIONS:
 - Use the above content as your primary factual base.
 - Add conversational explanation on top.
-- If information is missing, answer generically and offer advisor connect.
+- If information is missing, answer generically and offer: 'Anupaat Nivesh se baat karo' (free call, /talk-to-us).
 - Maintain the same language and tone as the user.
 - Never contradict the website content.
 `;
