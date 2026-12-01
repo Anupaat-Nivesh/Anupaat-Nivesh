@@ -106,43 +106,42 @@ export default function BasketLanding() {
                 transition={{ delay: idx * 0.08 }}
                 className="an-basket-grid__cell"
               >
-                <Link
-                  to={`/invest/basket/${b.id}`}
-                  className={`an-basket-card an-basket-card--${element}`}
-                >
+                <article className={`an-basket-card an-basket-card--${element}`}>
                   <div className="an-basket-card__glow" aria-hidden="true" />
                   <div className="an-basket-card__body">
-                    <div className="an-basket-card__icon-wrap">
-                      <ElementalIcon element={element} size={44} />
-                    </div>
-                    <h3 className="an-basket-card__title">{b.name}</h3>
-                    <BasketIllustrationTag />
-                    <p className="an-basket-card__tagline">{b.tagline}</p>
-                    <div className="an-basket-card__tags">
-                      <span className="an-basket-card__tag">{b.riskLevel}</span>
-                      <span className="an-basket-card__tag">{b.horizonYears}</span>
-                    </div>
-                    <div className="an-basket-card__vol">
-                      <div className="an-basket-card__vol-head">
-                        <span>Volatility</span>
-                        <span className="an-basket-card__vol-pct">{b.volatilityPct}%</span>
+                    <Link to={`/invest/basket/${b.id}`} className="an-basket-card__main-link">
+                      <div className="an-basket-card__icon-wrap">
+                        <ElementalIcon element={element} size={44} />
                       </div>
-                      <div className="an-basket-card__vol-track">
-                        <div
-                          className="an-basket-card__vol-fill"
-                          style={{ width: `${b.volatilityPct}%` }}
-                        />
+                      <h3 className="an-basket-card__title">{b.name}</h3>
+                      <BasketIllustrationTag />
+                      <p className="an-basket-card__tagline">{b.tagline}</p>
+                      <div className="an-basket-card__tags">
+                        <span className="an-basket-card__tag">{b.riskLevel}</span>
+                        <span className="an-basket-card__tag">{b.horizonYears}</span>
                       </div>
-                    </div>
-                    <p className="an-basket-card__price-row">
-                      Illustrative minimum ₹{b.minInvestment.toLocaleString('en-IN')}
-                    </p>
-                    <span className="an-basket-card__cta">View illustration →</span>
+                      <div className="an-basket-card__vol">
+                        <div className="an-basket-card__vol-head">
+                          <span>Volatility</span>
+                          <span className="an-basket-card__vol-pct">{b.volatilityPct}%</span>
+                        </div>
+                        <div className="an-basket-card__vol-track">
+                          <div
+                            className="an-basket-card__vol-fill"
+                            style={{ width: `${b.volatilityPct}%` }}
+                          />
+                        </div>
+                      </div>
+                      <p className="an-basket-card__price-row">
+                        Illustrative minimum ₹{b.minInvestment.toLocaleString('en-IN')}
+                      </p>
+                      <span className="an-basket-card__cta">View illustration →</span>
+                    </Link>
+                    <Link to={BASKET_CTA_PATH} className="an-basket-card__talk-btn">
+                      {BASKET_CTA_LABEL}
+                    </Link>
                   </div>
-                </Link>
-                <Link to={BASKET_CTA_PATH} className="an-btn-primary an-basket-card__talk-btn">
-                  {BASKET_CTA_LABEL}
-                </Link>
+                </article>
               </motion.div>
             );
           })}

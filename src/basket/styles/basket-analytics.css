@@ -595,11 +595,16 @@
 }
 
 .an-basket-landing-catalog {
-  margin-bottom: 2rem;
+  margin-bottom: 3.5rem;
 }
 
 .an-basket-landing-catalog__lead {
   margin: -0.5rem 0 1.25rem;
+}
+
+.an-basket-landing-catalog .an-basket-chart-note {
+  margin-top: 1.25rem;
+  margin-bottom: 0;
 }
 
 .an-basket-landing-discovery {
@@ -650,7 +655,8 @@
 
 /* 3-way compare */
 .an-tri-compare {
-  margin: 2.5rem 0;
+  margin: 1rem 0 2.5rem;
+  clear: both;
 }
 
 .an-tri-compare__lead {
