@@ -72,7 +72,11 @@ jobs:
           username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           protocol: ftps
-          security: strict
+          # Hostinger's FTPS cert is issued for *.hstgr.io, so it never matches
+          # ftp.anupaatnivesh.com or the raw IP (ERR_TLS_CERT_ALTNAME_INVALID).
+          # "loose" keeps the connection TLS-encrypted but skips hostname check.
+          # Set repo Variable HOSTINGER_FTP_SECURITY=strict if you get a *.hstgr.io host.
+          security: ${{ vars.HOSTINGER_FTP_SECURITY || 'loose' }}
           port: 21
           local-dir: ./build/
           # Override via repo Variable HOSTINGER_FTP_SERVER_DIR if not public_html/
