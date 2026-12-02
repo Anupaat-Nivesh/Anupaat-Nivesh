@@ -1,0 +1,14 @@
+# Public media for Instagram/YouTube posts (covers, carousel slides). Files are uploaded by the publisher over FTPS,
+# NOT by the website build. Never list the folder, never index it, never fall through to the SPA.
+Options -Indexes -MultiViews
+<IfModule mod_headers.c>
+  Header set X-Robots-Tag "noindex, nofollow, noarchive"
+  Header set Cache-Control "public, max-age=604800"
+</IfModule>
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  # A missing file must be a real 404 (Instagram treats the SPA's HTML 200 as a broken image).
+  RewriteCond %{REQUEST_FILENAME} !-f
+  RewriteCond %{REQUEST_FILENAME} !-d
+  RewriteRule ^ - [R=404,L]
+</IfModule>

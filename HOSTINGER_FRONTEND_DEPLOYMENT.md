@@ -27,6 +27,10 @@ Workflow file: `.github/workflows/deploy-hostinger.yml`
 
 After secrets are set, merge/push to `main` — no manual File Manager upload needed for routine releases. Still upload the **full** `build/` contents (SPA route mirrors included).
 
+### Social media folder
+
+`public/social/` is copied into `build/social/` on each site deploy and is served at `https://www.anupaatnivesh.com/social/`. The deploy only creates the folder (`.htaccess` and `README.txt`). Covers, carousel slides, and stories are uploaded separately with a restricted FTP account into `public_html/social/`. Never commit those images. Never add `dangerous-clean-slate` to the deploy workflow — that would delete the uploaded files.
+
 ---
 
 ## Manual deploy (File Manager)

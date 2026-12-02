@@ -12,5 +12,6 @@ Disallow: /mediadata
 Disallow: /invest/admin
 Disallow: /invest/payment-success
 Disallow: /onboarding
+Disallow: /social/
 
 Sitemap: https://www.anupaatnivesh.com/sitemap.xml
