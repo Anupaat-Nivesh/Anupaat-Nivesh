@@ -2,11 +2,12 @@
 # Triggers on push to main (and manual Run workflow).
 #
 # One-time setup — GitHub → Settings → Secrets and variables → Actions:
-#   HOSTINGER_FTP_SERVER      e.g. ftp.anupaatnivesh.com or the host from hPanel → FTP Accounts
+#   HOSTINGER_FTP_SERVER      Hostinger server hostname matching its FTPS certificate (e.g. *.hstgr.io)
 #   HOSTINGER_FTP_USERNAME    FTP username
 #   HOSTINGER_FTP_PASSWORD    FTP password
 #   REACT_APP_RAZORPAY_KEY_ID optional (payments); EmailJS secrets optional (defaults in workflow)
-# Variables (optional): HOSTINGER_FTP_SERVER_DIR (default public_html/), REACT_APP_API_BASE_URL, REACT_APP_BASE_URL
+# Variables (optional): HOSTINGER_FTP_TLS_SERVER (certificate-matching hostname, overrides legacy server secret),
+# HOSTINGER_FTP_SERVER_DIR (default public_html/), REACT_APP_API_BASE_URL, REACT_APP_BASE_URL
 #
 # Do NOT use dangerous-clean-slate — keeps unrelated Hostinger files safe.
 # Upload is contents of build/ into the document root (includes SPA route mirrors).
@@ -68,7 +69,7 @@ jobs:
       - name: Deploy build/ to Hostinger via FTPS
         uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          server: ${{ secrets.HOSTINGER_FTP_SERVER }}
+          server: ${{ vars.HOSTINGER_FTP_TLS_SERVER || secrets.HOSTINGER_FTP_SERVER }}
           username: ${{ secrets.HOSTINGER_FTP_USERNAME }}
           password: ${{ secrets.HOSTINGER_FTP_PASSWORD }}
           protocol: ftps
@@ -78,4 +79,3 @@ jobs:
           # Override via repo Variable HOSTINGER_FTP_SERVER_DIR if not public_html/
           server-dir: ${{ vars.HOSTINGER_FTP_SERVER_DIR || 'public_html/' }}
           timeout: 600000
-
