@@ -266,7 +266,7 @@ export const responses = {
         },
 
         leadCapture: {
-            text: "**Anupaat Nivesh se baat karo** 🤝\n\n**Free call, koi charge nahi. Number ya email share karein, team aapko call karegi.**\n\n**Bas yeh details chahiye:**\n• Mobile number ya Email ID\n\n**Aap ready hain details share karne ke liye?**",
+            text: "**Anupaat Nivesh se baat karo — free call**\n\nMutual funds, SIP aur SWP par 20 minute ki free call. Koi charge nahi.\n\n• Slot: www.anupaatnivesh.com/talk-to-us\n• WhatsApp / Call: 95011 95200\n\nAMFI-registered Mutual Fund Distributor (ARN-347085). Yeh call options samjhata hai; yeh investment advice nahi hai.\n\nNumber ya email share karein, team aapko call karegi.",
             quickReplies: ['Haan, details share karta hoon', 'Baad mein', 'Calculator pehle']
         },
 

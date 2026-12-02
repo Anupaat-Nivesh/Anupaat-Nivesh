@@ -29,6 +29,20 @@ import analytics from './analyticsService';
 import './ChatBot.css';
 
 // Helper function to get default quick replies based on language
+const FREE_CALL_COPY = {
+  hinglish: "**Anupaat Nivesh se baat karo — free call**\n\nMutual funds, SIP aur SWP par 20 minute ki free call. Koi charge nahi, koi obligation nahi.\n\n• Slot book karein: www.anupaatnivesh.com/talk-to-us\n• WhatsApp: 95011 95200\n• Call: 95011 95200\n\nAnupaat Nivesh ek AMFI-registered Mutual Fund Distributor hai (ARN-347085). Yeh call mutual fund options samjhata hai; yeh investment advice nahi hai.\n\nNeeche number ya email share karein, team aapko call karegi.",
+  hindi: "**अनुपात निवेश से बात करें — फ्री कॉल**\n\nम्यूचुअल फंड, SIP और SWP पर 20 मिनट की फ्री कॉल। कोई चार्ज नहीं, कोई बाध्यता नहीं।\n\n• स्लॉट बुक करें: www.anupaatnivesh.com/talk-to-us\n• WhatsApp: 95011 95200\n• कॉल: 95011 95200\n\nअनुपात निवेश एक AMFI-registered Mutual Fund Distributor है (ARN-347085)। यह कॉल म्यूचुअल फंड विकल्प समझाती है; यह निवेश सलाह नहीं है।\n\nनीचे नंबर या ईमेल साझा करें, टीम आपको कॉल करेगी।",
+  punjabi: "**ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ ਕਰੋ — ਮੁਫ਼ਤ ਕਾਲ**\n\nਮਿਊਚੁਅਲ ਫੰਡ, SIP ਅਤੇ SWP ਬਾਰੇ 20 ਮਿੰਟ ਦੀ ਮੁਫ਼ਤ ਕਾਲ। ਕੋਈ ਚਾਰਜ ਨਹੀਂ।\n\n• ਸਲਾਟ ਬੁੱਕ ਕਰੋ: www.anupaatnivesh.com/talk-to-us\n• WhatsApp: 95011 95200\n• ਕਾਲ: 95011 95200\n\nਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਇੱਕ AMFI-registered Mutual Fund Distributor ਹੈ (ARN-347085)। ਇਹ ਕਾਲ ਮਿਊਚੁਅਲ ਫੰਡ ਵਿਕਲਪ ਸਮਝਾਉਂਦੀ ਹੈ।\n\nਹੇਠਾਂ ਨੰਬਰ ਜਾਂ ਈਮੇਲ ਸਾਂਝਾ ਕਰੋ, ਟੀਮ ਤੁਹਾਨੂੰ ਕਾਲ ਕਰੇਗੀ।",
+  english: "**Talk to Anupaat Nivesh — free call**\n\nA free 20-minute call about mutual funds, SIP and SWP. No charges, no obligation.\n\n• Book a slot: www.anupaatnivesh.com/talk-to-us\n• WhatsApp: 95011 95200\n• Call: 95011 95200\n\nAnupaat Nivesh is an AMFI-registered Mutual Fund Distributor (ARN-347085). This call explains mutual fund options; it is not investment advice.\n\nShare your number or email below and the team will call you."
+};
+
+function freeCallText(lang) {
+  if (lang === LANGUAGES.HINDI) return FREE_CALL_COPY.hindi;
+  if (lang === LANGUAGES.PUNJABI) return FREE_CALL_COPY.punjabi;
+  if (lang === LANGUAGES.ENGLISH) return FREE_CALL_COPY.english;
+  return FREE_CALL_COPY.hinglish;
+}
+
 // Excludes "Talk to Anupaat Nivesh" if it has already been shown
 const getDefaultQuickReplies = (lang, includeAdvisor = true) => {
   const t = translations[lang] || translations.en;
@@ -1123,14 +1137,21 @@ const ChatBot = ({ standalone = false }) => {
       lowerUserMessage.includes('अनुपात निवेश से बात') ||
       lowerUserMessage.includes('ਅਨੁਪਾਤ ਨਿਵੇਸ਼ ਨਾਲ ਗੱਲ') ||
       lowerUserMessage.includes('talk to advisor') ||
-      lowerUserMessage.includes('advisor') ||
-      lowerUserMessage.includes('सलाहकार')) {
-      // Show contact form
-      if (!showContactForm && conversationStage !== 'engaged') {
-        setShowContactForm(true);
-        setHasShownAdvisorCTA(true); // Mark as shown - will not appear again
-      }
-      // Continue to main flow for advisor response
+      lowerUserMessage.includes('talk page')) {
+      setShowContactForm(true);
+      setHasShownAdvisorCTA(true);
+      setIsTyping(false);
+      return {
+        id: `msg-${++messageIdCounter.current}`,
+        text: freeCallText(currentLang),
+        sender: 'bot',
+        timestamp: new Date(),
+        quickReplies: currentLang === LANGUAGES.ENGLISH
+          ? ['Open talk page', 'Goal calculator', 'Calculator']
+          : ['Talk page kholein', 'Goal calculator', 'Calculator'],
+        showCTAs: true,
+        ctaType: 'free_call'
+      };
     }
 
     // Handle goal amount CTAs (1 Cr, 5 Cr for Retirement/Children/Wealth)
@@ -2477,6 +2498,23 @@ const ChatBot = ({ standalone = false }) => {
                     )}
 
                     {/* Website CTA - Show for general type or when user might want more info - Placed before Advisor to ensure they appear together in last row */}
+                    {message.ctaType === 'free_call' && (
+                      <>
+                        <Link to="/talk-to-us" className="cta-button website-cta primary-cta" onClick={() => setIsOpen(false)}>
+                          <FaGlobe />
+                          <span>{language === LANGUAGES.ENGLISH ? 'Book free call' : language === LANGUAGES.HINDI ? 'फ्री कॉल बुक करें' : language === LANGUAGES.PUNJABI ? 'ਮੁਫ਼ਤ ਕਾਲ ਬੁੱਕ ਕਰੋ' : 'Free call book karein'}</span>
+                        </Link>
+                        <a className="cta-button advisor-cta" href="https://wa.me/919501195200?text=Hi%20Anupaat%20Nivesh%2C%20I%20have%20a%20question%20about%20mutual%20funds%20%2F%20SIP." target="_blank" rel="noopener noreferrer">
+                          <FaPhone />
+                          <span>WhatsApp</span>
+                        </a>
+                        <a className="cta-button app-cta" href="tel:+919501195200">
+                          <FaPhone />
+                          <span>95011 95200</span>
+                        </a>
+                      </>
+                    )}
+
                     {(message.ctaType === 'general' || !message.ctaType || message.ctaType === 'planning') && (
                       <Link
                         to={message.ctaType === 'calculators' ? '/calculators' : message.ctaType === 'mutual_funds' || message.ctaType === 'equity' ? '/invest/baskets' : message.ctaType === 'loan' ? '/loan-against-securities' : '/'}
@@ -2503,9 +2541,20 @@ const ChatBot = ({ standalone = false }) => {
                         className={`cta-button advisor-cta ${message.ctaType === 'advisor' ? 'primary-cta' : ''}`}
                         onClick={() => {
                           setShowContactForm(true);
-                          setHasShownAdvisorCTA(true); // Mark as shown - will not appear again
+                          setHasShownAdvisorCTA(true);
                           conversationFlow.updateState('lead_capture');
-                          // Track advisor click for analytics
+                          const info = {
+                            id: `msg-${++messageIdCounter.current}`,
+                            text: freeCallText(language),
+                            sender: 'bot',
+                            timestamp: new Date(),
+                            quickReplies: language === LANGUAGES.ENGLISH
+                              ? ['Open talk page', 'Goal calculator', 'Calculator']
+                              : ['Talk page kholein', 'Goal calculator', 'Calculator'],
+                            showCTAs: true,
+                            ctaType: 'free_call'
+                          };
+                          setMessages(prev => [...prev, info]);
                           if (window.gtag) {
                             window.gtag('event', 'advisor_click', {
                               'event_category': 'chatbot',
