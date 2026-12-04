@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-06-01T11:25:58.297Z",
+  "generatedAt": "2026-12-04T03:39:33.922Z",
   "amcDocumentPages": {
     "aditya birla sun life": "https://mutualfund.adityabirlacapital.com/downloads",
     "nippon india": "https://mf.nipponindiaim.com/FundsAndPerformance/Pages/Factsheet.aspx",
@@ -21,6 +21,24 @@
     "whiteoak": "https://mf.whiteoakamc.com/downloads"
   },
   "schemes": {
+    "102987": {
+      "schemeCode": "102987",
+      "schemeName": "ICICI Prudential Plan I - Year Plus Plan-Growth-Direct",
+      "fundHouse": "ICICI Prudential",
+      "factsheetUrl": "https://www.icicipruamc.com/blob/knowledgecentre/factsheet-complete/Complete.pdf",
+      "managers": [],
+      "source": "factsheet-duckduckgo",
+      "updatedAt": "2026-12-04T03:25:14.855Z"
+    },
+    "103490": {
+      "schemeCode": "103490",
+      "schemeName": "Quantum Value Fund - Direct Plan - Growth Option",
+      "fundHouse": "Quant",
+      "factsheetUrl": "https://quantmutual.com/Admin/Factsheet/Factsheet_September 2025.pdf",
+      "managers": [],
+      "source": "factsheet-duckduckgo",
+      "updatedAt": "2026-12-04T03:25:19.526Z"
+    },
     "119544": {
       "schemeCode": "119544",
       "schemeName": "Aditya Birla Sun Life ELSS Tax Saver Fund - Growth - Direct Plan",
