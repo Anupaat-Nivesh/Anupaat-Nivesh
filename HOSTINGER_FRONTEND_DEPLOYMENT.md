@@ -10,7 +10,7 @@ Repo → **Settings → Secrets and variables → Actions** → add:
 
 | Secret | Example |
 |--------|---------|
-| `HOSTINGER_FTP_SERVER` | `ftp.anupaatnivesh.com` (from hPanel → Files → FTP Accounts) |
+| `HOSTINGER_FTP_SERVER` | Hostinger server hostname that matches the FTPS certificate (typically `srv123.hstgr.io`), not a custom `ftp.yourdomain.com` alias |
 | `HOSTINGER_FTP_USERNAME` | your FTP user |
 | `HOSTINGER_FTP_PASSWORD` | your FTP password |
 | `REACT_APP_RAZORPAY_KEY_ID` | live/test public key used in production |
@@ -19,11 +19,14 @@ Optional **Variables** (Actions → Variables):
 
 | Variable | Default if unset |
 |----------|------------------|
+| `HOSTINGER_FTP_TLS_SERVER` | Optional override for `HOSTINGER_FTP_SERVER`; set to the certificate-matching Hostinger server hostname from hPanel |
 | `HOSTINGER_FTP_SERVER_DIR` | `public_html/` |
 | `REACT_APP_API_BASE_URL` | `https://anupaat-nivesh.vercel.app` |
 | `REACT_APP_BASE_URL` | `https://www.anupaatnivesh.com` |
 
 Workflow file: `.github/workflows/deploy-hostinger.yml`
+
+FTPS uses strict certificate verification. If deployment fails with `ERR_TLS_CERT_ALTNAME_INVALID` and the certificate lists `*.hstgr.io`, find the server hostname in hPanel's hosting/FTP connection details and set `HOSTINGER_FTP_TLS_SERVER` to that hostname (or update `HOSTINGER_FTP_SERVER`). Do not use the site's `ftp.` alias or disable TLS verification. This one-time Actions setting change is required for existing installations using a mismatched alias.
 
 After secrets are set, merge/push to `main` — no manual File Manager upload needed for routine releases. Still upload the **full** `build/` contents (SPA route mirrors included).
 
@@ -313,4 +316,3 @@ After deployment:
 - Hostinger Help: https://www.hostinger.com/tutorials
 - React Deployment: https://create-react-app.dev/docs/deployment
 - .htaccess Guide: https://www.hostinger.com/tutorials/htaccess
-
