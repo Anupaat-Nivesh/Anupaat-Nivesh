@@ -49,15 +49,49 @@ const Privacypolicy = () => {
 
 
                 <div className='privacy-section4 privacy-section'>
-                    <h2>Security</h2>
+                    <h2>YouTube API Services</h2>
 
-                    <p className='privacy-section-text'>We are committed to ensuring that your information is secure. In order to prevent unauthorised access or disclosure, we have put in place suitable physical, electronic and managerial procedures to safeguard and secure the information we collect online.</p>
+                    <p className='privacy-section-text'>
+                        Anupaat Nivesh uses <strong>YouTube API Services</strong> in an internal publishing tool (&quot;Anupaat Nivesh Publisher&quot;) that uploads and
+                        schedules videos on our own YouTube channel, Anupaat Nivesh (@anupaatnivesh). By watching or interacting with our videos on
+                        YouTube you are also bound by the{' '}
+                        <a href="https://www.youtube.com/t/terms" target="_blank" rel="noopener noreferrer">YouTube Terms of Service</a>
+                        , and Google&apos;s handling of data is described in the{' '}
+                        <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">Google Privacy Policy</a>.
+                    </p>
+
+                    <p className='privacy-statement-heading'><strong>What the tool accesses:</strong></p>
+                    <p className='privacy-section-text'>
+                        Only our own YouTube channel, through a Google sign-in by our own staff. It uploads our videos and
+                        their thumbnails, titles and descriptions, adds them to our playlists, and posts a first comment on our own videos. It reads
+                        our own channel&apos;s name and ID to confirm it is connected to the right channel.
+                    </p>
+
+                    <p className='privacy-statement-heading'><strong>What it does not do:</strong></p>
+                    <p className='privacy-section-text'>
+                        It does not access, collect, store or share any data about YouTube viewers or other channels, does not
+                        read comments or analytics of other users, does not use cookies, and does not show YouTube data to anyone outside our team.
+                    </p>
+
+                    <p className='privacy-statement-heading'><strong>Storage and sharing:</strong></p>
+                    <p className='privacy-section-text'>
+                        The only data stored is the sign-in token for our own channel and a log of our own uploads (video IDs
+                        and publish times), kept on our office computer. It is never sold or shared with third parties.
+                    </p>
+
+                    <p className='privacy-statement-heading'><strong>Revoking access and deletion:</strong></p>
+                    <p className='privacy-section-text'>
+                        The access given to this tool can be revoked at any time from the{' '}
+                        <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">Google security settings page</a>
+                        . Once access is revoked, or on request to contact@anupaatnivesh.com, we delete
+                        the stored token and upload log within 7 days.
+                    </p>
                 </div>
 
                 <div className='privacy-section5 privacy-section'>
-                    <h2>Links to other websites</h2>
+                    <h2>Security</h2>
 
-                    <p className='privacy-section-text'>Our website may contain links to other websites of interest. However, once you have used these links to leave our site, you should note that we do not have any control over such third-party websites. Therefore, we cannot be responsible for the protection and privacy of any information which you provide whilst visiting such sites. You should exercise caution and look at the privacy statement applicable to the website in question.</p>
+                    <p className='privacy-section-text'>We are committed to ensuring that your information is secure. In order to prevent unauthorised access or disclosure, we have put in place suitable physical, electronic and managerial procedures to safeguard and secure the information we collect online.</p>
                 </div>
 
                 <div className='privacy-section6 privacy-section'>
