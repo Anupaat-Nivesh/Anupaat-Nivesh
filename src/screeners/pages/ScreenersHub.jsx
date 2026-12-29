@@ -9,7 +9,7 @@ import ScreenersHubLive from '../components/ScreenersHubLive';
 import { marketIndices, heroThemes } from '../data/screenerStaticData';
 import useScreenersHub from '../hooks/useScreenersHub';
 import '../styles/screeners.css';
-import { MARKET_BREADTH_PATH } from '../../data/insightTools';
+import { MARKET_BREADTH_PATH, TRADING_REPORT_PATH } from '../../data/insightTools';
 
 /** Matches on-page narrative: pulse → insights → deals → events → explore */
 const HUB_NAV = [
@@ -45,6 +45,9 @@ export default function ScreenersHub() {
           ))}
           <Link to={MARKET_BREADTH_PATH} className="scr-subnav__link">
             Market breadth screener
+          </Link>
+          <Link to={TRADING_REPORT_PATH} className="scr-subnav__link">
+            Trading report card
           </Link>
           <Link to="/screeners/sector-rotation" className="scr-subnav__link">
             Sector rotation dashboard

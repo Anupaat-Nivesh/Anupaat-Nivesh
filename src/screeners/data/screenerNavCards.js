@@ -1,4 +1,4 @@
-import { MARKET_BREADTH_PATH } from '../../data/insightTools';
+import { MARKET_BREADTH_PATH, TRADING_REPORT_PATH } from '../../data/insightTools';
 
 /** Quick-nav catalog cards → in-page anchors (live hub sections). */
 
@@ -12,6 +12,16 @@ export const liveHubNavCards = [
     iconTone: 'teal',
     count: 'Open',
     href: MARKET_BREADTH_PATH,
+  },
+  {
+    id: 'nav-trading-report',
+    tag: 'Trades',
+    title: 'Trading report card',
+    description: 'Zerodha tradebook review — hold time, overtrading, and charges. File stays on your device.',
+    icon: 'chart-up',
+    iconTone: 'purple',
+    count: 'Open',
+    href: TRADING_REPORT_PATH,
   },
   {
     id: 'nav-sector-rotation',

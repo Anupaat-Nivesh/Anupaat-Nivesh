@@ -91,6 +91,7 @@ const SPA_MIRROR_ROUTES = [
   'screeners',
   'screeners/sector-rotation',
   'screeners/market-breadth',
+  'screeners/trading-report',
   // Invest / baskets
   'invest',
   'invest/baskets',

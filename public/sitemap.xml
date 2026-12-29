@@ -27,6 +27,7 @@
   <url><loc>https://www.anupaatnivesh.com/screeners</loc><changefreq>daily</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.anupaatnivesh.com/screeners/sector-rotation</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
   <url><loc>https://www.anupaatnivesh.com/screeners/market-breadth</loc><changefreq>daily</changefreq><priority>0.8</priority></url>
+  <url><loc>https://www.anupaatnivesh.com/screeners/trading-report</loc><changefreq>weekly</changefreq><priority>0.7</priority></url>
   <url><loc>https://www.anupaatnivesh.com/invest</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.anupaatnivesh.com/invest/baskets</loc><changefreq>weekly</changefreq><priority>0.9</priority></url>
   <url><loc>https://www.anupaatnivesh.com/invest/funds</loc><changefreq>weekly</changefreq><priority>0.8</priority></url>

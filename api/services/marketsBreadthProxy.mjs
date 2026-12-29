@@ -39,6 +39,10 @@ const EMBED_PAGE_URL =
   process.env.MARKETS_EMBED_URL ||
   'https://www.anupaatnivesh.com/screeners/market-breadth';
 
+const REPORT_EMBED_PAGE_URL =
+  process.env.MARKETS_REPORT_EMBED_URL ||
+  'https://www.anupaatnivesh.com/screeners/trading-report';
+
 const HOP_BY_HOP = new Set([
   'connection',
   'keep-alive',
@@ -65,19 +69,25 @@ function pathOnly(req) {
   return String(raw).split('?')[0] || '/';
 }
 
+function normalizedMarketsPath(req) {
+  const path = pathOnly(req).replace(/\/+$/, '');
+  return path || '/';
+}
+
 /** Top-level document visits → branded Anupaat page with iframe; iframe loads stay proxied. */
-function shouldRedirectToEmbed(req) {
-  const path = pathOnly(req);
-  if (path !== '/' && path !== '') return false;
+function embedRedirectUrl(req) {
+  const path = normalizedMarketsPath(req);
+  if (path !== '/' && path !== '/report') return null;
 
   const raw = String(req.originalUrl || req.url || '/');
-  if (/[?&]embed(=|&|$)/i.test(raw)) return false;
+  if (/[?&]embed(=|&|$)/i.test(raw)) return null;
 
   const dest = String(req.headers['sec-fetch-dest'] || '').toLowerCase();
   // Only redirect clear top-level navigations. Missing dest (older clients / some
   // embedders) must keep proxying so the Anupaat iframe still loads the tool.
-  if (dest === 'iframe' || dest === 'embedded') return false;
-  return dest === 'document';
+  if (dest === 'iframe' || dest === 'embedded') return null;
+  if (dest !== 'document') return null;
+  return path === '/report' ? REPORT_EMBED_PAGE_URL : EMBED_PAGE_URL;
 }
 
 function isEmbedRequest(req) {
@@ -135,6 +145,16 @@ function rewriteHtml(html, { embed = false } = {}) {
       /<\/head>/i,
       `<style id="an-embed-chrome">.fcta{display:none!important}#secPanel{z-index:80}</style>\n</head>`
     );
+    // Sections menu opens /report in the iframe; send it to the branded site page.
+    out = out.replace(
+      /href="\/report" data-ext="1"/g,
+      `href="${REPORT_EMBED_PAGE_URL}" data-ext="1" target="_top"`
+    );
+    // Report page back-link should return to the breadth embed, not a bare markets host.
+    out = out.replace(
+      new RegExp(`href="https://${PUBLIC_HOST.replace(/\./g, '\\.')}"`, 'g'),
+      `href="${EMBED_PAGE_URL}" target="_top"`
+    );
   }
 
   return out;
@@ -179,8 +199,9 @@ async function fetchUpstream(url, req) {
 }
 
 export async function proxyMarketsBreadth(req, res) {
-  if (shouldRedirectToEmbed(req)) {
-    res.redirect(302, EMBED_PAGE_URL);
+  const embedRedirect = embedRedirectUrl(req);
+  if (embedRedirect) {
+    res.redirect(302, embedRedirect);
     return;
   }
 

@@ -57,6 +57,7 @@ const ROUTES = [
   'screeners',
   'screeners/sector-rotation',
   'screeners/market-breadth',
+  'screeners/trading-report',
   'invest',
   'invest/baskets',
   'invest/funds',

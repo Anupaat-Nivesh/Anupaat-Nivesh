@@ -39,6 +39,7 @@ import AdminMediaPanel from "./pages/AdminMediaPanel/AdminMediaPanel";
 import MarketDeploymentIntelligencePage from "./pages/MarketDeploymentIntelligence/MarketDeploymentIntelligencePage";
 import CompassLoginPage from "./pages/MarketDeploymentIntelligence/CompassLoginPage";
 import MarketBreadthPage from "./pages/MarketBreadth/MarketBreadthPage";
+import TradingReportPage from "./pages/TradingReport/TradingReportPage";
 import { BasketUserProvider } from "./basket/context/BasketUserContext";
 import InvestLayout from "./basket/layout/InvestLayout";
 import MutualFundScreener from "./basket/pages/MutualFundScreener";
@@ -96,6 +97,7 @@ function App() {
           <Route path="valuation" element={<MarketDeploymentIntelligencePage />} />
           <Route path="valuation/login" element={<CompassLoginPage />} />
           <Route path="screeners/market-breadth" element={<MarketBreadthPage />} />
+          <Route path="screeners/trading-report" element={<TradingReportPage />} />
 
           <Route path="*" element={<NotFound />} />
           {/* footer pages  */}

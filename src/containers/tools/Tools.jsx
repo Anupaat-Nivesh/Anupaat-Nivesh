@@ -1,7 +1,7 @@
 import React, { useState } from "react";
 import "./tools.css";
 import { Link } from "react-router-dom";
-import { MARKET_BREADTH_PATH } from "../../data/insightTools";
+import { MARKET_BREADTH_PATH, TRADING_REPORT_PATH } from "../../data/insightTools";
 import { FaCalculator, FaChartPie, FaFileInvoiceDollar } from "react-icons/fa";
 
 const toolsData = [
@@ -89,6 +89,9 @@ const Tools = () => {
           </Link>
           <Link to={MARKET_BREADTH_PATH} className="tools-btn tools-btn--ghost">
             Market breadth
+          </Link>
+          <Link to={TRADING_REPORT_PATH} className="tools-btn tools-btn--ghost">
+            Trading report card
           </Link>
         </div>
       </header>

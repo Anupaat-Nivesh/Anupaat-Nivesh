@@ -179,6 +179,11 @@ export const SEO_BY_PATH = {
     description:
       'View market breadth — highs vs lows, industry clusters, and session thrust — inside Anupaat Nivesh.',
   },
+  '/screeners/trading-report': {
+    title: 'Trading Report Card',
+    description:
+      'Educational review of a Zerodha equity tradebook — hold time, overtrading, and estimated charges. The file stays on your device. Not investment advice.',
+  },
   '/invest': {
     title: 'Invest Hub',
     description:
